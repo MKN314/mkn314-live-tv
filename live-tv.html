@@ -20,7 +20,7 @@ body{
 }
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-.wrap{width:min(1440px,95%);margin:auto}
+.wrap{display:block!important;visibility:visible!important;width:min(1440px,95%);margin:auto;min-height:100vh}
 .top{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:18px 0}
 .brand{display:flex;align-items:center;gap:12px}
 .brand-logo-img{
@@ -115,10 +115,15 @@ button{cursor:pointer}
 }
 @media(max-width:380px){.channels{grid-template-columns:1fr}}
 .boot-note{margin:8px 0;padding:10px 13px;border:1px solid #315071;border-radius:12px;background:linear-gradient(120deg,#132b48,#101d32);color:#cfe5ff;font-size:13px}
+@media(max-width:700px){#mkn-static-fallback{padding:10px!important}#mkn-static-fallback img{width:48px!important;height:48px!important}}
 @media(prefers-reduced-motion:no-preference){.panel,.channel{transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease}.channel:hover{transform:translateY(-2px);box-shadow:0 10px 25px #0004}}
 </head>
 <body>
 <div class="wrap">
+<div id="mkn-static-fallback" style="display:flex;align-items:center;gap:14px;padding:14px;margin:10px 0 4px;border:1px solid #315477;border-radius:16px;background:linear-gradient(135deg,#142d4b,#0b1729);color:#f4f8ff">
+ <img src="https://mkn314.wordpress.com/wp-content/uploads/2026/12/addtext_12-28-08.22.53-2.png?w=1024" alt="MKN314" style="width:64px;height:64px;object-fit:contain;background:#fff;border-radius:12px;padding:3px">
+ <div><div style="font-size:clamp(19px,3vw,30px);font-weight:800;letter-spacing:.3px">MKN314 WORLD LIVE TV</div><div style="color:#9ddce8;font-size:13px">تلویزیون جهانی؛ شبکه‌های واقعی از منابع عمومی</div></div>
+</div>
 <header class="top">
  <div class="brand">
   <img class="brand-logo-img"
