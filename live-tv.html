@@ -2,247 +2,664 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#07101f">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
 <title>MKN314 WORLD LIVE TV</title>
-<script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js"></script>
 <style>
-:root{--bg:#07101f;--panel:#101e32;--cyan:#00d9ff;--gold:#e8bd58;--text:#f2f6ff;--muted:#9aacc3;--border:#263c58;--red:#a91e32}
-\\\*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#173653,#07101f 65%);color:var(--text);font-family:Arial,Tahoma,sans-serif}
-header{text-align:center;padding:24px 14px;background:linear-gradient(120deg,#07101f,#12304a);border-bottom:1px solid var(--border)}
-.logo{width:105px;height:85px;object-fit:contain;display:block;margin:auto auto 8px}h1{margin:8px 0;color:var(--cyan);font-size:27px}header p{color:var(--muted)}
-.container{max-width:1320px;margin:auto;padding:15px}.panel{background:linear-gradient(145deg,#142740,#0b1729);border:1px solid var(--border);border-radius:17px;padding:15px;margin-bottom:16px;box-shadow:0 12px 30px #0005}
-.section-title{color:var(--gold);font-size:19px;margin:0 0 13px}.player-box{background:#000;border:1px solid var(--border);border-radius:15px;overflow:hidden;position:relative}
-video{display:block;width:100%;max-height:65vh;background:#000;aspect-ratio:16/9}.now-playing{padding:12px;background:#0b1729}#nowTitle{font-weight:bold;color:var(--cyan)}#status{font-size:13px;color:var(--muted);margin-top:6px}
-.controls,.filters,.quick-filters{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
-input,select,button,textarea{border:1px solid var(--border);border-radius:10px;padding:11px;background:#0a1728;color:var(--text);font-size:14px;max-width:100%}
-input,textarea{flex:1;min-width:160px}select{min-width:130px}button{cursor:pointer;background:linear-gradient(135deg,#087eaa,#075078);border:1px solid #1aa6d0;font-weight:bold}
-button.secondary{background:#182b43;border-color:var(--border)}button.danger{background:#792235;border-color:#b54b60}button:hover{filter:brightness(1.2)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px;margin-top:14px}
-.channel{background:linear-gradient(145deg,#1a304c,#0b1729);border:1px solid var(--border);border-radius:13px;padding:12px;text-align:center;cursor:pointer;min-height:145px;transition:.2s}
-.channel:hover,.channel:focus{transform:translateY(-3px);border-color:var(--cyan);outline:none}.channel img{width:65px;height:48px;object-fit:contain;margin:3px auto 8px}
-.channel strong{display:block;font-size:13px;line-height:1.5}.channel small{display:block;color:var(--muted);margin-top:5px}.badge{display:inline-block;color:var(--gold);font-size:11px;margin-top:6px}
-.notice{color:var(--muted);font-size:13px;line-height:1.8}.notice strong{color:var(--gold)}footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
-.studio-stage{position:relative;background:#000;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-top:12px}
-.studio-stage video{max-height:70vh}.studio-logo{position:absolute;top:14px;right:14px;width:70px;max-height:60px;object-fit:contain;z-index:3;pointer-events:none;filter:drop-shadow(0 2px 5px #000)}
-.studio-clock{position:absolute;top:14px;left:14px;background:#0009;color:#fff;padding:7px 10px;border-radius:8px;font-size:13px;z-index:3;direction:ltr}
-.studio-caption{position:absolute;left:5%;right:5%;bottom:48px;text-align:center;color:white;font-size:23px;font-weight:bold;text-shadow:0 2px 5px #000,0 0 8px #000;background:#0007;padding:9px;border-radius:8px;z-index:3;pointer-events:none;white-space:pre-wrap}
-.studio-ticker{position:absolute;bottom:0;left:0;right:0;background:#9b1722;color:#fff;overflow:hidden;padding:8px 0;z-index:3}
-.studio-ticker span{display:inline-block;white-space:nowrap;padding-right:100%;animation:ticker 24s linear infinite;font-weight:bold}@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(100%)}}
-.mkn-showcase{background:linear-gradient(145deg,#173653,#07101f 55%,#142740);border:1px solid var(--cyan);box-shadow:0 18px 45px #0009,inset 0 0 24px #00d9ff12}
-.showcase-controls{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}.showcase-frame{height:min(78vh,850px);min-height:430px;width:100%;overflow:hidden;border:2px solid var(--cyan);border-radius:16px;background:#fff;box-shadow:0 16px 42px #000b,0 0 22px #00d9ff44}
-.showcase-frame iframe{width:100%;height:100%;border:0;background:#fff}.small-label{font-size:12px;color:var(--muted);display:block;margin:8px 0 4px}
-.stats{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.stat{background:#081626;border:1px solid var(--border);padding:9px 13px;border-radius:10px;font-size:13px}.stat b{color:var(--cyan)}
-.archive-list{display:grid;gap:8px;margin-top:12px}.archive-item{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#081626;border:1px solid var(--border);padding:10px;border-radius:10px}
-.hidden{display:none!important}.source-state{font-size:12px;color:var(--muted);padding:8px;border-bottom:1px solid var(--border)}
-@media(max-width:600px){h1{font-size:21px}.container{padding:10px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.channel{padding:9px;min-height:130px}input,select,textarea{width:100%}.showcase-frame{height:68vh;min-height:390px}.studio-caption{font-size:17px;bottom:43px}.studio-logo{width:52px}.studio-clock{font-size:11px}}
-</style>
+:root{
+ --bg:#071426;--panel:#10243d;--gold:#e8bd62;
+ --cyan:#42d9d0;--text:#f2f5fa;--muted:#9eb0c5;
+ --border:rgba(255,255,255,.1);
+}
+*{box-sizing:border-box}
+body{
+ margin:0;color:var(--text);min-height:100vh;
+ font-family:Tahoma,Arial,sans-serif;
+ background:
+ radial-gradient(circle at 10% 5%,#17415b,transparent 30%),
+ radial-gradient(circle at 90% 30%,#34294c,transparent 28%),
+ linear-gradient(145deg,#06101f,#0b1b30 55%,#071426);
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{
+ padding:20px 4%;display:flex;align-items:center;
+ justify-content:space-between;gap:16px;flex-wrap:wrap;
+ background:#050f1dcc;backdrop-filter:blur(18px);
+ border-bottom:1px solid var(--border);
+}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{
+ width:65px;height:65px;object-fit:contain;
+ border-radius:15px;background:white;padding:5px;
+ box-shadow:0 8px 25px #0008,0 0 18px #e8bd6240;
+}
+.brand h1{font-size:clamp(16px,3vw,24px);color:var(--gold);margin:0}
+.brand p{font-size:12px;color:var(--muted);margin:7px 0 0}
+.live-badge{background:#a51f36;border-radius:30px;padding:9px 15px;font-size:12px}
+main{width:min(1450px,94%);margin:25px auto}
+.panel{
+ background:linear-gradient(145deg,#18304cf5,#0a1a2df5);
+ border:1px solid var(--border);border-radius:21px;
+ box-shadow:0 18px 45px #0006,inset 1px 1px #ffffff12;
+ padding:20px;
+}
+.hero{display:grid;grid-template-columns:1.4fr .6fr;gap:18px;margin-bottom:22px}
+.hero h2,.section-title h2{color:var(--gold)}
+.hero p{color:var(--muted);line-height:2}
+.clock{font-size:27px;color:var(--cyan);text-align:center;direction:ltr;margin:12px}
+.status{font-size:12px;color:var(--muted);text-align:center}
+.player-panel{margin-bottom:22px}
+.player-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.player-head h2{font-size:18px;color:var(--gold);margin:0}
+# nowTitle{font-size:13px;color:var(--cyan)}
+.video-wrap{background:#000;border-radius:15px;overflow:hidden;box-shadow:0 12px 35px #0008}
+video{display:block;width:100%;max-height:590px;background:#000}
+.player-controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+.btn{
+ color:white;border:1px solid var(--border);
+ background:linear-gradient(145deg,#1a3a5b,#10243c);
+ padding:10px 15px;border-radius:11px;transition:.2s;
+}
+.btn:hover{transform:translateY(-2px);border-color:var(--gold)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.btn.gold{background:linear-gradient(135deg,#d5a84d,#89652b);color:#111}
+.btn.red{background:#81283b}
+.btn.small{padding:7px 10px;font-size:12px}
+input,select{
+ background:#08182a;color:var(--text);border:1px solid var(--border);
+ border-radius:11px;padding:11px;min-width:0;outline:none;
+}
+input:focus,select:focus{border-color:var(--cyan)}
+.filters{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:10px;margin-bottom:15px}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0 14px}
+.section-title h2{font-size:19px;margin:0}
+#channelCount{font-size:12px;color:var(--muted)}
+.channels{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:14px}
+.channel{
+ min-width:0;position:relative;background:linear-gradient(145deg,#193653,#0c1e33);
+ border:1px solid var(--border);border-radius:17px;padding:14px;
+ box-shadow:0 9px 22px #0004,inset 1px 1px #ffffff0c;
+ transition:.2s;cursor:pointer;
+}
+.channel:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 16px 30px #0006}
+.channel.active{border:1px solid var(--cyan)}
+.channel-logo{
+ width:100%;height:75px;object-fit:contain;background:#f5f7fa;
+ border-radius:10px;padding:7px;
+}
+.channel h3{font-size:13px;line-height:1.6;margin:10px 0 5px}
+.channel p{font-size:11px;color:var(--muted);margin:4px 0}
+.fav{
+ position:absolute;top:9px;left:9px;border:0;border-radius:50%;
+ width:30px;height:30px;background:#071426;color:var(--gold);font-size:17px;
+}
+.empty{text-align:center;padding:35px;color:var(--muted);grid-column:1/-1}
+.pagination{display:flex;justify-content:center;align-items:center;gap:8px;margin:22px 0;flex-wrap:wrap}
+.studio-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.studio-box{padding:15px;border:1px solid var(--border);border-radius:14px;background:#091a2d}
+.studio-box h3{font-size:14px;color:var(--cyan)}
+.studio-box input{width:100%;margin:5px 0}
+#ticker{overflow:hidden;white-space:nowrap;border-block:1px solid var(--border);padding:12px;color:var(--gold);margin-top:20px}
+#ticker span{display:inline-block;animation:scroll 24s linear infinite}
+@keyframes scroll{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+footer{text-align:center;color:var(--muted);padding:30px 10px;font-size:12px;line-height:2}
+footer strong{color:var(--gold)}
+@media(max-width:760px){
+ .hero{grid-template-columns:1fr}
+ .filters{grid-template-columns:1fr 1fr}
+ .filters input{grid-column:1/-1}
+ .studio-grid{grid-template-columns:1fr}
+ .brand img{width:53px;height:53px}
+ main{width:94%}.panel{padding:14px}
+}
 </head>
 <body>
 <header>
-<img class="logo" src="https://mkn314.wordpress.com/wp-content/uploads/2026/12/addtext\\\_12-28-08.22.53.png?w=1024" alt="MKN314 Official Logo">
-<h1>MKN314 WORLD LIVE TV</h1>
-<p>Global Television • Kurdish • Persian • Arabic • Turkish • English</p>
+ <div class="brand">
+  <img src="https://mkn314.wordpress.com/wp-content/uploads/2026/12/addtext_12-28-08.22.53-2.png?w=1024" alt="MKN314"> 
+  <div>
+   <h1>MKN314 WORLD LIVE TV</h1>
+   <p>تلویزیون زنده جهان ـ شبکه‌های بین‌المللی</p>
+  </div>
+ </div>
+ <div class="live-badge">● WORLD LIVE</div>
 </header>
-<main class="container">
+<main>
+ <section class="hero">
+  <div class="panel">
+   <h2>به تلویزیون جهانی MKN314 خوش آمدید</h2>
+   <p>دسترسی به شبکه‌های تلویزیونی کشورهای مختلف، اخبار، ورزش، فرهنگ، مستند و سرگرمی. دسترسی به هر شبکه به وضعیت منبع و محدودیت‌های پخش بستگی دارد.</p>
+  </div>
+  <div class="panel">
+   <div class="clock" id="clock">--:--:--</div>
+   <div class="status" id="status">در حال آماده‌سازی منابع...</div>
+  </div>
+ </section>
+<section class="panel player-panel">
+  <div class="player-head">
+   <h2>پخش زنده تلویزیون</h2>
+   <span id="nowTitle">شبکه‌ای انتخاب نشده است</span>
+  </div>
+  <div class="video-wrap">
+   <video id="video" controls playsinline></video>
+  </div>
+  <div class="player-controls">
+   <button class="btn red" id="stopBtn">توقف پخش</button>
+   <button class="btn" id="retryBtn">تلاش مجدد</button>
+   <button class="btn" id="fullscreenBtn">تمام‌صفحه</button>
+   <select id="quality" aria-label="کیفیت پخش">
+    <option value="-1">کیفیت خودکار</option>
+   </select>
+  </div>
+ </section>
 <section class="panel">
-<h2 class="section-title">📺 پخش زنده تلویزیون</h2>
-<div class="player-box"><video id="video" controls playsinline preload="none"></video><div class="now-playing"><div id="nowTitle">یک شبکه را انتخاب کنید</div><div id="status">در انتظار بارگذاری شبکه‌ها...</div></div></div>
-<div class="controls"><button class="secondary" id="stopBtn">توقف پخش</button><button class="secondary" id="fullBtn">تمام صفحه</button><select id="qualitySelect"><option value="-1">کیفیت خودکار</option></select><button class="secondary" id="favoriteBtn">☆ افزودن به علاقه‌مندی</button></div>
-<p class="notice">شبکه‌ها از چند فهرست عمومی جمع‌آوری می‌شوند. بعضی نشانی‌ها ممکن است خاموش، منطقه‌ای یا به‌دلیل محدودیت CORS غیرقابل‌دریافت باشند. وجود شبکه در فهرست، تضمین پخش نیست.</p>
-</section>
-<section class="panel">
-<h2 class="section-title">🌍 فهرست شبکه‌های جهانی و منطقه‌ای</h2>
-<div class="filters"><input id="search" type="search" placeholder="جست‌وجوی نام شبکه..." aria-label="جست‌وجوی شبکه">
-<select id="language"><option value="">همه زبان‌ها</option><option value="kur">کوردی</option><option value="fas">فارسی</option><option value="ara">عربی</option><option value="tur">ترکی</option><option value="eng">انگلیسی</option></select>
-<select id="country"><option value="">همه کشورها</option></select>
-<select id="category"><option value="">همه دسته‌ها</option><option value="news">اخبار</option><option value="sports">ورزشی</option><option value="movies">فیلم</option><option value="music">موسیقی</option><option value="general">عمومی</option><option value="education">آموزشی</option></select></div>
-<div class="quick-filters"><button data-lang="kur">فقط کوردی</button><button data-lang="fas">فقط فارسی</button><button data-lang="ara">عربی</button><button data-lang="tur">ترکی</button><button data-lang="eng">انگلیسی</button><button class="secondary" data-lang="">همه شبکه‌ها</button></div>
-<div class="stats"><div class="stat">کل شبکه‌ها: <b id="totalCount">۰</b></div><div class="stat">کوردی: <b id="kurCount">۰</b></div><div class="stat">فارسی: <b id="fasCount">۰</b></div><div class="stat">منابع موفق: <b id="sourceCount">۰</b></div></div>
-<p id="count" class="notice">در حال بارگذاری شبکه‌ها...</p><div id="channels" class="grid"></div><p id="loadError" class="notice"></p>
-<details><summary>وضعیت دریافت منابع</summary><div id="sourceStatus"></div></details>
-</section>
-<section class="panel">
-<h2 class="section-title">⭐ علاقه‌مندی‌ها و شبکه‌های اخیر</h2>
-<div class="controls"><button id="showFavorites" class="secondary">علاقه‌مندی‌ها</button><button id="showRecent" class="secondary">پخش‌های اخیر</button><button id="showAll" class="secondary">همه شبکه‌ها</button></div><div id="savedChannels" class="archive-list"></div>
-</section>
-<section class="panel">
-<h2 class="section-title">🔐 فضای مدیریت و استودیوی اختصاصی MKN314</h2>
-<p class="notice"><strong>امنیت مهم:</strong> این صفحه روی GitHub Pages استاتیک قرار می‌گیرد. ورود واقعی با Gmail و اجازه پخش عمومی فقط وقتی امن است که سرور احراز هویت، ایمیل مجاز را در سمت سرور بررسی کند. ایمیل مدیران در این فایل قرار نگرفته است. تا زمان اتصال سرور، ابزارهای ضبط و آرشیو زیر فقط روی همین دستگاه کار می‌کنند.</p>
-<div class="controls"><button id="checkAdmin">بررسی ورود مدیر</button><span id="adminState" class="notice">وضعیت مدیر: متصل نیست</span></div>
-<div id="studioTools" class="hidden">
-<p class="notice">ابزار محلی استودیو: فایل یا دوربین را انتخاب کنید؛ پیش‌نمایش و ضبط روی همین دستگاه انجام می‌شود.</p>
-<div class="controls"><input id="myVideoFile" type="file" accept="video/\\\*"><button id="playMyVideo">پخش فایل</button><button class="secondary" id="cameraBtn">فعال‌کردن دوربین و میکروفون</button><button class="secondary" id="stopCamera">قطع دوربین</button></div>
-<div class="studio-stage"><img class="studio-logo" src="https://mkn314.wordpress.com/wp-content/uploads/2026/12/addtext\\\_12-28-08.22.53.png?w=1024" alt="MKN314"><div class="studio-clock" id="studioClock">--:--:--</div><video id="myVideo" controls playsinline muted></video><div class="studio-caption" id="studioCaption"></div><div class="studio-ticker" id="studioTicker"><span id="tickerText">MKN314 — صدای مستقل، خبر و آگاهی</span></div></div>
-<div class="controls"><button id="recordBtn">● شروع ضبط</button><button id="stopRecord" class="danger" disabled>توقف ضبط و ذخیره در آرشیو</button></div>
-<label class="small-label" for="captionInput">زیرنویس فارسی، کوردی یا انگلیسی</label><textarea id="captionInput" rows="2" placeholder="متن روی تصویر..."></textarea>
-<div class="controls"><select id="captionSize"><option value="17">کوچک</option><option value="23" selected>متوسط</option><option value="30">بزرگ</option><option value="38">خیلی بزرگ</option></select><input id="captionColor" type="color" value="#ffffff"><button id="toggleCaption">نمایش/مخفی‌کردن زیرنویس</button></div>
-<label class="small-label" for="tickerInput">نوار خبری متحرک</label><input id="tickerInput" value="MKN314 — صدای مستقل، خبر و آگاهی">
-<div class="controls"><input id="tickerColor" type="color" value="#9b1722"><button id="updateTicker">به‌روزرسانی نوار</button><button class="secondary" id="toggleTicker">نمایش/مخفی‌کردن نوار</button></div>
-</div>
-</section>
-<section class="panel">
-<h2 class="section-title">🗄️ آرشیو خصوصی ویدئوهای MKN314</h2>
-<p class="notice">ویدئوهایی که با ابزار ضبط همین صفحه ذخیره می‌کنید در فضای محلی مرورگر همین دستگاه نگهداری می‌شوند و برای عموم منتشر نمی‌شوند. پاک‌کردن داده‌های مرورگر ممکن است آرشیو را حذف کند. این آرشیو ابری نیست.</p>
-<div class="controls"><button id="refreshArchive" class="secondary">نمایش آرشیو</button><span id="archiveStatus" class="notice">آرشیو محلی آماده است.</span></div><div id="archiveList" class="archive-list"></div>
-</section>
-<section class="panel">
-<h2 class="section-title">📣 شبکه‌های اجتماعی رسمی MKN314</h2>
-<p class="notice">پیوندهای رسمی برای بازکردن و انتشار خبرها و ویدئوها. انتشار خودکار هم‌زمان نیازمند اتصال جداگانه به هر پلتفرم است.</p>
-<div class="quick-filters">
-<a href="https://t.me/mkn314" target="\\\_blank" rel="noopener"><button>Telegram</button></a>
-<a href="https://x.com/mkn3141" target="\\\_blank" rel="noopener"><button>X</button></a>
-<a href="https://facebook.com/mkn314" target="\\\_blank" rel="noopener"><button>Facebook</button></a>
-<a href="https://instagram.com/mkn314\\\_" target="\\\_blank" rel="noopener"><button>Instagram</button></a>
-<a href="https://youtube.com/@mkn314" target="\\\_blank" rel="noopener"><button>YouTube</button></a>
-<a href="https://linkedin.com/in/mkn-88b965239" target="\\\_blank" rel="noopener"><button>LinkedIn</button></a>
-<a href="https://reddit.com/u/mkn314\\\_" target="\\\_blank" rel="noopener"><button>Reddit</button></a>
-<a href="https://github.com/MKN314" target="\\\_blank" rel="noopener"><button>GitHub</button></a>
-<a href="https://mkn314.com/" target="\\\_blank" rel="noopener"><button>وب‌سایت MKN314</button></a>
-</div>
-</section>
-<section class="panel">
-<h2 class="section-title">🌐 زبان و ترجمه</h2><div class="controls"><select id="pageLanguage"><option value="fa">فارسی</option><option value="en">English</option><option value="ar">العربية</option><option value="tr">Türkçe</option><option value="ku">کوردی</option></select><button id="translatePage">ترجمه همین صفحه</button></div>
-</section>
-<section class="panel mkn-showcase">
-<h2 class="section-title">🌐 ویترین سایت رسمی MKN314</h2><div class="showcase-controls"><select id="siteLanguage"><option value="fa">فارسی</option><option value="en">English</option><option value="ar">العربية</option><option value="tr">Türkçe</option><option value="ku">کوردی</option></select><button id="openMainSite">بازکردن سایت اصلی</button><button id="translateMainSite">ترجمه سایت</button><button class="secondary" id="expandMainSite">تمام‌صفحه</button></div>
-<div class="showcase-frame" id="showcaseFrame"><iframe id="mainSiteFrame" src="https://mkn314.com/" title="وب‌سایت رسمی MKN314" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-<p class="notice">اگر قاب سفید ماند، ممکن است سیاست امنیتی سایت مانع نمایش درون‌صفحه‌ای باشد.</p>
-</section>
+  <div class="section-title">
+   <h2>جست‌وجو و انتخاب شبکه‌ها</h2>
+   <span id="channelCount">۰ شبکه</span>
+  </div>
+  <div class="filters">
+   <input id="search" placeholder="جست‌وجوی نام شبکه، کشور یا زبان...">
+   <select id="category">
+    <option value="">همه دسته‌ها</option>
+    <option>اخبار</option><option>ورزش</option><option>فوتبال</option>
+    <option>فیلم</option><option>سریال</option><option>کودک</option>
+    <option>مستند</option><option>موسیقی</option><option>سرگرمی</option>
+    <option>آموزش</option><option>فرهنگ و هنر</option>
+    <option>مذهبی</option><option>اقتصادی</option><option>سیاسی</option>
+    <option>عمومی</option>
+   </select>
+   <select id="language">
+    <option value="">همه زبان‌ها</option>
+    <option value="fas">فارسی</option><option value="kur">کوردی</option>
+    <option value="ara">عربی</option><option value="tur">ترکی</option>
+    <option value="eng">انگلیسی</option>
+   </select>
+   <select id="country"><option value="">همه کشورها</option></select>
+  </div>
+  <div class="player-controls">
+   <button class="btn small" data-view="all">همه شبکه‌ها</button>
+   <button class="btn small" data-view="favorites">علاقه‌مندی‌ها ★</button>
+   <button class="btn small" data-view="recent">اخیراً پخش‌شده</button>
+   <button class="btn small" id="reloadBtn">بازخوانی منابع</button>
+  </div>
+  <div class="channels" id="channels">
+   <div class="empty">در حال دریافت فهرست شبکه‌ها...</div>
+  </div>
+  <div class="pagination" id="pagination"></div>
+ </section>
+<section class="panel" style="margin-top:22px">
+  <div class="section-title"><h2>استودیوی شخصی MKN314</h2></div>
+  <div class="studio-grid">
+   <div class="studio-box">
+    <h3>پخش فایل ویدئویی محلی</h3>
+    <input type="file" id="localVideo" accept="video/*">
+    <button class="btn small" id="playLocal">پخش فایل انتخاب‌شده</button>
+   </div>
+   <div class="studio-box">
+    <h3>نوار اطلاع‌رسانی</h3>
+    <input id="tickerInput" placeholder="متن اطلاع‌رسانی را بنویسید">
+    <button class="btn small" id="setTicker">ثبت متن نوار</button>
+   </div>
+   <div class="studio-box">
+    <h3>زیرنویس</h3>
+    <input id="captionInput" placeholder="متن زیرنویس">
+    <button class="btn small" id="setCaption">نمایش زیرنویس</button>
+   </div>
+   <div class="studio-box">
+    <h3>وضعیت استودیو</h3>
+    <p id="studioStatus" style="font-size:12px;color:var(--muted)">آماده استفاده محلی</p>
+   </div>
+  </div>
+ </section>
+<div id="ticker"><span id="tickerText">MKN314 WORLD LIVE TV ـ تلویزیون جهانی MKN314</span></div>
 </main>
-<footer>ℳ𝒦𝒩³¹⁴ — MKN314 WORLD LIVE TV</footer>
+<footer>
+ <strong>ℳ𝒦𝒩³¹⁴</strong><br>
+ MKN314 WORLD LIVE TV<br>
+ پخش شبکه‌ها تابع دسترسی، مجوز پخش و وضعیت منابع خارجی است.
+</footer>
 <script>
 "use strict";
-const API="https://iptv-org.github.io/api/";
-const PLAYLISTS=\\\[
- "https://iptv-org.github.io/iptv/index.m3u",
- "https://iman-py.github.io/open-tv-atlas/playlists/kur/all.m3u",
- "https://iman-py.github.io/open-tv-atlas/playlist.m3u",
- "https://iman-py.github.io/open-tv-atlas/playlists/ara/all.m3u",
- "https://iman-py.github.io/open-tv-atlas/playlists/tur/all.m3u",
- "https://iman-py.github.io/open-tv-atlas/playlists/eng/all.m3u",
- "https://raw.githubusercontent.com/shayanline/iptv-iran/main/playlists/iran.m3u",
- "https://raw.githubusercontent.com/shayanline/iptv-iran/main/playlists/iran-all-streams.m3u",
- "https://raw.githubusercontent.com/Vidarco/IPTV/main/output/iran-persian.m3u"
-];
-// برای فعال‌سازی ورود امن، این مسیر باید به backend واقعی شما اشاره کند.
-// backend باید نشست Google را اعتبارسنجی و فهرست مدیران را فقط در سمت سرور نگه دارد.
-const AUTH\\\_ENDPOINT="/api/admin/session";
-const video=document.getElementById("video"),channelsBox=document.getElementById("channels");
-let allChannels=\\\[],activeHls=null,currentChannel=null,studioUrl=null,mediaStream=null,recorder=null,recordChunks=\\\[],captionVisible=true,tickerVisible=true,viewMode="all";
-const $=id=>document.getElementById(id);
-function setStatus(t){$("status").textContent=t}
-function normalizeLang(v){
- const s=(v||"").toLowerCase().trim();
- if(\\\["kur","ku","ckb","kmr"].includes(s)||/kurd|kurdi|kurdî|sorani|central kurdish|northern kurdish|کورد|کوردی/.test(s))return "kur";
- if(\\\["fas","per","fa"].includes(s)||/persian|farsi|فارسی|iranian persian/.test(s))return "fas";
- if(/arab|العربية/.test(s))return "ara";if(/turkish|türkçe|turk/.test(s))return "tur";if(/english|eng/.test(s))return "eng";return "";
-}
-function guessLang(text){return normalizeLang(text)}
-function countryName(code){try{return new Intl.DisplayNames(\\\["fa"],{type:"region"}).of((code||"").toUpperCase())}catch(e){return code||""}}
-function parseAttrs(line){const out={};const re=/(\\\[\\\\w-]+)="(\\\[^"]\\\*)"/g;let m;while((m=re.exec(line)))out\\\[m\\\[1].toLowerCase()]=m\\\[2];return out}
-function parseM3U(text,source){
- const lines=text.replace(/^\\\\uFEFF/,"").split(/\\\\r?\\\\n/),out=\\\[];let meta=null;
- for(const raw of lines){const line=raw.trim();if(!line)continue;
-  if(line.startsWith("#EXTINF")){const comma=line.indexOf(",");const attrs=parseAttrs(line);meta={name:comma>=0?line.slice(comma+1).trim():(attrs\\\["tvg-name"]||"Unnamed channel"),logo:attrs\\\["tvg-logo"]||"",country:(attrs\\\["tvg-country"]||"").split(/\\\[;,]/)\\\[0].toLowerCase(),group:attrs\\\["group-title"]||"",language:attrs\\\["tvg-language"]||"",id:attrs\\\["tvg-id"]||"",source};}
-  else if(!line.startsWith("#")\\\&\\\&/^https?:\\\\/\\\\//i.test(line)\\\&\\\&meta){const langs=\\\[...new Set(\\\[normalizeLang(meta.language),guessLang(meta.group),guessLang(meta.name),guessLang(source)].filter(Boolean))];out.push({id:"m3u-"+out.length+"-"+meta.name,name:meta.name,alt\\\_names:\\\[],country:meta.country,category:\\\[],languages:langs,logo:meta.logo,streams:\\\[{url:line}],source:meta.source});meta=null;}
- }
- return out;
-}
-function makeMap(items,key){const map=new Map();for(const x of items){if(!x\\\[key])continue;if(!map.has(x\\\[key]))map.set(x\\\[key],\\\[]);map.get(x\\\[key]).push(x)}return map}
-function mergeChannels(items){
- const map=new Map();
- for(const ch of items){const key=(ch.name||"").toLowerCase().replace(/\\\[^a-z0-9\\\\u0600-\\\\u06ff]/g,"");if(!key)continue;
-  if(!map.has(key))map.set(key,{...ch,streams:\\\[...(ch.streams||\\\[])],languages:\\\[...(ch.languages||\\\[])]});
-  else{const old=map.get(key);old.streams.push(...(ch.streams||\\\[]));old.languages=\\\[...new Set(\\\[...old.languages,...(ch.languages||\\\[])])];if(!old.logo\\\&\\\&ch.logo)old.logo=ch.logo;if(!old.country\\\&\\\&ch.country)old.country=ch.country;}
- }
- return \\\[...map.values()].map(c=>({...c,streams:\\\[...new Map(c.streams.filter(s=>s.url).map(s=>\\\[s.url,s])).values()]}));
-}
-async function getJson(file){const r=await fetch(API+file);if(!r.ok)throw Error(file+" "+r.status);return r.json()}
-async function loadChannels(){
- setStatus("در حال دریافت چندین فهرست شبکه...");
- const sourceResults=await Promise.allSettled(PLAYLISTS.map(async url=>{const r=await fetch(url);if(!r.ok)throw Error("HTTP "+r.status);return {url,text:await r.text()}}));
- const parsed=\\\[],sourceLog=\\\[];let ok=0;
- sourceResults.forEach((res,i)=>{if(res.status==="fulfilled"){ok++;const p=parseM3U(res.value.text,res.value.url);parsed.push(...p);sourceLog.push({url:PLAYLISTS\\\[i],ok:true,count:p.length})}else sourceLog.push({url:PLAYLISTS\\\[i],ok:false,error:String(res.reason)})});
- let apiItems=\\\[];
- try{
-  const \\\[channels,streams,feeds,logos]=await Promise.all(\\\[getJson("channels.json"),getJson("streams.json"),getJson("feeds.json"),getJson("logos.json")]);
-  const sm=makeMap(streams,"channel"),fm=makeMap(feeds,"channel"),lm=makeMap(logos,"channel");
-  apiItems=channels.map(ch=>{const ss=sm.get(ch.id)||\\\[],ff=fm.get(ch.id)||\\\[],ll=lm.get(ch.id)||\\\[],logo=ll.find(x=>x.in\\\_use)||ll\\\[0];return {...ch,streams:ss,languages:\\\[...new Set(ff.flatMap(x=>x.languages||\\\[]).map(normalizeLang).filter(Boolean))],logo:logo?logo.url:"",source:"IPTV-ORG"}}).filter(ch=>ch.streams.length);
-  sourceLog.push({url:"IPTV-ORG API",ok:true,count:apiItems.length});ok++;
- }catch(e){sourceLog.push({url:"IPTV-ORG API",ok:false,error:String(e)})}
- allChannels=mergeChannels(\\\[...apiItems,...parsed]);allChannels.sort((a,b)=>a.name.localeCompare(b.name));
- fillCountries();renderChannels();renderStats();$("sourceCount").textContent=ok+"/"+(PLAYLISTS.length+1);
- $("sourceStatus").innerHTML=sourceLog.map(s=>`<div class="source-state">${s.ok?"✓":"✕"} ${escapeHtml(s.url)} — ${s.ok?s.count+" ورودی":escapeHtml(s.error||"ناموفق")}</div>`).join("");
- setStatus(allChannels.length?"فهرست شبکه‌ها آماده است؛ برای پخش یک شبکه را انتخاب کنید.":"منابع قابل دریافت نبودند؛ احتمالاً محدودیت CORS یا اینترنت است.");
-}
-function escapeHtml(s){return String(s||"").replace(/\\\[\\\&<>"']/g,c=>({"\\\&":"\\\&amp;","<":"\\\&lt;",">":"\\\&gt;",'"':"\\\&quot;","'":"\\\&#39;"}\\\[c]))}
-function fillCountries(){const sel=$("country"),codes=\\\[...new Set(allChannels.map(x=>x.country).filter(Boolean))].sort();sel.innerHTML='<option value="">همه کشورها</option>';codes.forEach(code=>{const o=document.createElement("option");o.value=code;o.textContent=countryName(code);sel.appendChild(o)})}
-function renderStats(){$("totalCount").textContent=allChannels.length.toLocaleString("fa");$("kurCount").textContent=allChannels.filter(c=>c.languages.includes("kur")).length.toLocaleString("fa");$("fasCount").textContent=allChannels.filter(c=>c.languages.includes("fas")).length.toLocaleString("fa")}
-function renderChannels(){
- const q=$("search").value.trim().toLowerCase(),lang=$("language").value,country=$("country").value,category=$("category").value;
- let filtered=allChannels.filter(ch=>{const names=\\\[ch.name,...(ch.alt\\\_names||\\\[])].join(" ").toLowerCase();return(!q||names.includes(q))\\\&\\\&(!lang||ch.languages.includes(lang))\\\&\\\&(!country||ch.country===country)\\\&\\\&(!category||(ch.categories||\\\[]).includes(category))});
- if(viewMode==="favorites")filtered=filtered.filter(c=>getSaved("mkn-favs").includes(c.name));
- if(viewMode==="recent")filtered=filtered.filter(c=>getSaved("mkn-recent").includes(c.name));
- $("count").textContent="شبکه‌های قابل نمایش: "+filtered.length.toLocaleString("fa");
- channelsBox.replaceChildren();const frag=document.createDocumentFragment();
- filtered.forEach(ch=>{const card=document.createElement("button");card.type="button";card.className="channel";
-  if(ch.logo){const img=document.createElement("img");img.src=ch.logo;img.alt="";img.loading="lazy";img.onerror=()=>img.remove();card.appendChild(img)}
-  const title=document.createElement("strong");title.textContent=ch.name;card.appendChild(title);
-  const c=document.createElement("small");c.textContent=countryName(ch.country);card.appendChild(c);
-  const badge=document.createElement("span");badge.className="badge";badge.textContent=(ch.languages||\\\[]).join(" • ")||ch.source||"TV";card.appendChild(badge);
-  card.addEventListener("click",()=>playChannel(ch));frag.appendChild(card)
- });channelsBox.appendChild(frag);$("loadError").textContent=filtered.length?"":"شبکه‌ای با این فیلتر پیدا نشد.";
-}
-function getSaved(key){try{return JSON.parse(localStorage.getItem(key)||"\\\[]")}catch(e){return \\\[]}}
-function saveName(key,name){const a=getSaved(key).filter(x=>x!==name);a.unshift(name);localStorage.setItem(key,JSON.stringify(a.slice(0,100)))}
-function stopCurrent(){if(activeHls){activeHls.destroy();activeHls=null}video.pause();video.removeAttribute("src");video.load();$("qualitySelect").innerHTML='<option value="-1">کیفیت خودکار</option>'}
-async function playChannel(ch){
- currentChannel=ch;const urls=ch.streams.map(s=>s.url).filter(Boolean);if(!urls.length){setStatus("نشانی پخش موجود نیست.");return}
- stopCurrent();$("nowTitle").textContent=ch.name;saveName("mkn-recent",ch.name);setStatus("در حال اتصال به شبکه...");
- for(let i=0;i<urls.length;i++){
-  const url=urls\\\[i];try{
-   if(window.Hls\\\&\\\&Hls.isSupported()\\\&\\\&(/\\\\.m3u8($|\\\\?)/i.test(url)||url.includes(".m3u8"))){
-    const h=new Hls({enableWorker:true,lowLatencyMode:false,startLevel:-1,capLevelToPlayerSize:true,maxBufferLength:20});activeHls=h;h.loadSource(url);h.attachMedia(video);
-    const success=await new Promise(resolve=>{let done=false;const finish=v=>{if(!done){done=true;resolve(v)}};h.on(Hls.Events.MANIFEST\\\_PARSED,()=>finish(true));h.on(Hls.Events.ERROR,(ev,d)=>{if(d.fatal)finish(false)});setTimeout(()=>finish(false),12000)});
-    if(success){const sel=$("qualitySelect");sel.innerHTML='<option value="-1">کیفیت خودکار</option>';h.levels.forEach((l,n)=>{const o=document.createElement("option");o.value=n;o.textContent=l.height?l.height+"p":"کیفیت "+(n+1);sel.appendChild(o)});video.play().catch(()=>{});setStatus("در حال پخش: "+ch.name);return}
-    h.destroy();if(activeHls===h)activeHls=null;
-   }else{video.src=url;await video.play();setStatus("در حال پخش: "+ch.name);return}
-  }catch(e){stopCurrent()}
- }
- setStatus("این شبکه و آدرس‌های جایگزین آن در حال حاضر قابل پخش نیستند یا محدودیت منطقه‌ای دارند.");
-}
-$("qualitySelect").addEventListener("change",e=>{if(activeHls)activeHls.currentLevel=Number(e.target.value)});
-$("stopBtn").onclick=()=>{stopCurrent();setStatus("پخش متوقف شد.")};
-$("fullBtn").onclick=()=>{const box=document.querySelector(".player-box");if(box.requestFullscreen)box.requestFullscreen();else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen()};
-$("favoriteBtn").onclick=()=>{if(!currentChannel)return;saveName("mkn-favs",currentChannel.name);$("favoriteBtn").textContent="★ ذخیره شد";};
-\\\["search","language","country","category"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",renderChannels));
-document.querySelectorAll("\\\[data-lang]").forEach(b=>b.onclick=()=>{$("language").value=b.dataset.lang;viewMode="all";renderChannels()});
-$("showFavorites").onclick=()=>{viewMode="favorites";renderChannels()};$("showRecent").onclick=()=>{viewMode="recent";renderChannels()};$("showAll").onclick=()=>{viewMode="all";renderChannels()};
-function updateClock(){const d=new Date();$("studioClock").textContent=d.toLocaleDateString("en-CA")+" "+d.toLocaleTimeString("en-GB")}updateClock();setInterval(updateClock,1000);
-$("checkAdmin").onclick=async()=>{try{const r=await fetch(AUTH\\\_ENDPOINT,{credentials:"include",headers:{Accept:"application/json"}});if(!r.ok)throw Error("no session");const data=await r.json();if(data\\\&\\\&data.isAdmin){$("studioTools").classList.remove("hidden");$("adminState").textContent="ورود مدیر توسط سرور تأیید شد."}else throw Error("not admin")}catch(e){$("adminState").textContent="سرور احراز هویت مدیر هنوز متصل نیست؛ ابزارهای استودیو قفل ماندند."}};
-$("playMyVideo").onclick=()=>{const f=$("myVideoFile").files\\\[0];if(!f)return alert("ابتدا فایل ویدئو را انتخاب کنید.");if(studioUrl)URL.revokeObjectURL(studioUrl);studioUrl=URL.createObjectURL(f);$("myVideo").src=studioUrl;$("myVideo").muted=false;$("myVideo").play().catch(()=>{})};
-$("cameraBtn").onclick=async()=>{try{mediaStream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});$("myVideo").srcObject=mediaStream;$("myVideo").muted=true;await $("myVideo").play()}catch(e){alert("اجازه دوربین/میکروفون داده نشد یا مرورگر از آن پشتیبانی نمی‌کند.")}};
-$("stopCamera").onclick=()=>{if(mediaStream)mediaStream.getTracks().forEach(t=>t.stop());mediaStream=null;$("myVideo").srcObject=null};
-$("captionInput").oninput=e=>$("studioCaption").textContent=e.target.value;$("captionSize").onchange=e=>$("studioCaption").style.fontSize=e.target.value+"px";$("captionColor").oninput=e=>$("studioCaption").style.color=e.target.value;
-$("toggleCaption").onclick=()=>{captionVisible=!captionVisible;$("studioCaption").style.display=captionVisible?"block":"none"};
-$("updateTicker").onclick=()=>{$("tickerText").textContent=$("tickerInput").value;$("studioTicker").style.background=$("tickerColor").value};$("tickerColor").oninput=e=>$("studioTicker").style.background=e.target.value;
-$("toggleTicker").onclick=()=>{tickerVisible=!tickerVisible;$("studioTicker").style.display=tickerVisible?"block":"none"};
-const DB\\\_NAME="MKN314\\\_PRIVATE\\\_ARCHIVE",STORE="recordings";
-function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB\\\_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(STORE,{keyPath:"id",autoIncrement:true});req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
-async function archiveSave(blob){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readwrite"),req=tx.objectStore(STORE).add({title:"MKN314 Recording "+new Date().toLocaleString(),created:Date.now(),blob,type:blob.type});req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
-async function archiveList(){const db=await openDB();return new Promise((resolve,reject)=>{const req=db.transaction(STORE).objectStore(STORE).getAll();req.onsuccess=()=>resolve(req.result.reverse());req.onerror=()=>reject(req.error)})}
-async function refreshArchive(){try{const items=await archiveList();$("archiveList").replaceChildren();items.forEach(item=>{const row=document.createElement("div");row.className="archive-item";const name=document.createElement("span");name.textContent=item.title;const play=document.createElement("button");play.textContent="پخش";play.onclick=()=>{const url=URL.createObjectURL(item.blob);$("myVideo").src=url;$("myVideo").play().catch(()=>{});$("studioTools").classList.remove("hidden")};const del=document.createElement("button");del.className="danger";del.textContent="حذف";del.onclick=async()=>{const db=await openDB();db.transaction(STORE,"readwrite").objectStore(STORE).delete(item.id);refreshArchive()};row.append(name,play,del);$("archiveList").appendChild(row)});$("archiveStatus").textContent=items.length+" ویدئو در آرشیو محلی."}catch(e){$("archiveStatus").textContent="مرورگر از آرشیو محلی پشتیبانی نکرد."}}
-$("refreshArchive").onclick=refreshArchive;
-$("recordBtn").onclick=()=>{const v=$("myVideo");const stream=v.srcObject||v.captureStream?.();if(!stream){alert("ابتدا فایل یا دوربین را برای پیش‌نمایش فعال کنید.");return}if(!window.MediaRecorder){alert("مرورگر از ضبط پشتیبانی نمی‌کند.");return}recordChunks=\\\[];try{recorder=new MediaRecorder(stream);recorder.ondataavailable=e=>{if(e.data.size)recordChunks.push(e.data)};recorder.onstop=async()=>{const blob=new Blob(recordChunks,{type:recorder.mimeType||"video/webm"});try{await archiveSave(blob);$("archiveStatus").textContent="ویدئو در آرشیو خصوصی همین دستگاه ذخیره شد.";refreshArchive()}catch(e){$("archiveStatus").textContent="ذخیره ناموفق؛ فضای ذخیره‌سازی مرورگر ممکن است کافی نباشد."}};recorder.start(1000);$("recordBtn").disabled=true;$("stopRecord").disabled=false}catch(e){alert("شروع ضبط ناموفق بود.")}};
-$("stopRecord").onclick=()=>{if(recorder\\\&\\\&recorder.state!=="inactive")recorder.stop();$("recordBtn").disabled=false;$("stopRecord").disabled=true};
-function translateUrl(lang,url){return "https://translate.google.com/translate?sl=auto\\\&tl="+encodeURIComponent(lang)+"\\\&u="+encodeURIComponent(url)}
-$("translatePage").onclick=()=>window.open(translateUrl($("pageLanguage").value,location.href),"\\\_blank","noopener");
-$("openMainSite").onclick=()=>window.open("https://mkn314.com/","\\\_blank","noopener");
-$("translateMainSite").onclick=()=>window.open(translateUrl($("siteLanguage").value,"https://mkn314.com/"),"\\\_blank","noopener");
-$("expandMainSite").onclick=()=>{const f=$("showcaseFrame");if(f.requestFullscreen)f.requestFullscreen()};
-loadChannels();refreshArchive();
 
+const API="https://iptv-org.github.io/api/";
+const PAGE_SIZE=60;
+
+const SOURCES=[
+ {name:"IPTV-ORG Global",url:"https://iptv-org.github.io/iptv/index.m3u"},
+ {name:"Kurdish All",url:"https://iman-py.github.io/open-tv-atlas/playlists/kur/all.m3u"},
+ {name:"Kurdish HD",url:"https://iman-py.github.io/open-tv-atlas/playlists/kur/hd.m3u"},
+ {name:"Kurdish News",url:"https://iman-py.github.io/open-tv-atlas/playlists/kur/news.m3u"},
+ {name:"Persian",url:"https://iptv-org.github.io/iptv/languages/fas.m3u"},
+ {name:"Arabic",url:"https://iptv-org.github.io/iptv/languages/ara.m3u"},
+ {name:"Turkish",url:"https://iptv-org.github.io/iptv/languages/tur.m3u"},
+ {name:"English",url:"https://i ptv-org.github.io/iptv/languages/eng.m3u"},
+ {name:"News",url:"https://iptv-org.github.io/iptv/categories/news.m3u"},
+ {name:"Sports",url:"https://iptv-org.github.io/iptv/categories/sports.m3u"},
+ {name:"Movies",url:"https://iptv-org.github.io/iptv/categories/movies.m3u"},
+ {name:"Music",url:"https://iptv-org.github.io/iptv/categories/music.m3u"},
+ {name:"Kids",url:"https://iptv-org.github.io/iptv/categories/kids.m3u"},
+ {name:"Documentary",url:"https://iptv-org.github.io/iptv/categories/documentary.m3u"}
+];
+
+const $=id=>document.getElementById(id);
+const video=$("video");
+
+let allChannels=[];
+let filtered=[];
+let current=null;
+let hls=null;
+let page=1;
+let view="all";
+let localObjectURL=null;
+let captionURL=null;
+let loadController=null;
+
+function readStorage(key,fallback){
+ try{
+  const value=JSON.parse(localStorage.getItem(key));
+  return value===null?fallback:value;
+ }catch{return fallback}
+}
+function writeStorage(key,value){
+ try{localStorage.setItem(key,JSON.stringify(value))}
+ catch(error){console.warn("Storage unavailable",error)}
+}
+let favorites=readStorage("mkn314_favorites",[]);
+let recent=readStorage("mkn314_recent",[]);
+
+function clean(value){
+ return String(value??"").replace(/[\u0000-\u001f]/g,"").trim();
+}
+function esc(value){
+ return clean(value).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
+}
+function normalize(value){
+ return Array.isArray(value)?value.map(normalize).join(" "):clean(value);
+}
+
+function guessLanguage(text){
+ const s=String(text||"").toLowerCase();
+ if(/kurd|kur|sorani|کورد/.test(s))return "kur";
+ if(/persian|farsi|فارسی/.test(s))return "fas";
+ if(/arab|عربی/.test(s))return "ara";
+ if(/turk|ترکی/.test(s))return "tur";
+ if(/english|eng|british|american/.test(s))return "eng";
+ return "other";
+}
+function guessCategory(text){
+ const s=String(text||"").toLowerCase();
+ if(/football|soccer|فوتبال/.test(s))return "فوتبال";
+ if(/news|خبر|اخبار/.test(s))return "اخبار";
+ if(/sport|ورزش/.test(s))return "ورزش";
+ if(/movie|film|سینما|فیلم/.test(s))return "فیلم";
+ if(/series|سریال/.test(s))return "سریال";
+ if(/kid|child|کودک/.test(s))return "کودک";
+ if(/music|موسیقی/.test(s))return "موسیقی";
+ if(/documentary|مستند/.test(s))return "مستند";
+ if(/relig|مذهب/.test(s))return "مذهبی";
+ if(/education|آموزش/.test(s))return "آموزش";
+ if(/economic|business|اقتصاد/.test(s))return "اقتصادی";
+ if(/politic|سیاست/.test(s))return "سیاسی";
+ if(/entertainment|سرگرمی/.test(s))return "سرگرمی";
+ if(/culture|art|فرهنگ|هنر/.test(s))return "فرهنگ و هنر";
+ return "عمومی";
+}
+function makeChannel(name,url,meta={}){
+ return {
+  id:clean(meta.id)||url,
+  name:clean(name)||"Unknown channel",
+  url:clean(url),
+  logo:clean(meta.logo),
+  country:clean(meta.country)||"نامشخص",
+  lang:clean(meta.lang)||guessLanguage(name+" "+meta.language),
+  category:clean(meta.category)||guessCategory(name+" "+meta.group),
+  group:clean(meta.group)
+ };
+}
+
+function parseM3U(text){
+ const lines=String(text||"").split(/\r?\n/);
+ const result=[];
+ let info="";
+ for(const raw of lines){
+  const line=raw.trim();
+  if(line.startsWith("#EXTINF")){info=line;continue}
+  if(!line||line.startsWith("#")||!/^https?:\/\//i.test(line))continue;
+  const comma=info.lastIndexOf(",");
+  const name=comma>=0?info.slice(comma+1).trim():"Unknown channel";
+  const attr=(key)=>(info.match(new RegExp(key+'="([^"]*)"',"i"))||[])[1]||"";
+  const logo=attr("tvg-logo");
+  const country=attr("tvg-country");
+  const language=attr("tvg-language");
+  const group=attr("group-title");
+  result.push(makeChannel(name,line,{
+   logo,country,language,group,
+   lang:guessLanguage(language+" "+name),
+   category:guessCategory(group+" "+name)
+  }));
+  info="";
+ }
+ return result;
+}
+
+async function fetchText(url,timeout=22000,signal){
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),timeout);
+ const abort=()=>controller.abort();
+ if(signal)signal.addEventListener("abort",abort,{once:true});
+ try{
+  const response=await fetch(url,{signal:controller.signal,cache:"no-store"});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  return await response.text();
+ }finally{
+  clearTimeout(timer);
+  if(signal)signal.removeEventListener("abort",abort);
+ }
+}
+async function fetchJSON(url,signal){
+ return JSON.parse(await fetchText(url,22000,signal));
+}
+
+async function loadAPI(signal){
+ const [channels,streams,logos]=await Promise.all([
+  fetchJSON(API+"channels.json",signal),
+  fetchJSON(API+"streams.json",signal),
+  fetchJSON(API+"logos.json",signal).catch(()=>[])
+ ]);
+ const channelMap=new Map((channels||[]).map(c=>[c.id,c]));
+ const logoMap=new Map();
+ for(const item of logos||[]){
+  if(item.channel&&item.url&&!logoMap.has(item.channel))logoMap.set(item.channel,item.url) ;
+ }
+ return (streams||[]).filter(s=>s.url).map(s=>{
+  const c=channelMap.get(s.channel)||{};
+  return makeChannel(c.name||s.channel,s.url,{
+   id:s.channel,
+   logo:logoMap.get(s.channel)||c.logo||"",
+   country:normalize(c.country),
+   language:normalize(c.languages),
+   lang:guessLanguage(normalize(c.languages)+" "+c.name),
+   category:guessCategory(normalize(c.categories)+" "+c.name)
+  });
+ });
+}
+
+async function loadChannels(){
+ if(loadController)loadController.abort();
+ loadController=new AbortController();
+ const signal=loadController.signal;
+ $("status").textContent="در حال دریافت منابع...";
+ $("channels").innerHTML='<div class="empty">در حال بارگذاری فهرست شبکه‌ها...</div>';
+ const jobs=[
+  loadAPI(signal),
+  ...SOURCES.map(source=>fetchText(source.url,22000,signal).then(parseM3U))
+ ];
+ const results=await Promise.allSettled(jobs);
+ if(signal.aborted)return;
+
+ const merged=[];
+ let success=0;
+ for(const result of results){
+  if(result.status==="fulfilled"){
+   success++;
+   if(Array.isArray(result.value))merged.push(...result.value);
+  }
+ }
+ const map=new Map();
+ for(const channel of merged){
+  if(!channel.url)continue;
+  const old=map.get(channel.url);
+  if(!old)map.set(channel.url,channel);
+  else{
+   if(!old.logo&&channel.logo)old.logo=channel.logo;
+   if(old.country==="نامشخص"&&channel.country!=="نامشخص")old.country=channel.country;
+   if(old.lang==="other"&&channel.lang!=="other")old.lang=channel.lang;
+  }
+ }
+ allChannels=[...map.values()];
+ populateCountries();
+ $("status").textContent=
+  `${allChannels.length.toLocaleString("fa-IR")} شبکه ـ ${success} منبع پاسخ داد`;
+ applyFilters();
+ if(!success)$("status").textContent="هیچ منبعی پاسخ نداد؛ اتصال یا محدودیت CORS را بررسی کنید.";
+}
+
+function populateCountries(){
+ const select=$("country");
+ const old=select.value;
+ const countries=[...new Set(allChannels.map(c=>c.country).filter(c=>c&&c!=="نامشخص"))].sort();
+ select.innerHTML='<option value="">همه کشورها</option>'+
+  countries.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");
+ if(countries.includes(old))select.value=old;
+}
+
+function applyFilters(){
+ const query=$("search").value.toLowerCase().trim();
+ const category=$("category").value;
+ const language=$("language").value;
+ const country=$("country").value;
+
+ filtered=allChannels.filter(c=>{
+  const text=(c.name+" "+c.country+" "+c.lang+" "+c.category+" "+c.group).toLowerCase();
+  if(query&&!text.includes(query))return false;
+  if(category&&c.category!==category)return false;
+  if(language&&c.lang!==language)return false;
+  if(country&&c.country!==country)return false;
+  if(view==="favorites"&&!favorites.includes(c.url))return false;
+  if(view==="recent"&&!recent.some(r=>r.url===c.url))return false;
+  return true;
+ });
+ page=1;
+ render();
+}
+
+function render(){
+ const start=(page-1)*PAGE_SIZE;
+ const items=filtered.slice(start,start+PAGE_SIZE);
+ $("channelCount").textContent=filtered.length.toLocaleString("fa-IR")+" شبکه";
+
+ if(!items.length){
+  $("channels").innerHTML='<div class="empty">شبکه‌ای پیدا نشد.</div>';
+ }else{
+  $("channels").innerHTML=items.map(c=>{
+   const isFav=favorites.includes(c.url);
+   const active=current&&current.url===c.url;
+   const logo=c.logo;
+   return `<article class="channel ${active?"active":""}" data-url="${esc(c.url)}">
+    <button class="fav" data-fav="${esc(c.url)}" title="علاقه‌مندی">${isFav?"★":"☆"}</button>
+    ${logo?
+     `<img class="channel-logo" loading="lazy" src="${esc(logo)}" alt="لوگوی ${esc(c.name)}">`:
+     `<div class="channel-logo" style="display:grid;place-items:center;color:#193653">MKN314</div>`}
+    <h3>${esc(c.name)}</h3>
+    <p>کشور: ${esc(c.country)}</p>
+    <p>زبان: ${esc(c.lang)}</p>
+    <p>دسته: ${esc(c.category)}</p>
+   </article>`;
+  }).join("");
+ }
+ const pages=Math.ceil(filtered.length/PAGE_SIZE);
+ $("pagination").innerHTML=pages>1?
+  `<button class="btn small" id="prevPage" ${page===1?"disabled":""}>قبلی</button>
+   <span style="padding:9px;color:var(--muted)">صفحه ${page} از ${pages}</span>
+   <button class="btn small" id="nextPage" ${page===pages?"disabled":""}>بعدی</button>`:"";
+ const prev=$("prevPage"),next=$("nextPage");
+ if(prev)prev.onclick=()=>{if(page>1){page--;render()}};
+ if(next)next.onclick=()=>{if(page<pages){page++;render()}};
+}
+
+function addRecent(channel){
+ recent=recent.filter(r=>r.url!==channel.url);
+ recent.unshift({url:channel.url,name:channel.name});
+ recent=recent.slice(0,30);
+ writeStorage("mkn314_recent",recent);
+}
+
+function destroyHLS(){
+ if(hls){hls.destroy();hls=null}
+ $("quality").innerHTML='<option value="-1">کیفیت خودکار</option>';
+}
+function stopPlayback(){
+ destroyHLS();
+ video.pause();
+ video.removeAttribute("src");
+ video.load();
+ current=null;
+ $("nowTitle").textContent="پخش متوقف شد";
+ render();
+}
+
+function playChannel(channel){
+ if(!channel||!channel.url)return;
+ destroyHLS();
+ current=channel;
+ $("nowTitle").textContent=channel.name;
+ video.pause();
+ video.removeAttribute("src");
+ video.load();
+
+ const url=channel.url;
+ if(/\.m3u8($|\?)/i.test(url)){
+  if(window.Hls&&Hls.isSupported()){
+   hls=new Hls({enableWorker:true,maxBufferLength:25});
+   hls.on(Hls.Events.ERROR,(_,data)=>{
+    if(data.fatal){
+     $("nowTitle").textContent="خطای پخش؛ منبع ممکن است محدود یا غیرفعال باشد";
+     destroyHLS();
+    }
+   });
+   hls.on(Hls.Events.MANIFEST_PARSED,()=>{
+    const levels=hls.levels||[];
+    $("quality").innerHTML='<option value="-1">کیفیت خودکار</option>'+
+     levels.map((level,index)=>
+      `<option value="${index}">${level.height?level.height+"p":"کیفیت "+(index+1)}</option>`
+     ).join("");
+    video.play().catch(()=>{$("nowTitle").textContent="برای شروع پخش دکمه Play را بزنید"});
+   });
+   hls.loadSource(url);
+   hls.attachMedia(video);
+  }else if(video.canPlayType("application/vnd.apple.mpegurl")){
+   video.src=url;
+   video.play().catch(()=>{});
+  }else{
+   $("nowTitle").textContent="مرورگر از پخش HLS پشتیبانی نمی‌کند";
+  }
+ }else{
+  video.src=url;
+  video.play().catch(()=>{$("nowTitle").textContent="برای شروع پخش دکمه Play را بزنید"});
+ }
+ addRecent(channel);
+ render();
+}
+
+$("channels").addEventListener("click",event=>{
+ const favButton=event.target.closest("[data-fav]");
+ if(favButton){
+  const url=favButton.dataset.fav;
+  favorites=favorites.includes(url)?
+   favorites.filter(item=>item!==url):[...favorites,url];
+  writeStorage("mkn314_favorites",favorites);
+  render();
+  return;
+ }
+ const card=event.target.closest(".channel");
+ if(card){
+  const channel=allChannels.find(c=>c.url===card.dataset.url);
+  if(channel)playChannel(channel);
+ }
+});
+
+$("search").addEventListener("input",applyFilters);
+$("category").addEventListener("change",applyFilters);
+$("language").addEventListener("change",applyFilters);
+$("country").addEventListener("change",applyFilters);
+
+document.querySelectorAll("[data-view]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  view=button.dataset.view;
+  applyFilters();
+ });
+});
+
+$("stopBtn").onclick=stopPlayback;
+$("retryBtn").onclick=()=>{if(current)playChannel(current)};
+$("reloadBtn").onclick=()=>loadChannels().catch(error=>{
+ console.error(error);
+ $("status").textContent="خطا در بازخوانی منابع";
+});
+
+$("quality").addEventListener("change",()=>{
+ if(hls)hls.currentLevel=Number($("quality").value);
+});
+
+$("fullscreenBtn").onclick=async()=>{
+ const target=document.querySelector(".video-wrap");
+ try{
+  if(document.fullscreenElement)await document.exitFullscreen();
+  else if(target.requestFullscreen)await target.requestFullscreen();
+ }catch(error){console.warn("Fullscreen unavailable",error)}
+};
+
+$("playLocal").onclick=()=>{
+ const file=$("localVideo").files[0];
+ if(!file){alert("ابتدا یک فایل ویدئویی انتخاب کنید.");return}
+ destroyHLS();
+ if(localObjectURL)URL.revokeObjectURL(localObjectURL);
+ localObjectURL=URL.createObjectURL(file);
+ current=null;
+ video.src=localObjectURL;
+ video.play().catch(()=>{});
+ $("nowTitle").textContent="فایل محلی: "+file.name;
+ $("studioStatus").textContent="فایل محلی در حال پخش است.";
+ render();
+};
+
+$("setTicker").onclick=()=>{
+ const value=$("tickerInput").value.trim();
+ if(value)$("tickerText").textContent=value;
+};
+
+$("setCaption").onclick=()=>{
+ const value=$("captionInput").value.trim();
+ if(captionURL){URL.revokeObjectURL(captionURL);captionURL=null}
+ const old=video.querySelector('track[data-mkn-caption="true"]');
+ if(old)old.remove();
+ if(!value)return;
+ const blob=new Blob([
+  "WEBVTT\n\n00:00:00.000 --> 23:59:59.000\n"+value
+ ],{type:"text/vtt"});
+ captionURL=URL.createObjectURL(blob);
+ const track=document.createElement("track");
+ track.kind="captions";
+ track.label="MKN314";
+ track.srclang="fa";
+ track.src=captionURL;
+ track.default=true;
+ track.dataset.mknCaption="true";
+ video.appendChild(track);
+ $("studioStatus").textContent="زیرنویس اضافه شد؛ نمایش آن به پشتیبانی مرورگر بستگی دارد.";
+};
+
+function updateClock(){
+ $("clock").textContent=new Date().toLocaleTimeString("fa-IR");
+}
+updateClock();
+setInterval(updateClock,1000);
+
+window.addEventListener("beforeunload",()=>{
+ if(loadController)loadController.abort();
+ destroyHLS();
+ if(localObjectURL)URL.revokeObjectURL(localObjectURL);
+ if(captionURL)URL.revokeObjectURL(captionURL);
+});
+
+loadChannels().catch(error=>{
+ console.error(error);
+ $("status").textContent="بارگذاری منابع ناموفق بود.";
+ $("channels").innerHTML='<div class="empty">اتصال اینترنت یا محدودیت CORS را بررسی کنید.</div>';
+});
 </body>
 </html>
-
