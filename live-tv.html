@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07101f">
+<title>MKN314 WORLD LIVE TV</title>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<style>
+:root{--bg:#07101f;--panel:#101e32;--cyan:#00d9ff;--gold:#e8bd58;--text:#f2f6ff;--muted:#9aacc3;--border:#263c58}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#173653,#07101f 65%);color:var(--text);font-family:Arial,Tahoma,sans-serif}
+header{text-align:center;padding:24px 14px;background:linear-gradient(120deg,#07101f,#12304a);border-bottom:1px solid var(--border)}
+.logo{width:105px;height:85px;object-fit:contain;display:block;margin:auto auto 8px}
+h1{margin:8px 0;color:var(--cyan);font-size:27px}
+header p{color:var(--muted)}
+.container{max-width:1250px;margin:auto;padding:15px}
+.panel{background:linear-gradient(145deg,#142740,#0b1729);border:1px solid var(--border);border-radius:17px;padding:15px;margin-bottom:16px;box-shadow:0 12px 30px #0005}
+.section-title{color:var(--gold);font-size:19px;margin:0 0 13px}
+.player-box{background:#000;border:1px solid var(--border);border-radius:15px;overflow:hidden}
+video{display:block;width:100%;max-height:65vh;background:#000;aspect-ratio:16/9}
+.now-playing{padding:12px;background:#0b1729}
+#nowTitle{font-weight:bold;color:var(--cyan)}
+#status{font-size:13px;color:var(--muted);margin-top:6px}
+.controls,.filters{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+input,select,button{border:1px solid var(--border);border-radius:10px;padding:11px;background:#0a1728;color:var(--text);font-size:14px;max-width:100%}
+input{flex:1;min-width:160px}
+select{min-width:130px}
+button{cursor:pointer;background:linear-gradient(135deg,#087eaa,#075078);border:1px solid #1aa6d0;font-weight:bold}
+button.secondary{background:#182b43;border-color:var(--border)}
+button:hover{filter:brightness(1.2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px;margin-top:14px}
+.channel{background:linear-gradient(145deg,#1a304c,#0b1729);border:1px solid var(--border);border-radius:13px;padding:12px;text-align:center;cursor:pointer;min-height:145px;transition:.2s}
+.channel:hover{transform:translateY(-3px);border-color:var(--cyan)}
+.channel img{width:65px;height:48px;object-fit:contain;margin:3px auto 8px}
+.channel strong{display:block;font-size:13px;line-height:1.5}
+.channel small{display:block;color:var(--muted);margin-top:5px}
+.badge{display:inline-block;color:var(--gold);font-size:11px;margin-top:6px}
+.notice{color:var(--muted);font-size:13px;line-height:1.8}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
+@media(max-width:600px){h1{font-size:21px}.container{padding:10px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.channel{padding:9px;min-height:130px}input,select{width:100%}}
+</style>
+</head>
+<body>
+
+<header>
+<img class="logo" src="https://mkn314.wordpress.com/wp-content/uploads/2026/12/addtext_12-28-08.22.53.png?w=1024" alt="MKN314 Official Logo">
+<h1>MKN314 WORLD LIVE TV</h1>
+<p>Global Television • Kurdish • Persian • Arabic • Turkish • English</p>
+</header>
+
+<main class="container">
+
+<section class="panel">
+<h2 class="section-title">📺 پخش زنده تلویزیون</h2>
+<div class="player-box">
+<video id="video" controls playsinline preload="none"></video>
+<div class="now-playing">
+<div id="nowTitle">یک شبکه را انتخاب کنید</div>
+<div id="status">در انتظار بارگذاری شبکه‌ها...</div>
+</div>
+</div>
+<div class="controls">
+<button class="secondary" id="stopBtn">توقف پخش</button>
+<button class="secondary" id="fullBtn">تمام صفحه</button>
+<select id="qualitySelect"><option value="-1">کیفیت خودکار</option></select>
+</div>
+<p class="notice">کیفیت پخش به اینترنت و امکانات شبکه بستگی دارد. همه شبکه‌ها ممکن است در تمام کشورها قابل پخش نباشند.</p>
+</section>
+
+<section class="panel">
+<h2 class="section-title">🌍 شبکه‌های تلویزیونی جهان</h2>
+<div class="filters">
+<input id="search" type="search" placeholder="جست‌وجوی نام شبکه...">
+<select id="language">
+<option value="">همه زبان‌ها</option>
+<option value="kur">کوردی</option>
+<option value="fas">فارسی</option>
+<option value="ara">عربی</option>
+<option value="tur">ترکی</option>
+<option value="eng">انگلیسی</option>
+</select>
+<select id="country"><option value="">همه کشورها</option></select>
+<select id="category">
+<option value="">همه دسته‌ها</option>
+<option value="news">اخبار</option>
+<option value="sports">ورزشی</option>
+<option value="movies">فیلم</option>
+<option value="music">موسیقی</option>
+<option value="general">عمومی</option>
+<option value="education">آموزشی</option>
+</select>
+</div>
+<p id="count" class="notice">در حال بارگذاری شبکه‌ها...</p>
+<div id="channels" class="grid"></div>
+<p id="loadError" class="notice"></p>
+</section>
+
+<section class="panel">
+<h2 class="section-title">🎬 MKN314 STUDIO | شبکه اختصاصی من</h2>
+<p class="notice">انتخاب و پخش فایل ویدئویی از دستگاه خودتان:</p>
+<div class="controls">
+<input id="myVideoFile" type="file" accept="video/*">
+<button id="playMyVideo">پخش ویدئوی من</button>
+<button class="secondary" id="stopMyVideo">توقف</button>
+</div>
+<video id="myVideo" controls playsinline style="margin-top:12px;border-radius:12px"></video>
+<p class="notice">این قسمت فعلاً فایل را روی همین دستگاه پخش می‌کند. برای پخش عمومی و زنده به همه بازدیدکنندگان، سرور پخش زنده لازم است.</p>
+</section>
+
+<section class="panel">
+<h2 class="section-title">🌐 زبان و ترجمه</h2>
+<p class="notice">شبکه‌ها بر اساس زبان موجود دسته‌بندی می‌شوند. ترجمه هم‌زمان صدا و ساخت زیرنویس زنده نیازمند اتصال سرویس ترجمه جداگانه است.</p>
+</section>
+</main>
+
+<footer>ℳ𝒦𝒩³¹⁴ — MKN314 WORLD LIVE TV</footer>
+
+<script>
+"use strict";
+
+const API="https://iptv-org.github.io/api/";
+const video=document.getElementById("video");
+const channelsBox=document.getElementById("channels");
+let allChannels=[];
+let activeHls=null;
+let studioUrl=null;
+
+function setStatus(t){document.getElementById("status").textContent=t;}
+
+async function getJson(file){
+ const r=await fetch(API+file);
+ if(!r.ok)throw new Error(file);
+ return r.json();
+}
+
+function makeMap(items,key){
+ const map=new Map();
+ for(const x of items){
+  if(!x[key])continue;
+  if(!map.has(x[key]))map.set(x[key],[]);
+  map.get(x[key]).push(x);
+ }
+ return map;
+}
+
+function countryName(code){
+ try{return new Intl.DisplayNames(["fa"],{type:"region"}).of(code.toUpperCase());}
+ catch(e){return code||"";}
+}
+
+async function loadChannels(){
+ setStatus("در حال دریافت شبکه‌ها...");
+ try{
+  const results=await Promise.allSettled([
+   getJson("channels.json"),
+   getJson("streams.json"),
+   getJson("feeds.json"),
+   getJson("logos.json")
+  ]);
+  if(results[0].status!=="fulfilled"||results[1].status!=="fulfilled")throw new Error("API");
+
+  const channels=results[0].value;
+  const streams=results[1].value;
+  const feeds=results[2].status==="fulfilled"?results[2].value:[];
+  const logos=results[3].status==="fulfilled"?results[3].value:[];
+
+  const sm=makeMap(streams,"channel");
+  const fm=makeMap(feeds,"channel");
+  const lm=makeMap(logos,"channel");
+
+  allChannels=channels.map(ch=>{
+   const ss=sm.get(ch.id)||[];
+   const ff=fm.get(ch.id)||[];
+   const ll=lm.get(ch.id)||[];
+   const logo=ll.find(x=>x.in_use)||ll[0];
+   return {...ch,streams:ss,languages:[...new Set(ff.flatMap(x=>x.languages||[]))],logo:logo?logo.url:""};
+  }).filter(ch=>ch.streams.length>0);
+
+  allChannels.sort((a,b)=>a.name.localeCompare(b.name));
+  fillCountries();
+  renderChannels();
+  setStatus("شبکه‌ها بارگذاری شدند. یک شبکه را انتخاب کنید.");
+ }catch(e){
+  console.error(e);
+  setStatus("ارتباط با سرور برقرار نشد.");
+  document.getElementById("count").textContent="شبکه‌ها بارگذاری نشدند.";
+  document.getElementById("loadError").textContent="اینترنت یا دسترسی به سرور IPTV-ORG را بررسی کنید و صفحه را دوباره بارگذاری کنید.";
+ }
+}
+
+function fillCountries(){
+ const sel=document.getElementById("country");
+ const codes=[...new Set(allChannels.map(x=>x.country).filter(Boolean))].sort();
+ sel.innerHTML='<option value="">همه کشورها</option>';
+ codes.forEach(code=>{
+  const o=document.createElement("option");
+  o.value=code;o.textContent=countryName(code);
+  sel.appendChild(o);
+ });
+}
+
+function renderChannels(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ const lang=document.getElementById("language").value;
+ const country=document.getElementById("country").value;
+ const category=document.getElementById("category").value;
+
+ const filtered=allChannels.filter(ch=>{
+  const names=[ch.name,...(ch.alt_names||[])].join(" ").toLowerCase();
+  return (!q||names.includes(q))&&
+   (!lang||ch.languages.includes(lang))&&
+   (!country||ch.country===country)&&
+   (!category||(ch.categories||[]).includes(category));
+ });
+
+ channelsBox.replaceChildren();
+ document.getElementById("count").textContent="شبکه‌های قابل نمایش: "+filtered.length;
+ const fragment=document.createDocumentFragment();
+
+ filtered.slice(0,500).forEach(ch=>{
+  const card=document.createElement("div");
+  card.className="channel";
+  card.tabIndex=0;
+
+  if(ch.logo){
+   const img=document.createElement("img");
+   img.src=ch.logo;img.alt="";img.loading="lazy";
+   img.onerror=()=>img.remove();
+   card.appendChild(img);
+  }
+
+  const title=document.createElement("strong");
+  title.textContent=ch.name;
+  card.appendChild(title);
+
+  const country=document.createElement("small");
+  country.textContent=countryName(ch.country);
+  card.appendChild(country);
+
+  const badge=document.createElement("span");
+  badge.className="badge";
+  badge.textContent=ch.languages.slice(0,3).join(" • ")||"TV";
+  card.appendChild(badge);
+
+  card.addEventListener("click",()=>playChannel(ch));
+  card.addEventListener("keydown",e=>{
+   if(e.key==="Enter"||e.key===" "){e.preventDefault();playChannel(ch);}
+  });
+  fragment.appendChild(card);
+ });
+ channelsBox.appendChild(fragment);
+ document.getElementById("loadError").textContent=filtered.length?"":"شبکه‌ای پیدا نشد.";
+}
+
+function stopCurrent(){
+ if(activeHls){activeHls.destroy();activeHls=null;}
+ video.pause();video.removeAttribute("src");video.load();
+ document.getElementById("qualitySelect").innerHTML='<option value="-1">کیفیت خودکار</option>';
+}
+
+function playChannel(ch){
+ const stream=ch.streams.find(s=>s.url);
+ if(!stream){setStatus("آدرس پخش موجود نیست.");return;}
+ stopCurrent();
+ document.getElementById("nowTitle").textContent=ch.name;
+ setStatus("در حال اتصال...");
+ const url=stream.url;
+
+ if(window.Hls&&Hls.isSupported()){
+  activeHls=new Hls({enableWorker:true,lowLatencyMode:false,startLevel:-1,capLevelToPlayerSize:true,maxBufferLength:20});
+  const player=activeHls;
+  player.loadSource(url);
+  player.attachMedia(video);
+  player.on(Hls.Events.MANIFEST_PARSED,()=>{
+   if(activeHls!==player)return;
+   const sel=document.getElementById("qualitySelect");
+   sel.innerHTML='<option value="-1">کیفیت خودکار</option>';
+   player.levels.forEach((level,i)=>{
+    const o=document.createElement("option");
+    o.value=i;o.textContent=level.height?level.height+"p":"کیفیت "+(i+1);
+    sel.appendChild(o);
+   });
+   setStatus("شبکه آماده پخش است.");
+   video.play().catch(()=>setStatus("برای پخش، دکمه Play را بزنید."));
+  });
+  player.on(Hls.Events.ERROR,(event,data)=>{
+   if(data.fatal&&activeHls===player){
+    stopCurrent();
+    setStatus("این شبکه قابل پخش نیست یا دسترسی آن محدود است.");
+   }
+  });
+ }else if(video.canPlayType("application/vnd.apple.mpegurl")){
+  video.src=url;
+  video.play().catch(()=>setStatus("برای پخش، دکمه Play را بزنید."));
+ }else{
+  setStatus("مرورگر از این نوع پخش پشتیبانی نمی‌کند.");
+ }
+}
+
+document.getElementById("qualitySelect").addEventListener("change",e=>{
+ if(activeHls)activeHls.currentLevel=Number(e.target.value);
+});
+
+document.getElementById("stopBtn").addEventListener("click",()=>{
+ stopCurrent();setStatus("پخش متوقف شد.");
+});
+
+document.getElementById("fullBtn").addEventListener("click",()=>{
+ const box=document.querySelector(".player-box");
+ if(box.requestFullscreen)box.requestFullscreen();
+ else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen();
+});
+
+["search","language","country","category"].forEach(id=>{
+ document.getElementById(id).addEventListener(id==="search"?"input":"change",renderChannels);
+});
+
+document.getElementById("playMyVideo").addEventListener("click",()=>{
+ const file=document.getElementById("myVideoFile").files[0];
+ if(!file){alert("ابتدا فایل ویدئو را انتخاب کنید.");return;}
+ const myVideo=document.getElementById("myVideo");
+ if(studioUrl)URL.revokeObjectURL(studioUrl);
+ studioUrl=URL.createObjectURL(file);
+ myVideo.src=studioUrl;
+ myVideo.play().catch(()=>{});
+});
+
+document.getElementById("stopMyVideo").addEventListener("click",()=>{
+ const myVideo=document.getElementById("myVideo");
+ myVideo.pause();myVideo.removeAttribute("src");myVideo.load();
+ if(studioUrl){URL.revokeObjectURL(studioUrl);studioUrl=null;}
+});
+
+loadChannels();
+</script>
+</body>
+</html>
