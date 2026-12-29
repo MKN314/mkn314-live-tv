@@ -1,145 +1,154 @@
 "use strict";
-/* =====================================================
-MKN314 WORLD LIVE TV — REPAIRED ENGINE
-===================================================== */
+/* ==========================================
+MKN314 WORLD LIVE TV
+PROFESSIONAL ENGINE
+========================================== */
 const PLAYLISTS = [
-{name:"فهرست جهانی IPTV",url:"https://iptv-org.github.io/iptv/index.m3u"},
-{name:"شبکه‌های کوردی",url:"https://iman-py.github.io/open-tv-atlas/playlists/kur/all.m3u"},
-{name:"شبکه‌های کوردی HD",url:"https://iman-py.github.io/open-tv-atlas/playlists/kur/hd.m3u"},
+{name:"IPTV جهانی",url:"https://iptv-org.github.io/iptv/index.m3u"},
+{name:"کوردی",url:"https://iman-py.github.io/open-tv-atlas/playlists/kur/all.m3u"},
+{name:"کوردی HD",url:"https://iman-py.github.io/open-tv-atlas/playlists/kur/hd.m3u"},
 {name:"اخبار کوردی",url:"https://iman-py.github.io/open-tv-atlas/playlists/kur/news.m3u"},
-{name:"شبکه‌های فارسی",url:"https://iman-py.github.io/open-tv-atlas/playlist.m3u"},
-{name:"شبکه‌های فارسی HD",url:"https://iman-py.github.io/open-tv-atlas/playlist_hd.m3u"},
-{name:"شبکه‌های ایران",url:"https://raw.githubusercontent.com/shayanline/iptv-iran/main/playlists/fa/iran.m3u"},
-{name:"فیلم جهان",url:"https://iptv-org.github.io/iptv/categories/movies.m3u"},
-{name:"سریال جهان",url:"https://iptv-org.github.io/iptv/categories/series.m3u"},
+{name:"فارسی",url:"https://iman-py.github.io/open-tv-atlas/playlist.m3u"},
+{name:"فارسی HD",url:"https://iman-py.github.io/open-tv-atlas/playlist_hd.m3u"},
+{name:"ایران",url:"https://iptv-org.github.io/iptv/countries/ir.m3u"},
+{name:"عراق",url:"https://iptv-org.github.io/iptv/countries/iq.m3u"},
+{name:"ترکیه",url:"https://iptv-org.github.io/iptv/countries/tr.m3u"},
+{name:"عربی",url:"https://iman-py.github.io/open-tv-atlas/playlists/ara/all.m3u"},
+{name:"ترکی",url:"https://iman-py.github.io/open-tv-atlas/playlists/tur/all.m3u"},
+{name:"انگلیسی",url:"https://iman-py.github.io/open-tv-atlas/playlists/eng/all.m3u"},
+{name:"فیلم",url:"https://iptv-org.github.io/iptv/categories/movies.m3u"},
+{name:"سریال",url:"https://iptv-org.github.io/iptv/categories/series.m3u"},
 {name:"اخبار جهان",url:"https://iptv-org.github.io/iptv/categories/news.m3u"},
-{name:"ورزش جهان",url:"https://iptv-org.github.io/iptv/categories/sports.m3u"},
-{name:"موسیقی جهان",url:"https://iptv-org.github.io/iptv/categories/music.m3u"},
-{name:"شبکه‌های کودک",url:"https://iptv-org.github.io/iptv/categories/kids.m3u"},
-{name:"مستند جهان",url:"https://iptv-org.github.io/iptv/categories/documentary.m3u"},
-{name:"شبکه‌های عربی",url:"https://iman-py.github.io/open-tv-atlas/playlists/ara/all.m3u"},
-{name:"شبکه‌های ترکی",url:"https://iman-py.github.io/open-tv-atlas/playlists/tur/all.m3u"},
-{name:"شبکه‌های انگلیسی",url:"https://iman-py.github.io/open-tv-atlas/playlists/eng/all.m3u"},
-{name:"شبکه‌های عراق",url:"https://iptv-org.github.io/iptv/countries/iq.m3u"},
-{name:"شبکه‌های ایران",url:"https://iptv-org.github.io/iptv/countries/ir.m3u"},
-{name:"شبکه‌های ترکیه",url:"https://iptv-org.github.io/iptv/countries/tr.m3u"}
+{name:"ورزش",url:"https://iptv-org.github.io/iptv/categories/sports.m3u"},
+{name:"موسیقی",url:"https://iptv-org.github.io/iptv/categories/music.m3u"},
+{name:"کودک",url:"https://iptv-org.github.io/iptv/categories/kids.m3u"},
+{name:"مستند",url:"https://iptv-org.github.io/iptv/categories/documentary.m3u"}
 ];
 const API = {
 channels:"https://iptv-org.github.io/api/channels.json",
 streams:"https://iptv-org.github.io/api/streams.json",
 logos:"https://iptv-org.github.io/api/logos.json"
 };
+const CONFIG = {
+timeout:25000,
+concurrency:5,
+pageSize:120,
+maxHistory:30,
+maxRetries:3
+};
 const $ = id => document.getElementById(id);
 const video = $("video");
-let channels = [];
-let filtered = [];
-let visibleLimit = 120;
-let hls = null;
-let current = null;
-let currentAttempt = 0;
-let playGeneration = 0;
-let studioStream = null;
-let mediaRecorder = null;
-let recordChunks = [];
-let studioObjectUrl = null;
-let studioLogoUrl = null;
-let subtitleOverlay = null;
-let logoOverlay = null;
-/* ---------------- STORAGE ---------------- */
-const store = {
-get(key,fallback=[]) {
-try {
-return JSON.parse(localStorage.getItem("mkn314_"+key)) ?? fallback;
-} catch {
-return fallback;
-}
+let channels=[];
+let filtered=[];
+let visibleLimit=CONFIG.pageSize;
+let hls=null;
+let current=null;
+let playGeneration=0;
+let loading=false;
+let studioStream=null;
+let mediaRecorder=null;
+let recordChunks=[];
+let studioObjectUrl=null;
+let studioLogoUrl=null;
+let subtitleOverlay=null;
+let logoOverlay=null;
+/* STORAGE */
+const store={
+get(key,fallback=[]){
+try{
+const value=localStorage.getItem("mkn314_"+key);
+return value===null?fallback:JSON.parse(value);
+}catch{return fallback;}
 },
-set(key,value) {
-try {
+set(key,value){
+try{
 localStorage.setItem("mkn314_"+key,JSON.stringify(value));
-} catch(error) {
-console.warn("Storage error:",error);
+return true;
+}catch(error){
+console.warn("Storage:",error);
+return false;
 }
 }
 };
-function clean(value) {
-return String(value ?? "").replace(/\s+/g," ").trim();
+/* HELPERS */
+function clean(value){
+return String(value??"").replace(/\s+/g," ").trim();
 }
-function esc(value) {
-return String(value ?? "").replace(/[&<>"']/g,char=>({
-"&":"&",
-"<":"<",
-">":">",
-'"':""",
-"'":"'"
-})[char]);
+function esc(value){
+return String(value??"").replace(/[&<>"']/g,c=>({
+"&":"&","<":"<",">":">",
+'"':""","'":"'"
+})[c]);
 }
-function langGuess(value) {
-const s=String(value||"").toLowerCase();
-if(/kurd|kurdish|sorani|kurdi|کورد/.test(s)) return "Kurdish";
-if(/persian|farsi|فارسی|iranian/.test(s)) return "Persian";
-if(/arab|عربی/.test(s)) return "Arabic";
-if(/turk|ترکی/.test(s)) return "Turkish";
-if(/english|england|british/.test(s)) return "English";
+function normalizeText(value){
+return clean(value).toLowerCase()
+.replace(/ي/g,"ی")
+.replace(/ك/g,"ک")
+.replace(/[\u064B-\u065F]/g,"");
+}
+function validURL(value){
+try{
+const u=new URL(value);
+return u.protocol==="https:"||u.protocol==="http:";
+}catch{return false;}
+}
+function langGuess(value){
+const s=normalizeText(value);
+if(/kurd|sorani|kurdi|کورد/.test(s))return "Kurdish";
+if(/persian|farsi|فارسی|iranian/.test(s))return "Persian";
+if(/arab|عربی/.test(s))return "Arabic";
+if(/turk|ترکی/.test(s))return "Turkish";
+if(/english|british/.test(s))return "English";
 return "Other";
 }
-function categoryGuess(value) {
-const s=String(value||"").toLowerCase();
-if(/news/.test(s)) return "News";
-if(/sport/.test(s)) return "Sports";
-if(/music/.test(s)) return "Music";
-if(/kid/.test(s)) return "Kids";
-if(/movie|cinema|film/.test(s)) return "Movies";
-if(/series/.test(s)) return "Series";
-if(/documentary/.test(s)) return "Documentary";
+function categoryGuess(value){
+const s=normalizeText(value);
+if(/news|اخبار/.test(s))return "News";
+if(/sport|ورزش/.test(s))return "Sports";
+if(/music|موسیقی/.test(s))return "Music";
+if(/kid|کودک/.test(s))return "Kids";
+if(/movie|film|فیلم/.test(s))return "Movies";
+if(/series|سریال/.test(s))return "Series";
+if(/documentary|مستند/.test(s))return "Documentary";
 return "General";
 }
-/* ---------------- NETWORK ---------------- */
-async function fetchText(url,timeout=20000) {
+function setStatus(message,kind=""){
+if($("playStatus"))$("playStatus").textContent=message;
+if($("playerMessage")){
+$("playerMessage").className="notice "+kind;
+$("playerMessage").textContent=message;
+}
+}
+/* NETWORK */
+async function fetchResource(url,type="text"){
 const controller=new AbortController();
-const timer=setTimeout(()=>controller.abort(),timeout);
-try {
+const timer=setTimeout(()=>controller.abort(),CONFIG.timeout);
+try{
 const response=await fetch(url,{
 signal:controller.signal,
 cache:"no-store"
 });
-if(!response.ok) throw Error("HTTP "+response.status);
-const text=await response.text();
-if(!text.trim() || !/#EXTM3U/i.test(text.slice(0,300))) {
-throw Error("فایل M3U معتبر نیست");
-}
-return text;
-} finally {
+if(!response.ok)throw Error("HTTP "+response.status);
+return type==="json"
+? await response.json()
+: await response.text();
+}finally{
 clearTimeout(timer);
 }
 }
-async function fetchJson(url,timeout=30000) {
-const controller=new AbortController();
-const timer=setTimeout(()=>controller.abort(),timeout);
-try {
-const response=await fetch(url,{
-signal:controller.signal,
-cache:"no-store"
-});
-if(!response.ok) throw Error("HTTP "+response.status);
-return await response.json();
-} finally {
-clearTimeout(timer);
-}
-}
-async function mapLimit(items,limit,fn) {
+async function mapLimit(items,limit,fn){
 const results=new Array(items.length);
-let next=0;
-async function worker() {
-while(true) {
-const index=next++;
-if(index>=items.length) return;
-try {
+let cursor=0;
+async function worker(){
+while(true){
+const index=cursor++;
+if(index>=items.length)return;
+try{
 results[index]={
 status:"fulfilled",
 value:await fn(items[index])
 };
-} catch(error) {
+}catch(error){
 results[index]={
 status:"rejected",
 reason:error
@@ -155,21 +164,23 @@ worker
 );
 return results;
 }
-/* ---------------- M3U PARSER ---------------- */
-function parseM3U(text) {
-const lines=text.replace(/^\uFEFF/,"").split(/\r?\n/);
+/* M3U PARSER */
+function parseM3U(text,source="m3u"){
+const lines=String(text).replace(/^\uFEFF/,"").split(/\r?\n/);
 const output=[];
 let meta=null;
-for(const raw of lines) {
+for(const raw of lines){
 const line=raw.trim();
-if(line.startsWith("#EXTINF:")) {
+if(line.startsWith("#EXTINF:")){
 const comma=line.indexOf(",");
 const name=comma>=0
-? clean(line.slice(comma+1))
-: "Unknown channel";
+?clean(line.slice(comma+1))
+:"Unknown channel";
 const attrs={};
-for(const match of line.matchAll(/([\w-]+)="([^"]*)"/g)) {
-attrs[match[1]]=match[2];
+const regex=/([\w-]+)="([^"]*)"/g;
+let match;
+while((match=regex.exec(line))!==null){
+attrs[match[1].toLowerCase()]=match[2];
 }
 meta={
 name,
@@ -177,135 +188,124 @@ logo:attrs["tvg-logo"]||"",
 group:attrs["group-title"]||"General",
 country:attrs["tvg-country"]||"",
 language:attrs["tvg-language"]||"",
-id:attrs["tvg-id"]||""
+id:attrs["tvg-id"]||"",
+source
 };
-} else if(line && !line.startsWith("#") && meta) {
+}else if(line&&!line.startsWith("#")&&meta){
+if(validURL(line)){
 output.push({
 ...meta,
 url:line,
 category:categoryGuess(meta.group),
-lang:langGuess(meta.language+" "+meta.name),
-source:"m3u"
+lang:langGuess(meta.language+" "+meta.name)
 });
+}
 meta=null;
 }
 }
 return output;
 }
-/* ---------------- NORMALIZATION ---------------- */
-function normalize(channel) {
-const name=clean(channel.name||channel.title||"Unknown channel");
-const url=clean(channel.url||channel.stream||channel.link);
+/* NORMALIZATION */
+function normalize(channel){
 const languages=Array.isArray(channel.languages)
-? channel.languages.join(" ")
-: channel.language||"";
-const altNames=Array.isArray(channel.alt_names)
-? channel.alt_names
-: Array.isArray(channel.altNames)
-? channel.altNames
-: [];
+?channel.languages.join(" ")
+:channel.language||"";
 return {
 id:channel.id||channel.channel||"",
-name,
-alt_names:altNames,
-url,
-logo:channel.logo||channel.logo_url||"",
-group:channel.group||channel.group_title||"General",
+name:clean(channel.name||channel.title||"Unknown"),
+alt_names:Array.isArray(channel.alt_names)
+?channel.alt_names:[],
+url:clean(channel.url||channel.stream||channel.link),
+logo:clean(channel.logo||channel.logo_url||""),
 country:Array.isArray(channel.country)
-? channel.country[0]||""
-: channel.country||"",
+?channel.country[0]||""
+:channel.country||"",
 language:languages,
-lang:channel.lang||langGuess(languages+" "+name),
+group:channel.group||channel.group_title||"General",
+lang:channel.lang||langGuess(languages+" "+channel.name),
 category:channel.category||categoryGuess(channel.group),
 source:channel.source||"unknown"
 };
 }
-function unique(list) {
+function unique(list){
 const seen=new Set();
-return list.filter(channel=>{
-if(!channel.url || !/^https?:///i.test(channel.url)) {
-return false;
-}
-const key=channel.url.trim().toLowerCase();
-if(seen.has(key)) return false;
+const result=[];
+for(const item of list){
+const c=normalize(item);
+if(!c.name||!validURL(c.url))continue;
+const key=c.url.trim().replace(/#.*$/,"").toLowerCase();
+if(seen.has(key))continue;
 seen.add(key);
-return true;
-});
+result.push(c);
 }
-/* ---------------- LOAD CHANNELS ---------------- */
-let loading=false;
-async function loadChannels() {
-if(loading) return;
+return result;
+}
+/* LOAD CHANNELS */
+async function loadChannels(){
+if(loading)return;
 loading=true;
 $("channels").innerHTML=
 '<div class="empty-list">در حال دریافت شبکه‌ها…</div>';
-$("resultCount").textContent="در حال دریافت منابع…";
-$("playStatus").textContent="در حال بارگذاری";
-const report=[];
-let successful=0;
+setStatus("در حال دریافت اطلاعات…");
 let all=[];
-try {
-const apiResults=await Promise.allSettled([
-fetchJson(API.channels),
-fetchJson(API.streams),
-fetchJson(API.logos)
+let successful=0;
+const report=[];
+try{
+const api=await Promise.allSettled([
+fetchResource(API.channels,"json"),
+fetchResource(API.streams,"json"),
+fetchResource(API.logos,"json")
 ]);
-if(
-apiResults[0].status==="fulfilled" &&
-apiResults[1].status==="fulfilled"
-) {
-const metas=Array.isArray(apiResults[0].value)
-? apiResults[0].value : [];
-const streams=Array.isArray(apiResults[1].value)
-? apiResults[1].value : [];
-const logos=apiResults[2].status==="fulfilled" &&
-Array.isArray(apiResults[2].value)
-? apiResults[2].value : [];
+if(api[0].status==="fulfilled"&&api[1].status==="fulfilled"){
+const metas=api[0].value;
+const streams=api[1].value;
+const logos=api[2].status==="fulfilled"?api[2].value:[];
 const byId=new Map(
-metas.filter(x=>x&&x.id).map(x=>[x.id,x])
+metas.filter(x=>x.id).map(x=>[x.id,x])
 );
-const logoById=new Map();
-for(const item of logos) {
+const logoMap=new Map();
+logos.forEach(item=>{
 const id=item.channel||item.id;
-const url=item.url||item.logo;
-    if(id&&url&&!logoById.has(id)) {
-     logoById.set(id,url);
-    }
+if(id&&!logoMap.has(id)){
+logoMap.set(id,item.url||item.logo||"");
 }
-for(const stream of streams) {
+});
+streams.forEach(stream=>{
 const meta=byId.get(stream.channel)||{};
 const url=stream.url||stream.stream;
-    if(!url) continue;
+    if(!validURL(url))return;
 
     all.push({
      id:stream.channel||meta.id||"",
-     name:meta.name||stream.channel||"Unknown channel",
+     name:meta.name||stream.channel||"Unknown",
      alt_names:meta.alt_names||[],
      url,
-     logo:logoById.get(stream.channel)||"",
+     logo:logoMap.get(stream.channel)||"",
      country:meta.country||"",
-     language:meta.languages||meta.language||"",
-     group:(meta.categories||[]).join(" ")||"General",
+     language:meta.languages||"",
+     group:(meta.categories||[]).join(" "),
      source:"iptv-org-api"
     });
-}
+});
 successful++;
 report.push(
 '<div class="source-row"><span>✓ IPTV-org API</span>'+
-streams.length+' لینک خام</div>'
-);
-} else {
-report.push(
-'<div class="source-row failed"><span>✕ IPTV-org API</span>'+
-'<small>دریافت API ناموفق بود.</small></div>'
+''+streams.length+' لینک</div>'
 );
 }
-const results=await mapLimit(PLAYLISTS,5,async source=>{
-const text=await fetchText(source.url);
-return parseM3U(text);
-});
+const results=await mapLimit(
+PLAYLISTS,
+CONFIG.concurrency,
+async source=>{
+const text=await fetchResource(source.url);
+if(!/#EXTM3U/i.test(text.slice(0,500))){
+throw Error("M3U نامعتبر");
+}
+return parseM3U(text,source.name);
+}
+);
 results.forEach((result,index)=>{
-if(result.status==="fulfilled") {
+if(result.status==="fulfilled"){
 successful++;
 all.push(...result.value);
     report.push(
@@ -313,44 +313,41 @@ all.push(...result.value);
      esc(PLAYLISTS[index].name)+
      '</span><b>'+result.value.length+' شبکه</b></div>'
     );
-} else {
+}else{
 report.push(
 '<div class="source-row failed"><span>✕ '+
 esc(PLAYLISTS[index].name)+
 '</span><small>'+
-esc(result.reason?.message||"خطای دریافت یا CORS")+
+esc(result.reason?.message||"خطای اتصال")+
 '</small></div>'
 );
 }
 });
-all.push(...store.get("customChannels",[]));
-channels=unique(all.map(normalize));
+const custom=store.get("customChannels",[]);
+if(Array.isArray(custom))all.push(...custom);
+channels=unique(all);
 $("sourceCount").textContent=successful;
 $("channelCount").textContent=channels.length;
 $("sourceReport").innerHTML=
-""+successful+" منبع موفق"+report.join("")+
-'<p class="hint">دریافت لینک به معنی فعال بودن پخش نیست.</p>';
+""+successful+" منبع موفق"+
+report.join("")+
+'<p class="hint">دریافت لینک به معنی سالم بودن پخش نیست.</p>';
 fillCountries();
 render();
-$("playStatus").textContent=channels.length
-? "فهرست آماده"
-: "شبکه‌ای دریافت نشد";
-if(!channels.length) {
-$("playerMessage").textContent=
-"فهرست خالی است؛ اتصال اینترنت یا محدودیت CORS را بررسی کنید.";
-}
-} catch(error) {
+setStatus(
+channels.length?"فهرست آماده":"شبکه‌ای دریافت نشد"
+);
+}catch(error){
 console.error(error);
-$("channels").innerHTML=
-'<div class="empty-list">خطا در دریافت شبکه‌ها. دوباره تلاش کنید.</div>';
-$("playStatus").textContent="خطا در دریافت اطلاعات";
-} finally {
+setStatus("خطا در دریافت شبکه‌ها","warn");
+}finally{
 loading=false;
 }
 }
-/* ---------------- FILTERS ---------------- */
-function fillCountries() {
+/* FILTERS */
+function fillCountries(){
 const select=$("country");
+if(!select)return;
 const previous=select.value;
 const values=[...new Set(
 channels.map(c=>c.country).filter(Boolean)
@@ -360,18 +357,16 @@ select.innerHTML=
 values.map(value=>
 `<option value="${esc(value)}">${esc(value)}</option>`
 ).join("");
-if(values.includes(previous)) {
-select.value=previous;
+select.value=values.includes(previous)?previous:"all";
 }
-}
-function updateCounts() {
+function updateCounts(){
 $("favoriteCount").textContent=
 store.get("favorites",[]).length;
 $("recentCount").textContent=
 store.get("recent",[]).length;
 }
-function render() {
-const query=$("search").value.toLocaleLowerCase().trim();
+function render(){
+const query=normalizeText($("search").value);
 const category=$("category").value;
 const language=$("language").value;
 const country=$("country").value;
@@ -379,70 +374,58 @@ const favorites=store.get("favorites",[]);
 const recent=store.get("recent",[]);
 const mode=$("channels").dataset.mode||"";
 filtered=channels.filter(c=>{
-const searchText=[
-c.name,
-c.country,
-c.language,
-c.group,
-c.id,
+const text=normalizeText([
+c.name,c.country,c.language,c.group,c.id,
 ...(c.alt_names||[])
-].join(" ").toLocaleLowerCase();
-return (
-(!query||searchText.includes(query)) &&
-(category==="all"||c.category===category) &&
-(language==="all"||c.lang===language) &&
-(country==="all"||c.country===country) &&
-(mode!=="favorites"||favorites.includes(c.url)) &&
+].join(" "));
+return(
+(!query||text.includes(query))&&
+(category==="all"||c.category===category)&&
+(language==="all"||c.lang===language)&&
+(country==="all"||c.country===country)&&
+(mode!=="favorites"||favorites.includes(c.url))&&
 (mode!=="recent"||recent.some(x=>x.url===c.url))
 );
 });
 $("resultCount").textContent=
 filtered.length.toLocaleString("en-US")+" شبکه پیدا شد";
-if(!filtered.length) {
+if(!filtered.length){
 $("channels").innerHTML=
 '<div class="empty-list">شبکه‌ای پیدا نشد.</div>';
 updateCounts();
 return;
 }
 const shown=filtered.slice(0,visibleLimit);
-$("channels").innerHTML=shown.map((c,index)=>{
-const isFavorite=favorites.includes(c.url);
-const active=current?.url===c.url;
-return `
-<div class="channel ${active?"active":""}" data-index="${index}">
-    <div class="ch-logo">
-     ${
-      c.logo
-      ? `<img loading="lazy" src="${esc(c.logo)}" onerror="this.remove()">`
-      : "TV"
-     }
-    </div>
-    <div class="ch-info">
-     <b>${esc(c.name)}</b>
-     <small>${esc(c.country||c.lang)} · ${esc(c.category)}</small>
-    </div>
-    <button class="star ${isFavorite?"on":""}"
-     data-fav="${esc(c.url)}">${isFavorite?"★":"☆"}</button>
+$("channels").innerHTML=shown.map((c,index)=>`
+<div class="channel ${current?.url===c.url?"active":""}"
+   data-index="${index}">
+   <div class="ch-logo">
+    ${c.logo
+     ?`<img loading="lazy" src="${esc(c.logo)}" onerror="this.style.display='none'">`
+     :"TV"}
    </div>
-  `;
- }).join("")+
+   <div class="ch-info">
+    <b>${esc(c.name)}</b>
+    <small>${esc(c.country||c.lang)} · ${esc(c.category)}</small>
+   </div>
+   <button type="button" class="star ${
+    favorites.includes(c.url)?"on":""
+   }" data-fav="${esc(c.url)}">
+    ${favorites.includes(c.url)?"★":"☆"}
+   </button>
+  </div>
+ `).join("")+
  (filtered.length>visibleLimit?
-  `<button class="btn primary" id="loadMoreChannels"
-   style="grid-column:1/-1">
-   نمایش شبکه‌های بیشتر
-  </button>`:"");
-const more=$("loadMoreChannels");
-if(more) {
-more.onclick=()=>{
-visibleLimit+=120;
+  '<button class="btn primary" id="loadMoreChannels" style="grid-column:1/-1">نمایش شبکه‌های بیشتر</button>'
+  :"");
+$("loadMoreChannels")?.addEventListener("click",()=>{
+visibleLimit+=CONFIG.pageSize;
 render();
-};
-}
+});
 $("channels").querySelectorAll(".channel").forEach(element=>{
 element.addEventListener("click",event=>{
-if(event.target.closest("[data-fav]")) return;
-const index=Number(element.dataset.index);
-playChannel(filtered[index]);
+if(event.target.closest("[data-fav]"))return;
+playChannel(filtered[Number(element.dataset.index)]);
 });
 });
 $("channels").querySelectorAll("[data-fav]").forEach(button=>{
@@ -456,166 +439,148 @@ $("moreInfo").textContent=
 " شبکه؛ مجموع: "+channels.length;
 updateCounts();
 }
-function toggleFavorite(url) {
+function toggleFavorite(url){
 let favorites=store.get("favorites",[]);
 favorites=favorites.includes(url)
-? favorites.filter(x=>x!==url)
-: [...favorites,url];
+?favorites.filter(x=>x!==url)
+:[...favorites,url];
 store.set("favorites",favorites);
 render();
 }
-/* ---------------- PLAYER ---------------- */
-function destroyHls() {
-if(hls) {
-try {
-hls.destroy();
-} catch(error) {
-console.warn(error);
-}
+/* PLAYER */
+function destroyHls(){
+if(hls){
+try{hls.destroy();}catch(error){console.warn(error);}
 hls=null;
 }
 }
-function setStatus(message,kind="") {
-$("playStatus").textContent=message;
-$("playerMessage").className="notice "+kind;
-$("playerMessage").textContent=message;
+function resetVideo(){
+video.pause();
+video.removeAttribute("src");
+video.load();
 }
-function playChannel(channel) {
-if(!channel) return;
+function playChannel(channel){
+if(!channel||!validURL(channel.url))return;
 const generation=++playGeneration;
 current=channel;
-currentAttempt=0;
 $("empty").classList.add("hidden");
 $("playingTitle").textContent=channel.name;
 $("favoriteCurrent").textContent=
 store.get("favorites",[]).includes(channel.url)
-? "★ ذخیره شده"
-: "☆ ذخیره";
+?"★ ذخیره شده":"☆ ذخیره";
 destroyHls();
-video.pause();
-video.removeAttribute("src");
-video.load();
+resetVideo();
 $("quality").innerHTML=
 '<option value="-1">کیفیت: خودکار</option>';
-setStatus("در حال اتصال به شبکه…");
-const history=store.get("recent",[])
-.filter(x=>x.url!==channel.url);
-history.unshift({
+setStatus("در حال اتصال…");
+let recent=store.get("recent",[]);
+recent=recent.filter(x=>x.url!==channel.url);
+recent.unshift({
 url:channel.url,
-name:channel.name
+name:channel.name,
+date:new Date().toISOString()
 });
-store.set("recent",history.slice(0,20));
+store.set("recent",recent.slice(0,CONFIG.maxHistory));
 startPlayback(channel.url,generation);
 render();
 }
-function startPlayback(url,generation) {
-if(generation!==playGeneration) return;
+function startPlayback(url,generation){
+if(generation!==playGeneration)return;
 destroyHls();
-video.pause();
-video.removeAttribute("src");
-video.load();
+resetVideo();
 const isHls=/.m3u8(?:$|[?#])/i.test(url);
-if(isHls && window.Hls && Hls.isSupported()) {
+if(isHls&&window.Hls&&Hls.isSupported()){
 const instance=new Hls({
 enableWorker:true,
 lowLatencyMode:false,
 startLevel:-1,
 capLevelToPlayerSize:true,
 maxBufferLength:20,
-maxMaxBufferLength:40,
-manifestLoadingTimeOut:15000,
+maxMaxBufferLength:45,
+manifestLoadingTimeOut:20000,
 manifestLoadingMaxRetry:2,
 levelLoadingMaxRetry:2,
 fragLoadingMaxRetry:2
 });
 hls=instance;
-let fatalHandled=false;
+let recovery=0;
+let retries=0;
 instance.loadSource(url);
 instance.attachMedia(video);
 instance.on(Hls.Events.MANIFEST_PARSED,()=>{
-if(generation!==playGeneration||hls!==instance) return;
+if(generation!==playGeneration||hls!==instance)return;
 buildQuality();
 video.play().then(()=>{
-if(generation===playGeneration) {
 setStatus("در حال پخش","ok");
-}
 }).catch(()=>{
-setStatus("برای شروع پخش، دکمه Play را بزنید","warn");
+setStatus("دکمه Play را بزنید","warn");
 });
 });
 instance.on(Hls.Events.ERROR,(_,data)=>{
-if(generation!==playGeneration||hls!==instance) return;
-if(!data.fatal||fatalHandled) return;
-fatalHandled=true;
-if(data.type===Hls.ErrorTypes.NETWORK_ERROR) {
-setStatus("خطای شبکه؛ تلاش مجدد…","warn");
+if(generation!==playGeneration||hls!==instance||!data.fatal)return;
+if(data.type===Hls.ErrorTypes.NETWORK_ERROR&&retries<CONFIG.maxRetries){
+retries++;
+setStatus("تلاش مجدد اتصال "+retries,"warn");
+setTimeout(()=>{
+if(generation===playGeneration&&hls===instance){
 instance.startLoad();
-fatalHandled=false;
-} else if(data.type===Hls.ErrorTypes.MEDIA_ERROR) {
-setStatus("بازیابی خطای رسانه…","warn");
-    try {
-     instance.recoverMediaError();
-     fatalHandled=false;
-    } catch(error) {
-     setStatus("بازیابی رسانه ناموفق بود.","warn");
-    }
-
-} else {
-destroyHls();
-setStatus("این شبکه قابل پخش نیست؛ شبکه دیگری را انتخاب کنید.","warn");
 }
+},1800);
+return;
+}
+if(data.type===Hls.ErrorTypes.MEDIA_ERROR&&recovery<2){
+recovery++;
+instance.recoverMediaError();
+return;
+}
+destroyHls();
+setStatus("پخش این شبکه ناموفق بود؛ شبکه دیگری انتخاب کنید.","warn");
 });
-} else {
+}else if(
+isHls&&video.canPlayType("application/vnd.apple.mpegurl")
+){
 video.src=url;
 video.load();
 video.play().then(()=>{
-if(generation===playGeneration) {
-setStatus("در حال پخش","ok");
-}
+if(generation===playGeneration)setStatus("در حال پخش","ok");
 }).catch(()=>{
-setStatus(
-"پخش خودکار ناموفق بود؛ Play را بزنید یا شبکه دیگری انتخاب کنید.",
-"warn"
-);
+setStatus("برای پخش دکمه Play را بزنید","warn");
 });
-$("qualityNote").textContent=
-"کیفیت این منبع از طریق مرورگر یا خود شبکه کنترل می‌شود.";
+}else{
+video.src=url;
+video.load();
+video.play().then(()=>{
+if(generation===playGeneration)setStatus("در حال پخش","ok");
+}).catch(()=>{
+setStatus("پخش خودکار ناموفق بود؛ Play را بزنید.","warn");
+});
 }
 }
-function buildQuality() {
-if(!hls) return;
-const select=$("quality");
-select.innerHTML=
+function buildQuality(){
+if(!hls)return;
+$("quality").innerHTML=
 '<option value="-1">کیفیت: خودکار</option>';
 hls.levels.forEach((level,index)=>{
 const option=document.createElement("option");
 option.value=index;
 option.textContent=level.height
-? level.height+"p"
-: Math.round((level.bitrate||0)/1000)+" kbps";
-select.appendChild(option);
+?level.height+"p"
+:Math.round(level.bitrate/1000)+" kbps";
+$("quality").appendChild(option);
 });
-$("qualityNote").textContent=
-hls.levels.length>1
-? "کیفیت‌ها از اطلاعات منبع پخش دریافت شده‌اند."
-: "این منبع کیفیت جداگانه‌ای اعلام نکرده است.";
 }
-/* Player events */
+/* PLAYER EVENTS */
 $("quality").addEventListener("change",()=>{
-if(!hls) return;
-const value=Number($("quality").value);
-hls.currentLevel=value;
+if(hls)hls.currentLevel=Number($("quality").value);
 });
 $("retryBtn").onclick=()=>{
-if(current) playChannel(current);
+if(current)playChannel(current);
 else loadChannels();
 };
 $("stopBtn").onclick=()=>{
 playGeneration++;
 destroyHls();
-video.pause();
-video.removeAttribute("src");
-video.load();
+resetVideo();
 current=null;
 $("empty").classList.remove("hidden");
 $("playingTitle").textContent="هیچ شبکه‌ای انتخاب نشده";
@@ -624,38 +589,35 @@ render();
 };
 $("fullscreenBtn").onclick=async()=>{
 const screen=document.querySelector(".screen");
-try {
-if(!document.fullscreenElement) {
-await screen.requestFullscreen();
-} else {
-await document.exitFullscreen();
-}
-} catch(error) {
-console.warn("Fullscreen error:",error);
+try{
+if(!document.fullscreenElement)await screen.requestFullscreen();
+else await document.exitFullscreen();
+}catch(error){
+console.warn(error);
 }
 };
 $("favoriteCurrent").onclick=()=>{
-if(current) toggleFavorite(current.url);
+if(current)toggleFavorite(current.url);
 };
 video.addEventListener("playing",()=>{
-if(current) setStatus("در حال پخش","ok");
+if(current)setStatus("در حال پخش","ok");
 });
 video.addEventListener("waiting",()=>{
-if(current) setStatus("در حال دریافت تصویر…","warn");
+if(current)setStatus("در حال دریافت تصویر…","warn");
 });
 video.addEventListener("error",()=>{
-if(current&&!hls) {
-setStatus("خطای پخش؛ ممکن است لینک خراب یا محدود شده باشد.","warn");
+if(current&&!hls){
+setStatus("خطای پخش یا لینک نامعتبر","warn");
 }
 });
-/* ---------------- FILTER CONTROLS ---------------- */
+/* FILTER CONTROLS */
 $("reloadBtn").onclick=loadChannels;
 ["search","category","language","country"].forEach(id=>{
 $(id).addEventListener(
 id==="search"?"input":"change",
 ()=>{
 $("channels").dataset.mode="";
-visibleLimit=120;
+visibleLimit=CONFIG.pageSize;
 render();
 }
 );
@@ -666,26 +628,26 @@ $("category").value="all";
 $("language").value="all";
 $("country").value="all";
 $("channels").dataset.mode="";
-visibleLimit=120;
+visibleLimit=CONFIG.pageSize;
 render();
 };
 $("favoritesTop").onclick=()=>{
 $("channels").dataset.mode="favorites";
-visibleLimit=120;
+visibleLimit=CONFIG.pageSize;
 render();
 $("channels").scrollIntoView({behavior:"smooth"});
 };
 $("recentTop").onclick=()=>{
 $("channels").dataset.mode="recent";
-visibleLimit=120;
+visibleLimit=CONFIG.pageSize;
 render();
 $("channels").scrollIntoView({behavior:"smooth"});
 };
-/* ---------------- CUSTOM CHANNELS ---------------- */
+/* CUSTOM CHANNELS */
 $("saveCustom").onclick=()=>{
 const name=clean($("customName").value);
 const url=clean($("customUrl").value);
-if(!name||!/^https?:///i.test(url)) {
+if(!name||!validURL(url)){
 alert("نام و آدرس معتبر شبکه را وارد کنید.");
 return;
 }
@@ -703,12 +665,8 @@ source:"local-custom"
 });
 store.set("customChannels",custom);
 [
-"customName",
-"customCountry",
-"customLanguage",
-"customCategory",
-"customUrl",
-"customLogo"
+"customName","customCountry","customLanguage",
+"customCategory","customUrl","customLogo"
 ].forEach(id=>$(id).value="");
 loadChannels();
 };
@@ -721,29 +679,27 @@ const a=document.createElement("a");
 a.href=url;
 a.download="mkn314-custom-channels.json";
 a.click();
-setTimeout(()=>URL.revokeObjectURL(url),1000);
+setTimeout(()=>URL.revokeObjectURL(url),1500);
 };
 $("importCustom").onchange=async event=>{
 const file=event.target.files?.[0];
-if(!file) return;
-try {
+if(!file)return;
+try{
 const data=JSON.parse(await file.text());
-if(!Array.isArray(data)) {
-throw Error("فایل باید آرایه JSON باشد.");
-}
+if(!Array.isArray(data))throw Error("فرمت فایل اشتباه است.");
 const valid=data
-.filter(x=>x&&x.name&&/^https?:///i.test(x.url||""))
+.filter(x=>x&&x.name&&validURL(x.url))
 .map(normalize);
 store.set("customChannels",valid);
 await loadChannels();
 alert(valid.length+" شبکه وارد شد.");
-} catch(error) {
-alert("ورود فایل ناموفق بود: "+error.message);
+}catch(error){
+alert("خطا: "+error.message);
 }
 event.target.value="";
 };
-/* ---------------- STUDIO ---------------- */
-function openStudio() {
+/* STUDIO */
+function openStudio(){
 $("studio").classList.add("open");
 $("studio").scrollIntoView({behavior:"smooth"});
 }
@@ -754,46 +710,43 @@ $("studio").classList.remove("open");
 };
 $("videoFile").onchange=event=>{
 const file=event.target.files?.[0];
-if(!file) return;
-if(studioObjectUrl) {
-URL.revokeObjectURL(studioObjectUrl);
-}
+if(!file)return;
+if(studioObjectUrl)URL.revokeObjectURL(studioObjectUrl);
 studioObjectUrl=URL.createObjectURL(file);
 const preview=$("studioPreview");
-if(studioStream) {
-studioStream.getTracks().forEach(track=>track.stop());
+if(studioStream){
+studioStream.getTracks().forEach(t=>t.stop());
 studioStream=null;
 }
 preview.srcObject=null;
 preview.src=studioObjectUrl;
 preview.load();
-$("studioStatus").textContent="فایل ویدئویی برای پیش‌نمایش آماده است.";
+$("studioStatus").textContent="فایل آماده است.";
 };
 $("cameraBtn").onclick=async()=>{
-try {
-if(!navigator.mediaDevices?.getUserMedia) {
-throw Error("دوربین به HTTPS و پشتیبانی مرورگر نیاز دارد.");
+try{
+if(!navigator.mediaDevices?.getUserMedia){
+throw Error("دوربین به HTTPS نیاز دارد.");
 }
-if(studioStream) {
-studioStream.getTracks().forEach(track=>track.stop());
+if(studioStream){
+studioStream.getTracks().forEach(t=>t.stop());
 }
 studioStream=await navigator.mediaDevices.getUserMedia({
-video:true,
-audio:true
+video:true,audio:true
 });
 const preview=$("studioPreview");
 preview.pause();
 preview.removeAttribute("src");
 preview.srcObject=studioStream;
 await preview.play();
-$("studioStatus").textContent="دوربین و میکروفون فعال شدند.";
-} catch(error) {
+$("studioStatus").textContent="دوربین فعال شد.";
+}catch(error){
 $("studioStatus").textContent="خطای دوربین: "+error.message;
 }
 };
 $("stopCamera").onclick=()=>{
-if(studioStream) {
-studioStream.getTracks().forEach(track=>track.stop());
+if(studioStream){
+studioStream.getTracks().forEach(t=>t.stop());
 studioStream=null;
 }
 const preview=$("studioPreview");
@@ -801,70 +754,67 @@ preview.pause();
 preview.srcObject=null;
 $("studioStatus").textContent="دوربین خاموش شد.";
 };
-/* ---------------- RECORDING ---------------- */
+/* RECORDING */
 $("recordBtn").onclick=()=>{
 const preview=$("studioPreview");
 const media=preview.srcObject||preview.captureStream?.();
-if(!media) {
-$("studioStatus").textContent="ابتدا دوربین یا فایل ویدئویی را فعال کنید.";
+if(!media){
+$("studioStatus").textContent="ابتدا دوربین یا ویدئو را فعال کنید.";
 return;
 }
-if(!window.MediaRecorder) {
-$("studioStatus").textContent="ضبط در این مرورگر پشتیبانی نمی‌شود.";
+if(!window.MediaRecorder){
+$("studioStatus").textContent="ضبط پشتیبانی نمی‌شود.";
 return;
 }
-if(mediaRecorder&&mediaRecorder.state!=="inactive") {
-$("studioStatus").textContent="ضبط قبلی هنوز فعال است.";
+if(mediaRecorder&&mediaRecorder.state!=="inactive"){
+$("studioStatus").textContent="ضبط قبلی فعال است.";
 return;
 }
-try {
+try{
 recordChunks=[];
-let mimeType="";
-if(MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus")) {
-mimeType="video/webm;codecs=vp9,opus";
-} else if(MediaRecorder.isTypeSupported("video/webm")) {
-mimeType="video/webm";
-}
+const types=[
+"video/webm;codecs=vp9,opus",
+"video/webm;codecs=vp8,opus",
+"video/webm"
+];
+const mime=types.find(x=>MediaRecorder.isTypeSupported(x));
 mediaRecorder=new MediaRecorder(
-media,
-mimeType?{mimeType}:{}
+media,mime?{mimeType:mime}:{}
 );
 mediaRecorder.ondataavailable=event=>{
-if(event.data?.size) recordChunks.push(event.data);
+if(event.data?.size)recordChunks.push(event.data);
 };
 mediaRecorder.onstop=()=>{
-const blob=new Blob(recordChunks,{
+saveRecording(new Blob(recordChunks,{
 type:mediaRecorder.mimeType||"video/webm"
-});
-saveRecording(blob);
+}));
 };
 mediaRecorder.start(1000);
-$("studioStatus").textContent="ضبط محلی آغاز شد.";
-} catch(error) {
+$("studioStatus").textContent="ضبط آغاز شد.";
+}catch(error){
 $("studioStatus").textContent="خطای ضبط: "+error.message;
 }
 };
 $("stopRecord").onclick=()=>{
-if(mediaRecorder&&mediaRecorder.state!=="inactive") {
+if(mediaRecorder&&mediaRecorder.state!=="inactive"){
 mediaRecorder.stop();
-} else {
+}else{
 $("studioStatus").textContent="ضبط فعالی وجود ندارد.";
 }
 };
-/* ---------------- INDEXED DB ARCHIVE ---------------- */
-function openDB() {
+/* ARCHIVE */
+function openDB(){
 return new Promise((resolve,reject)=>{
-if(!window.indexedDB) {
+if(!window.indexedDB){
 reject(Error("IndexedDB پشتیبانی نمی‌شود."));
 return;
 }
 const request=indexedDB.open("MKN314-TV-Archive",1);
 request.onupgradeneeded=()=>{
 const db=request.result;
-if(!db.objectStoreNames.contains("clips")) {
+if(!db.objectStoreNames.contains("clips")){
 db.createObjectStore("clips",{
-keyPath:"id",
-autoIncrement:true
+keyPath:"id",autoIncrement:true
 });
 }
 };
@@ -872,129 +822,107 @@ request.onsuccess=()=>resolve(request.result);
 request.onerror=()=>reject(request.error);
 });
 }
-async function saveRecording(blob) {
-try {
-const db=await openDB();
-const transaction=db.transaction("clips","readwrite");
-transaction.objectStore("clips").add({
+async function saveRecording(blob){
+let db;
+try{
+db=await openDB();
+await new Promise((resolve,reject)=>{
+const tx=db.transaction("clips","readwrite");
+tx.objectStore("clips").add({
 date:new Date().toISOString(),
 blob
 });
-transaction.oncomplete=()=>{
-db.close();
-showArchive();
-$("studioStatus").textContent="ضبط در آرشیو محلی ذخیره شد.";
-};
-transaction.onerror=()=>{
-db.close();
-$("studioStatus").textContent="ذخیره ضبط ناموفق بود.";
-};
-} catch(error) {
+tx.oncomplete=resolve;
+tx.onerror=()=>reject(tx.error);
+});
+$("studioStatus").textContent="ضبط در آرشیو ذخیره شد.";
+await showArchive();
+}catch(error){
 $("studioStatus").textContent="خطای آرشیو: "+error.message;
+}finally{
+db?.close();
 }
 }
-async function showArchive() {
-try {
-const db=await openDB();
-const transaction=db.transaction("clips","readonly");
-const request=transaction.objectStore("clips").getAll();
-request.onsuccess=()=>{
-const clips=request.result||[];
+async function showArchive(){
+let db;
+try{
+db=await openDB();
+const clips=await new Promise((resolve,reject)=>{
+const tx=db.transaction("clips","readonly");
+const request=tx.objectStore("clips").getAll();
+request.onsuccess=()=>resolve(request.result||[]);
+request.onerror=()=>reject(request.error);
+});
 const container=$("archiveList");
 container.innerHTML="";
 const title=document.createElement("p");
-title.textContent="تعداد ضبط‌های ذخیره‌شده: "+clips.length;
+title.textContent="تعداد ضبط‌ها: "+clips.length;
 container.appendChild(title);
 clips.forEach(clip=>{
 const row=document.createElement("div");
 row.className="source-row";
-    const date=document.createElement("span");
-    date.textContent=new Date(clip.date).toLocaleString();
+const date=document.createElement("span");
+date.textContent=new Date(clip.date).toLocaleString();
+const play=document.createElement("button");
+play.className="btn";
+play.textContent="پخش ضبط";
+play.onclick=()=>{
+if(studioObjectUrl)URL.revokeObjectURL(studioObjectUrl);
+    studioObjectUrl=URL.createObjectURL(clip.blob);
 
-    const play=document.createElement("button");
-    play.className="btn";
-    play.textContent="پخش ضبط";
-
-    play.onclick=()=>{
-     if(studioObjectUrl) {
-      URL.revokeObjectURL(studioObjectUrl);
-     }
-
-     studioObjectUrl=URL.createObjectURL(clip.blob);
-
-     const preview=$("studioPreview");
-
-     preview.srcObject=null;
-     preview.src=studioObjectUrl;
-     preview.load();
-     preview.play().catch(()=>{});
-    };
-
-    const download=document.createElement("button");
-    download.className="btn";
-    download.textContent="دانلود";
-
-    download.onclick=()=>{
-     const url=URL.createObjectURL(clip.blob);
-     const a=document.createElement("a");
-
-     a.href=url;
-     a.download="MKN314-recording-"+clip.id+".webm";
-     a.click();
-
-     setTimeout(()=>URL.revokeObjectURL(url),1000);
-    };
-
-    row.append(date,play,download);
-    container.appendChild(row);
+    const preview=$("studioPreview");
+    preview.srcObject=null;
+    preview.src=studioObjectUrl;
+    preview.load();
+    preview.play().catch(()=>{});
+};
+const download=document.createElement("button");
+download.className="btn";
+download.textContent="دانلود";
+download.onclick=()=>{
+const url=URL.createObjectURL(clip.blob);
+const a=document.createElement("a");
+a.href=url;
+a.download="MKN314-recording-"+clip.id+".webm";
+a.click();
+setTimeout(()=>URL.revokeObjectURL(url),1500);
+};
+row.append(date,play,download);
+container.appendChild(row);
 });
-db.close();
-};
-request.onerror=()=>{
-db.close();
-$("archiveList").textContent="خواندن آرشیو ناموفق بود.";
-};
-} catch(error) {
+}catch(error){
 $("archiveList").textContent="آرشیو در دسترس نیست.";
+}finally{
+db?.close();
 }
 }
 $("saveArchive").onclick=showArchive;
-/* ---------------- SUBTITLE AND TICKER ---------------- */
-function createOverlays() {
+/* OVERLAYS */
+function createOverlays(){
 const screen=document.querySelector(".screen");
-if(!subtitleOverlay) {
+if(!screen)return;
+if(!subtitleOverlay){
 subtitleOverlay=document.createElement("div");
 subtitleOverlay.style.cssText=[
-"position:absolute",
-"bottom:35px",
-"left:5%",
-"right:5%",
-"z-index:5",
+"position:absolute","bottom:35px",
+"left:5%","right:5%","z-index:5",
 "text-align:center",
 "font-size:clamp(15px,2.5vw,24px)",
-"font-weight:bold",
-"color:white",
+"font-weight:bold","color:white",
 "text-shadow:2px 2px 5px black",
-"background:#0009",
-"border-radius:8px",
+"background:#0009","border-radius:8px",
 "padding:7px 12px",
-"pointer-events:none",
-"display:none"
+"pointer-events:none","display:none"
 ].join(";");
 screen.appendChild(subtitleOverlay);
 }
-if(!logoOverlay) {
+if(!logoOverlay){
 logoOverlay=document.createElement("img");
 logoOverlay.style.cssText=[
-"position:absolute",
-"top:12px",
-"left:12px",
-"width:75px",
-"max-height:65px",
-"object-fit:contain",
-"z-index:6",
-"display:none",
-"pointer-events:none"
+"position:absolute","top:12px","left:12px",
+"width:75px","max-height:65px",
+"object-fit:contain","z-index:6",
+"display:none","pointer-events:none"
 ].join(";");
 screen.appendChild(logoOverlay);
 }
@@ -1003,69 +931,39 @@ $("applyOverlay").onclick=()=>{
 createOverlays();
 const ticker=clean($("tickerInput").value);
 const subtitle=clean($("subtitleText").value);
-if(ticker) {
-$("tickerText").textContent=ticker;
-}
+if(ticker)$("tickerText").textContent=ticker;
 subtitleOverlay.textContent=subtitle;
 subtitleOverlay.style.display=subtitle?"block":"none";
-$("studioStatus").textContent=
-"متن زیرنویس و نوار خبری به‌روزرسانی شدند.";
+$("studioStatus").textContent="زیرنویس و نوار خبری به‌روزرسانی شدند.";
 };
-/* ---------------- STUDIO LOGO ---------------- */
 $("logoFile").onchange=event=>{
 const file=event.target.files?.[0];
-if(!file) return;
+if(!file)return;
 createOverlays();
-if(studioLogoUrl) {
-URL.revokeObjectURL(studioLogoUrl);
-}
+if(studioLogoUrl)URL.revokeObjectURL(studioLogoUrl);
 studioLogoUrl=URL.createObjectURL(file);
 logoOverlay.src=studioLogoUrl;
 logoOverlay.style.display="block";
-$("studioStatus").textContent="لوگوی استودیو تنظیم شد.";
+$("studioStatus").textContent="لوگو تنظیم شد.";
 };
-/* ---------------- ERROR HANDLING ---------------- */
+/* ERROR HANDLING */
 window.addEventListener("error",event=>{
-console.error("MKN314 error:",event.error||event.message);
-const box=$("playerMessage");
-if(box) {
-box.className="notice warn";
-box.textContent="خطای اجرای صفحه: "+(event.message||"خطای نامشخص");
-}
+console.error("MKN314:",event.error||event.message);
 });
 window.addEventListener("unhandledrejection",event=>{
-const reason=event.reason;
-console.error("MKN314 async error:",reason);
-const box=$("playerMessage");
-if(box) {
-box.className="notice warn";
-box.textContent="خطای دریافت اطلاعات: "+
-(reason?.message||String(reason||"خطای نامشخص"));
-}
+console.error("MKN314 async:",event.reason);
 });
-/* ---------------- CLEANUP ---------------- */
+/* CLEANUP */
 window.addEventListener("beforeunload",()=>{
 playGeneration++;
 destroyHls();
-if(studioStream) {
-studioStream.getTracks().forEach(track=>track.stop());
+if(studioStream){
+studioStream.getTracks().forEach(t=>t.stop());
 }
-if(studioObjectUrl) {
-URL.revokeObjectURL(studioObjectUrl);
-}
-if(studioLogoUrl) {
-URL.revokeObjectURL(studioLogoUrl);
-}
+if(studioObjectUrl)URL.revokeObjectURL(studioObjectUrl);
+if(studioLogoUrl)URL.revokeObjectURL(studioLogoUrl);
 });
-/* ---------------- START ---------------- */
+/* START */
 updateCounts();
 createOverlays();
-loadChannels().catch(error=>{
-console.error("MKN314 startup error:",error);
-$("channels").innerHTML=
-'<div class="empty-list">دریافت شبکه‌ها ناموفق بود. دوباره تلاش کنید.</div>';
-$("playStatus").textContent="خطا در بارگذاری";
-$("playerMessage").className="notice warn";
-$("playerMessage").textContent=
-"رابط تلویزیون آماده است، اما دریافت فهرست شبکه‌ها ناموفق بود. ممکن است محدودیت اینترنت یا CORS علت باشد.";
-});
+loadChannels();
