@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07101f">
 <title>MKN314 WORLD LIVE TV</title>
-<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18"></script>
 <style>
 :root{
  --bg:#07101f;--panel:#101d32;--panel2:#14243d;
@@ -114,6 +114,8 @@ button{cursor:pointer}
  .btn{font-size:12px;padding:8px}
 }
 @media(max-width:380px){.channels{grid-template-columns:1fr}}
+.boot-note{margin:8px 0;padding:10px 13px;border:1px solid #315071;border-radius:12px;background:linear-gradient(120deg,#132b48,#101d32);color:#cfe5ff;font-size:13px}
+@media(prefers-reduced-motion:no-preference){.panel,.channel{transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease}.channel:hover{transform:translateY(-2px);box-shadow:0 10px 25px #0004}}
 </head>
 <body>
 <div class="wrap">
@@ -1094,6 +1096,27 @@ $("logoFile").onchange = event => {
  watermark.textContent = "";
 };
 
+window.addEventListener("error", event => {
+ const message = event && event.message ? event.message : "خطای نامشخص جاوااسکریپت";
+ const box = $("playerMessage");
+ if(box) {
+  box.className = "notice warn";
+  box.textContent = "خطای اجرای صفحه: " + message;
+ }
+ console.error("MKN314 runtime error:", event.error || message);
+});
+
+window.addEventListener("unhandledrejection", event => {
+ const reason = event && event.reason;
+ const message = reason && reason.message ? reason.message : String(reason || "خطای نامشخص");
+ const box = $("playerMessage");
+ if(box) {
+  box.className = "notice warn";
+  box.textContent = "خطا در دریافت اطلاعات: " + message;
+ }
+ console.error("MKN314 async error:", reason);
+});
+
 window.addEventListener("beforeunload",() => {
  destroyHls();
 
@@ -1106,7 +1129,18 @@ window.addEventListener("beforeunload",() => {
 });
 
 updateCounts();
-loadChannels();
+loadChannels().catch(error => {
+ console.error("MKN314 loadChannels failed:", error);
+ const panel = $("channels");
+ if(panel) panel.innerHTML =
+  '<div class="empty-list">بارگذاری شبکه‌ها با خطا روبه‌رو شد. صفحه را تازه‌سازی کنید یا بعداً دوباره تلاش کنید.</div>';
+ const status = $("playStatus");
+ if(status) status.textContent = "خطا در بارگذاری فهرست";
+ const message = $("playerMessage");
+ if(message) {
+  message.className = "notice warn";
+  message.textContent = "رابط تلویزیون فعال است، اما دریافت فهرست شبکه‌ها ناموفق بود. محدودیت اینترنت یا CORS ممکن است علت باشد.";
+ }
+});
 </body>
 </html>
- کیو
