@@ -76,8 +76,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 <h2 class="section-title">📡 MKN314 TV</h2>
 <p>تلویزیون اختصاصی MKN314 برای خبرها، گزارش‌های تصویری، مستندهای حقوق بشری و محیط زیستی.</p>
 <div class="player"><video id="mknVideo" controls playsinline preload="none"></video><div class="now"><strong>MKN314 TV</strong><div id="mknStatus" class="muted">منبع پخش اختصاصی هنوز در تنظیمات این نسخه ثبت نشده است.</div></div></div>
-<p class="notice">برای فعال‌سازی پخش عمومی، نشانی واقعی HLS یا سرویس پخش اختصاصی باید در تنظیمات مدیر پروژه وارد شود. این صفحه هیچ استریم ساختگی ایجاد نمی‌کند.</p>
-</section>
+
 
 <!-- 06 NEWS -->
 <section class="panel" id="news"><h2 class="section-title">📰 NEWS | اخبار MKN314</h2>
