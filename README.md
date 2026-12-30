@@ -1,410 +1,71 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#050b18">
-  <meta name="description" content="MKN314 Global Media Platform — World Live TV, MKN314 TV, official website and digital archive.">
-  <title>MKN314 | Global Media Platform</title>
-
-  <!-- فونت فارسی؛ در صورت قطع اینترنت از فونت پیش‌فرض دستگاه استفاده می‌شود -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-  <style>
-    /* =========================================================
-       MKN314 GLOBAL PORTAL — قالب مادر
-       رنگ‌ها و اندازه‌های اصلی را فقط از این قسمت تغییر دهید.
-       ========================================================= */
-    :root{
-      --bg:#050b18;
-      --bg2:#08152a;
-      --panel:rgba(10,28,53,.78);
-      --panel2:rgba(8,20,39,.94);
-      --blue:#168cff;
-      --cyan:#32d7ff;
-      --gold:#f5c542;
-      --white:#f4f8ff;
-      --muted:#a9bad0;
-      --line:rgba(61,169,255,.34);
-      --radius:22px;
-      --shadow:0 18px 55px rgba(0,0,0,.38),0 0 28px rgba(0,132,255,.12);
-      --max:1440px;
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{
-      margin:0;
-      color:var(--white);
-      background:
-        radial-gradient(ellipse at 50% 0%,rgba(0,116,255,.19),transparent 42%),
-        radial-gradient(ellipse at 90% 45%,rgba(0,198,255,.08),transparent 35%),
-        linear-gradient(180deg,#030814 0%,#07152a 48%,#030814 100%);
-      font-family:"Vazirmatn",Tahoma,Arial,sans-serif;
-      min-height:100vh;
-    }
-    a{color:inherit;text-decoration:none}
-    button{font:inherit}
-    .container{width:min(var(--max),calc(100% - 36px));margin-inline:auto}
-    .site-header{
-      position:sticky;top:0;z-index:50;
-      background:rgba(3,9,21,.91);
-      border-bottom:1px solid var(--line);
-      backdrop-filter:blur(18px);
-      box-shadow:0 8px 30px rgba(0,0,0,.25);
-    }
-    .header-inner{
-      min-height:86px;display:flex;align-items:center;gap:22px;
-      justify-content:space-between;padding-block:10px;
-    }
-    .brand{display:flex;align-items:center;flex:0 0 auto;min-width:150px}
-    .brand img{display:block;width:154px;height:64px;object-fit:contain;object-position:center}
-    .brand-fallback{display:none;font-weight:900;letter-spacing:-2px;font-size:30px;color:#24b8f4}
-    .nav{display:flex;align-items:center;justify-content:center;gap:7px;flex:1;flex-wrap:wrap}
-    .nav a{
-      padding:10px 13px;border:1px solid transparent;border-radius:12px;
-      color:#dceaff;font-size:13px;font-weight:700;transition:.2s;
-    }
-    .nav a:hover,.nav a.active{
-      color:#fff;border-color:var(--line);
-      background:linear-gradient(135deg,rgba(18,126,255,.22),rgba(30,215,255,.08));
-      box-shadow:0 0 18px rgba(0,140,255,.12);
-    }
-    .header-tools{display:flex;gap:8px;align-items:center}
-    .tool-btn,.menu-toggle{
-      color:#eaf5ff;background:#0b1a31;border:1px solid var(--line);
-      border-radius:12px;padding:10px 13px;cursor:pointer
-    }
-    .menu-toggle{display:none}
-    .hero{position:relative;overflow:hidden;padding:76px 0 56px;isolation:isolate}
-    .hero:before{
-      content:"";position:absolute;z-index:-2;width:650px;height:650px;border-radius:50%;
-      left:5%;top:-210px;background:radial-gradient(circle at 35% 35%,#48dfff 0,#1676d8 24%,#09244c 58%,transparent 70%);
-      filter:blur(2px);opacity:.36;
-    }
-    .hero:after{
-      content:"";position:absolute;z-index:-1;inset:0;
-      background:linear-gradient(90deg,rgba(3,9,21,.1),rgba(3,9,21,.72) 58%,rgba(3,9,21,.2));
-      pointer-events:none;
-    }
-    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:34px}
-    .eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:3px}
-    .hero h1{font-size:clamp(34px,5vw,68px);line-height:1.08;margin:14px 0 16px;font-weight:900;letter-spacing:-1.8px}
-    .hero h1 span{color:var(--gold)}
-    .hero p{max-width:620px;color:#c3d2e7;line-height:2;font-size:16px;margin:0 0 25px}
-    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
-    .btn{
-      display:inline-flex;align-items:center;justify-content:center;gap:9px;
-      min-height:46px;padding:11px 20px;border-radius:13px;font-weight:800;
-      border:1px solid var(--line);background:linear-gradient(135deg,#0879ed,#0750a8);
-      box-shadow:0 8px 25px rgba(0,107,255,.2);transition:.2s
-    }
-    .btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
-    .btn.secondary{background:rgba(9,24,45,.78);color:#dcecff}
-    .hero-visual{min-height:330px;display:grid;place-items:center;position:relative}
-    .orbit-globe{
-      width:min(390px,78vw);aspect-ratio:1;border-radius:50%;position:relative;
-      background:
-        radial-gradient(circle at 32% 27%,rgba(255,255,255,.9),transparent 3%),
-        radial-gradient(circle at 34% 30%,#3ec8ff 0,#1265ba 27%,#092c60 57%,#020a19 72%);
-      box-shadow:inset -30px -28px 55px rgba(0,0,0,.65),0 0 55px rgba(0,151,255,.32);
-      border:1px solid rgba(104,207,255,.5);
-    }
-    .orbit-globe:before,.orbit-globe:after{
-      content:"";position:absolute;inset:15% -17%;border:2px solid rgba(68,197,255,.65);
-      border-radius:50%;transform:rotate(-24deg);box-shadow:0 0 18px rgba(0,167,255,.55)
-    }
-    .orbit-globe:after{inset:5% -24%;transform:rotate(25deg);border-color:rgba(245,197,66,.65)}
-    .globe-label{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
-    .globe-label strong{font-size:clamp(30px,5vw,56px);font-weight:900;text-shadow:0 4px 20px #000}
-    .globe-label small{display:block;color:var(--gold);font-size:12px;letter-spacing:3px;margin-top:8px}
-    .section-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:30px 0 18px}
-    .section-heading h2{margin:0;font-size:clamp(21px,3vw,30px);font-weight:900}
-    .section-heading p{margin:6px 0 0;color:var(--muted);font-size:13px}
-    .section-kicker{font-size:11px;color:var(--cyan);font-weight:800;letter-spacing:2px}
-    .module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding-bottom:48px}
-    .module-card{
-      position:relative;min-height:255px;overflow:hidden;isolation:isolate;
-      border:1px solid rgba(63,171,255,.5);border-radius:var(--radius);
-      background:linear-gradient(145deg,rgba(15,48,84,.9),rgba(5,15,31,.96) 68%);
-      box-shadow:var(--shadow);padding:24px;display:flex;flex-direction:column;
-      transition:transform .25s,border-color .25s,box-shadow .25s;
-    }
-    .module-card:before{
-      content:"";position:absolute;z-index:-1;width:220px;height:220px;left:-75px;top:-90px;
-      border-radius:50%;background:radial-gradient(circle,rgba(0,157,255,.26),transparent 68%);
-    }
-    .module-card:after{
-      content:"";position:absolute;z-index:-1;inset:auto 12% 0;height:1px;
-      background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:.8
-    }
-    .module-card:hover{transform:translateY(-5px);border-color:var(--cyan);box-shadow:0 22px 60px rgba(0,0,0,.45),0 0 28px rgba(0,156,255,.2)}
-    .module-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-    .module-icon{
-      width:58px;height:58px;border-radius:17px;display:grid;place-items:center;
-      font-size:27px;color:#fff;border:1px solid rgba(90,200,255,.55);
-      background:linear-gradient(145deg,rgba(20,140,255,.32),rgba(5,20,43,.9));
-      box-shadow:inset 0 0 18px rgba(0,150,255,.18),0 0 22px rgba(0,130,255,.12)
-    }
-    .module-number{color:rgba(164,211,255,.55);font-size:12px;letter-spacing:2px;font-weight:800}
-    .module-card h3{font-size:21px;margin:21px 0 7px;font-weight:900}
-    .module-card .en{direction:ltr;text-align:right;color:var(--gold);font-size:11px;font-weight:800;letter-spacing:1.7px}
-    .module-card p{color:#b7c9df;font-size:13px;line-height:1.9;margin:9px 0 18px;min-height:48px}
-    .module-link{
-      margin-top:auto;display:flex;align-items:center;justify-content:space-between;
-      border-top:1px solid rgba(84,170,235,.22);padding-top:13px;color:#eaf6ff;font-size:13px;font-weight:800
-    }
-    .module-link b{color:var(--cyan);font-size:20px}
-    .wide-card{grid-column:span 2;min-height:220px}
-    .wide-card .wide-content{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
-    .wide-card .module-icon{width:78px;height:78px;font-size:34px}
-    .status-note{
-      border:1px dashed rgba(83,174,240,.38);border-radius:14px;padding:14px 16px;
-      color:#9fb5ce;background:rgba(3,12,25,.35);font-size:12px;line-height:1.9;margin:0 0 34px
-    }
-    .footer{border-top:1px solid var(--line);background:rgba(2,7,17,.8);padding:24px 0 30px}
-    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
-    .footer-brand{font-weight:900;color:var(--gold);letter-spacing:1px}
-    .footer-motto{color:#c5d5e8;font-size:13px}
-    .footer-links{display:flex;gap:15px;flex-wrap:wrap;color:#9eb4ce;font-size:12px}
-    .copyright{margin-top:18px;padding-top:14px;border-top:1px solid rgba(70,145,205,.15);color:#7188a5;font-size:11px;text-align:center}
-    .placeholder-label{display:inline-flex;border:1px solid rgba(245,197,66,.38);color:#f2d47a;border-radius:30px;padding:5px 10px;font-size:10px;font-weight:700}
-    @media(max-width:1050px){
-      .header-inner{gap:12px}.nav a{padding:9px;font-size:12px}.brand img{width:125px}
-      .hero-grid{grid-template-columns:1fr  .8fr}.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-    }
-    @media(max-width:760px){
-      .container{width:min(100% - 24px,var(--max))}
-      .header-inner{min-height:70px}.brand img{width:112px;height:52px}
-      .menu-toggle{display:block}.header-tools .tool-btn{display:none}
-      .nav{
-        display:none;position:absolute;top:100%;right:12px;left:12px;
-        padding:12px;background:rgba(3,10,23,.98);border:1px solid var(--line);
-        border-radius:16px;box-shadow:var(--shadow);align-items:stretch
-      }
-      .nav.open{display:flex;flex-direction:column}
-      .nav a{font-size:14px}
-      .hero{padding:48px 0 32px}.hero-grid{grid-template-columns:1fr;text-align:center;gap:20px}
-      .hero p{margin-inline:auto}.hero-actions{justify-content:center}.hero-visual{min-height:245px}
-      .orbit-globe{width:230px}
-      .module-grid{grid-template-columns:1fr;gap:13px}
-      .module-card{min-height:225px;padding:20px}
-      .wide-card{grid-column:auto}.wide-card .wide-content{grid-template-columns:1fr}
-      .wide-card .module-icon{display:none}
-      .section-heading{align-items:start;flex-direction:column}
-      .footer-inner{flex-direction:column;text-align:center}
-    }
-    @media(prefers-reduced-motion:reduce){
-      *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030817">
+<meta name="description" content="MKN314 Global Media Platform — World Live TV, MKN314 TV, News and Digital Archive.">
+<title>MKN314 | Global Media Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#030817;--bg2:#071a34;--blue:#078cff;--cyan:#35dcff;--gold:#f6c84b;--white:#f5f9ff;--muted:#a9bdd6;--line:rgba(70,184,255,.48);--max:1480px;--radius:24px;--shadow:0 22px 60px #0009,0 0 28px #008cff24}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--white);font-family:Vazirmatn,Tahoma,Arial,sans-serif;background:radial-gradient(ellipse at 50% -10%,#0c4380 0,transparent 38%),radial-gradient(ellipse at 95% 42%,#07315a55,transparent 32%),linear-gradient(145deg,#020611,#07172e 55%,#020611);overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit}.container{width:min(var(--max),calc(100% - 38px));margin:auto}
+/* پس‌زمینه فضایی و عمق بصری */
+.space-dust{position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.42;background-image:radial-gradient(#9edfff 1px,transparent 1px),radial-gradient(#fff 1px,transparent 1px);background-size:83px 83px,137px 137px;background-position:0 0,35px 42px;mask-image:linear-gradient(#000,transparent 85%)}
+.header{position:sticky;top:0;z-index:100;background:linear-gradient(180deg,#020713f5,#06152ceF);border-bottom:1px solid #26aaff70;box-shadow:0 8px 35px #0009;backdrop-filter:blur(18px)}.header:after{content:"";position:absolute;bottom:-2px;right:4%;left:4%;height:2px;background:linear-gradient(90deg,transparent,var(--gold),var(--cyan),transparent);box-shadow:0 0 14px var(--cyan)}.header-inner{min-height:92px;display:flex;align-items:center;gap:18px;justify-content:space-between;padding:8px 0}.brand{width:170px;min-width:130px;display:flex;align-items:center}.brand img{width:100%;height:76px;object-fit:contain;mix-blend-mode:screen;filter:drop-shadow(0 0 12px #13aaff66)}.nav{display:flex;align-items:center;justify-content:center;gap:7px;flex:1;flex-wrap:wrap}.nav a{padding:10px 13px;border:1px solid #258bdc55;border-radius:13px;background:linear-gradient(145deg,#12375bba,#061326);box-shadow:inset 0 1px #ffffff16,0 5px 12px #0005;color:#eaf6ff;font-size:13px;font-weight:800;transition:.22s}.nav a:hover,.nav a.active{transform:translateY(-2px);border-color:var(--gold);background:linear-gradient(145deg,#f6ce58,#b77809);color:#101827;box-shadow:0 0 22px #f4bd3d55}.tools{display:flex;gap:8px}.tool,.menu{border:1px solid var(--line);border-radius:13px;padding:10px 13px;background:#081a31;color:white;cursor:pointer}.menu{display:none}
+.hero{position:relative;padding:66px 0 42px;overflow:hidden;isolation:isolate}.hero:before{content:"";position:absolute;z-index:-1;width:700px;height:700px;left:-150px;top:-310px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#41d9ff55,#0874d833 35%,transparent 68%);filter:blur(12px)}.hero-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px}.eyebrow{font-size:12px;color:var(--cyan);font-weight:900;letter-spacing:3px}.hero h1{font-size:clamp(38px,6vw,78px);line-height:1.05;margin:14px 0;font-weight:900;letter-spacing:-2px;text-shadow:0 8px 24px #000}.hero h1 span{color:var(--gold);text-shadow:0 0 22px #f4c54c55}.hero p{max-width:650px;color:#c2d4e9;line-height:2;font-size:16px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 20px;min-height:48px;border-radius:14px;font-weight:900;background:linear-gradient(145deg,#ffe17b,#d99710 60%,#a96804);color:#101827;border:1px solid #fff0a4;box-shadow:0 8px 22px #e8a91e35,inset 0 2px #fff8;transition:.2s}.btn:hover{transform:translateY(-3px);filter:brightness(1.08)}.btn.alt{background:linear-gradient(145deg,#123b65,#07172e);color:#f4f9ff;border-color:#2caeff}
+/* کره زمین تزئینی سه‌بعدی */
+.planet-stage{min-height:390px;display:grid;place-items:center;perspective:1000px;position:relative}.planet{width:min(360px,72vw);aspect-ratio:1;border-radius:50%;position:relative;transform:rotateX(12deg) rotateY(-18deg);background:radial-gradient(circle at 32% 25%,#d7fbff 0 2%,transparent 3%),radial-gradient(ellipse at 35% 35%,#58d9ff 0,#1679c9 26%,#07396e 55%,#020a1a 76%);box-shadow:inset -35px -28px 55px #000b,inset 12px 8px 25px #b9f4ff55,0 0 65px #00aaff55;border:1px solid #8be8ff88;animation:planetFloat 7s ease-in-out infinite}.planet:before,.planet:after{content:"";position:absolute;inset:17% -24%;border:3px solid #40caffaa;border-left-color:transparent;border-right-color:#f5c84b;border-radius:50%;transform:rotate(-24deg);box-shadow:0 0 16px #00baff99}.planet:after{inset:4% -30%;border-width:2px;transform:rotate(28deg);border-color:#f6c84b99;border-left-color:transparent}.planet-shine{position:absolute;inset:8%;border-radius:50%;background:linear-gradient(125deg,#ffffff55,transparent 32% 68%,#0009);pointer-events:none}.planet-name{position:absolute;inset:0;display:grid;place-content:center;text-align:center;text-shadow:0 4px 20px #000}.planet-name strong{font-size:clamp(32px,5vw,55px);font-weight:900}.planet-name small{font-size:11px;letter-spacing:3px;color:var(--gold)}@keyframes planetFloat{50%{transform:translateY(-10px) rotateX(16deg) rotateY(-12deg)}}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:24px 0 20px}.section-head h2{font-size:clamp(22px,3vw,32px);margin:5px 0;font-weight:900}.section-head p{color:var(--muted);font-size:13px;margin:4px 0}.kicker{font-size:11px;color:var(--cyan);font-weight:900;letter-spacing:2px}.edition{border:1px solid #f6c84b66;border-radius:30px;padding:7px 13px;color:#ffe18a;font-size:11px;background:#7b510d33}
+.modules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-bottom:42px}.module{position:relative;isolation:isolate;min-height:270px;padding:23px;border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;background:linear-gradient(145deg,#123c66ed 0%,#091c36 42%,#030b1b 100%);border:1px solid #4dbaff9c;box-shadow:var(--shadow),inset 0 1px #ffffff30;transform:perspective(900px) rotateX(0deg);transition:transform .28s,border-color .28s,box-shadow .28s}.module:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(130deg,#4ccaff1f,transparent 32% 70%,#f6c84b10)}.module:after{content:"";position:absolute;z-index:-1;left:8%;right:8%;bottom:0;height:3px;background:linear-gradient(90deg,transparent,var(--cyan),var(--gold),transparent);box-shadow:0 0 18px var(--cyan)}.module:hover{transform:perspective(900px) rotateX(3deg) translateY(-7px);border-color:var(--gold);box-shadow:0 28px 65px #000b,0 0 30px #0caaff44,inset 0 1px #fff5}.module-head{display:flex;justify-content:space-between;align-items:center}.icon3d{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;font-size:29px;color:#fff;background:linear-gradient(145deg,#238fdb,#092448 68%);border:1px solid #79d9ff;box-shadow:inset 0 2px 8px #fff4,0 9px 17px #0008,0 0 18px #078cff44}.number{font-size:11px;color:#9dc9eb;letter-spacing:2px;font-weight:900}.module h3{font-size:20px;margin:19px 0 4px;font-weight:900}.en{font-size:11px;direction:ltr;text-align:right;color:var(--gold);letter-spacing:1.5px;font-weight:900}.module p{color:#b9cde2;font-size:13px;line-height:1.9;margin:10px 0 18px;min-height:50px}.module-link{margin-top:auto;border-top:1px solid #6cb9ed3d;padding-top:13px;display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:13px}.module-link b{color:var(--gold);font-size:21px}.wide{grid-column:span 2;min-height:220px}.wide-inner{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}.wide .icon3d{width:82px;height:82px;font-size:38px}.notice{border:1px dashed #62b9ee66;border-radius:15px;padding:14px 17px;margin:0 0 35px;color:#a9c0d9;background:#06152bbd;font-size:12px;line-height:1.9}.footer{border-top:1px solid #36aaff66;background:#020713ed;padding:25px 0 30px}.footer-row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.footer-brand{font-weight:900;color:var(--gold);letter-spacing:1px}.motto{color:#d4e1ef;font-size:13px}.footer-links{display:flex;gap:16px;flex-wrap:wrap;color:#a8bdd5;font-size:12px}.copy{text-align:center;color:#748ba8;font-size:11px;border-top:1px solid #4a8ec022;margin-top:17px;padding-top:14px}
+@media(max-width:1050px){.header-inner{gap:10px}.brand{width:135px}.nav a{font-size:11px;padding:9px}.hero-grid{grid-template-columns:1fr .85fr}.modules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.container{width:calc(100% - 24px)}.header-inner{min-height:70px}.brand{width:112px}.brand img{height:54px}.menu{display:block}.tools{display:none}.nav{display:none;position:absolute;top:100%;right:12px;left:12px;padding:12px;background:#041126;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);align-items:stretch}.nav.open{display:flex;flex-direction:column}.nav a{font-size:14px}.hero{padding:40px 0 24px}.hero-grid{grid-template-columns:1fr;text-align:center;gap:8px}.hero p{margin-inline:auto}.actions{justify-content:center}.planet-stage{min-height:270px}.planet{width:220px}.modules{grid-template-columns:1fr;gap:14px}.module{min-height:235px;padding:20px}.wide{grid-column:auto}.wide-inner{grid-template-columns:1fr}.wide .icon3d{display:none}.section-head{align-items:start;flex-direction:column}.footer-row{flex-direction:column;text-align:center}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
-
 <body>
-  <!-- =======================================================
-       بخش ۱: سربرگ و لوگوی اصلی
-       برای تعویض لوگو، فایل assets/mkn314-logo.png را جایگزین کنید.
-       ======================================================= -->
-  <header class="site-header" id="بخش-سربرگ">
-    <div class="container header-inner">
-      <a class="brand" href="#خانه" aria-label="صفحه اصلی MKN314">
-        <img src="assets/mkn314-logo.png" alt="لوگوی رسمی MKN314"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-        <span class="brand-fallback">MKN314</span>
-      </a>
-
-      <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false">☰</button>
-
-      <nav class="nav" id="mainNav" aria-label="منوی اصلی">
-        <a class="active" href="#خانه">خانه</a>
-        <a href="#تلویزیون-جهانی">تلویزیون جهانی</a>
-        <a href="#تلویزیون-mkn314">MKN314 TV</a>
-        <a href="#وبسایت-اصلی">وب‌سایت اصلی</a>
-        <a href="#آرشیو-mkn314">آرشیو</a>
-        <a href="#اپلیکیشن-mkn314">اپلیکیشن</a>
-        <a href="#عضویت">عضویت</a>
-      </nav>
-
-      <div class="header-tools">
-        <a class="tool-btn" href="#جستجو" title="جست‌وجو">⌕ جست‌وجو</a>
-        <button class="tool-btn" type="button" aria-label="زبان">FA ▾</button>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <!-- =======================================================
-         بخش ۲: صفحه آغازین / معرفی جهانی
-         ======================================================= -->
-    <section class="hero" id="خانه">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="eyebrow">MESOPOTAMIA KURDISTAN NEWS</div>
-          <h1>MKN314<br><span>GLOBAL MEDIA</span></h1>
-          <p>
-            درگاه رسانه‌ای مستقل برای تلویزیون جهانی، اخبار، گزارش‌های مستند
-            و آرشیو دیجیتال؛ یک پلتفرم، چندین مسیر دسترسی به اطلاعات.
-          </p>
-          <div class="hero-actions">
-            <a class="btn" href="#تلویزیون-جهانی">ورود به تلویزیون جهانی <span>←</span></a>
-            <a class="btn secondary" href="#وبسایت-اصلی">وب‌سایت رسمی MKN314</a>
-          </div>
-        </div>
-        <div class="hero-visual" aria-label="نمایش گرافیکی کره زمین">
-          <div class="orbit-globe">
-            <div class="globe-label">
-              <div><strong>MKN314</strong><small>THE WORLD. CONNECTED.</small></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =======================================================
-         بخش ۳: قاب‌های اصلی خدمات
-         هر قاب مستقل است. کد هر ماژول بعداً در محل مشخص‌شده افزوده شود.
-         ======================================================= -->
-    <section class="container" id="خدمات">
-      <div class="section-heading">
-        <div>
-          <div class="section-kicker">MKN314 PLATFORM MODULES</div>
-          <h2>درگاه‌های اصلی پلتفرم</h2>
-          <p>هر بخش یک قاب مستقل دارد و جداگانه توسعه داده می‌شود.</p>
-        </div>
-        <span class="placeholder-label">قالب مادر — نسخه پایه</span>
-      </div>
-
-      <div class="module-grid">
-
-        <!-- قاب ۱: تلویزیون جهانی | کد پخش شبکه‌ها بعداً اینجا متصل می‌شود -->
-        <article class="module-card" id="تلویزیون-جهانی" data-module="world-live-tv">
-          <div class="module-top">
-            <div class="module-icon">▣</div><span class="module-number">MODULE 01</span>
-          </div>
-          <h3>تلویزیون جهانی</h3>
-          <div class="en">WORLD LIVE TV</div>
-          <p>دسترسی به شبکه‌های تلویزیونی جهان همراه با جست‌وجو، فیلتر کشور، زبان و دسته‌بندی.</p>
-          <a class="module-link" href="live-tv.html"><span>ورود به بخش تلویزیون</span><b>←</b></a>
-        </article>
-
-        <!-- قاب ۲: تلویزیون اختصاصی MKN314 | نشانی پخش رسمی بعداً تنظیم می‌شود -->
-        <article class="module-card" id="تلویزیون-mkn314" data-module="mkn314-tv">
-          <div class="module-top">
-            <div class="module-icon">▶</div><span class="module-number">MODULE 02</span>
-          </div>
-          <h3>تلویزیون اختصاصی MKN314</h3>
-          <div class="en">MKN314 TV</div>
-          <p>درگاه مستقل برنامه‌های زنده، گزارش‌های تصویری، مستندها و تولیدات رسانه‌ای MKN314.</p>
-          <a class="module-link" href="live-tv.html#mkn314-tv"><span>ورود به MKN314 TV</span><b>←</b></a>
-        </article>
-
-        <!-- قاب ۳: اپلیکیشن | لینک دانلود پس از انتشار نسخه رسمی اضافه شود -->
-        <article class="module-card" id="اپلیکیشن-mkn314" data-module="official-app">
-          <div class="module-top">
-            <div class="module-icon">▣</div><span class="module-number">MODULE 03</span>
-          </div>
-          <h3>اپلیکیشن رسمی</h3>
-          <div class="en">OFFICIAL APPLICATION</div>
-          <p>دسترسی یکپارچه به اخبار، تلویزیون، آرشیو و اعلان‌های رسانه در نسخه موبایل.</p>
-          <a class="module-link" href="#اپلیکیشن-mkn314"><span>معرفی اپلیکیشن</span><b>←</b></a>
-        </article>
-
-        <!-- قاب ۴: وب‌سایت اصلی | آدرس رسمی -->
-        <article class="module-card" id="وبسایت-اصلی" data-module="main-website">
-          <div class="module-top">
-            <div class="module-icon">◎</div><span class="module-number">MODULE 04</span>
-          </div>
-          <h3>وب‌سایت اصلی MKN314</h3>
-          <div class="en">OFFICIAL WEBSITE</div>
-          <p>درگاه اصلی انتشار اخبار، گزارش‌های حقوق بشری، مستندات و مطالب تحلیلی.</p>
-          <a class="module-link" href="https://mkn314.com" target="_blank" rel="noopener noreferrer"><span>ورود به وب‌سایت اصلی</span><b>←</b></a>
-        </article>
-
-        <!-- قاب ۵: آرشیو | فعلاً به وب‌سایت رسمی متصل است؛ مسیر دقیق آرشیو بعداً تعیین شود -->
-        <article class="module-card" id="آرشیو-mkn314" data-module="digital-archive">
-          <div class="module-top">
-            <div class="module-icon">▤</div><span class="module-number">MODULE 05</span>
-          </div>
-          <h3>آرشیو دیجیتال MKN314</h3>
-          <div class="en">MKN314 DIGITAL ARCHIVE</div>
-          <p>دسترسی سازمان‌یافته به اخبار، گزارش‌ها، تصاویر و ویدئوهای منتشرشده در آرشیو رسانه.</p>
-          <a class="module-link" href="https://mkn314.com" target="_blank" rel="noopener noreferrer"><span>ورود به آرشیو سایت</span><b>←</b></a>
-        </article>
-
-        <!-- قاب ۶: عضویت | سامانه حساب کاربری باید در مرحله بعد پیاده‌سازی شود -->
-        <article class="module-card" id="عضویت" data-module="membership">
-          <div class="module-top">
-            <div class="module-icon">＋</div><span class="module-number">MODULE 06</span>
-          </div>
-          <h3>عضویت و ثبت‌نام</h3>
-          <div class="en">MEMBERSHIP</div>
-          <p>درگاه عضویت کاربران، ساخت حساب، مدیریت نمایه و دریافت اطلاعیه‌های رسمی.</p>
-          <a class="module-link" href="#عضویت"><span>سامانه عضویت — در دست توسعه</span><b>←</b></a>
-        </article>
-
-        <!-- قاب ۷: اخبار | اتصال به خوراک خبری در مرحله بعد -->
-        <article class="module-card wide-card" id="اخبار-mkn314" data-module="news">
-          <div class="wide-content">
-            <div>
-              <div class="module-top">
-                <div class="module-icon">▧</div><span class="module-number">MODULE 07</span>
-              </div>
-              <h3>مرکز اخبار و گزارش‌های MKN314</h3>
-              <div class="en">NEWS & DOCUMENTARY REPORTS</div>
-              <p>درگاه خبرهای روز، گزارش‌های مستند، اطلاعیه‌ها و محتوای تحلیلی منتشرشده در وب‌سایت رسمی.</p>
-              <a class="module-link" href="https://mkn314.com" target="_blank" rel="noopener noreferrer"><span>مشاهده اخبار در سایت اصلی</span><b>←</b></a>
-            </div>
-            <div class="module-icon" aria-hidden="true">M</div>
-          </div>
-        </article>
-
-      </div>
-
-      <div class="status-note">
-        <strong>یادداشت توسعه:</strong>
-        این فایل فقط قالب مادر و قاب‌های رابط کاربری است. پخش تلویزیونی، حساب کاربری،
-        دریافت خودکار اخبار و دانلود اپلیکیشن باید در مراحل بعد با سرویس‌ها و نشانی‌های واقعی
-        متصل شوند. هیچ شبکه یا قاب نمایشی در این نسخه به‌عنوان سرویس فعال تأیید نشده است.
-      </div>
-    </section>
-  </main>
-
-  <!-- =======================================================
-       بخش ۴: پابرگ رسمی
-       ======================================================= -->
-  <footer class="footer" id="پابرگ">
-    <div class="container">
-      <div class="footer-inner">
-        <div class="footer-brand">KR | MKN314</div>
-        <div class="footer-motto">Defending Human Rights, Reflecting Truth, Voice of the Voiceless.</div>
-        <div class="footer-links">
-          <a href="https://mkn314.com" target="_blank" rel="noopener noreferrer">وب‌سایت اصلی</a>
-          <a href="live-tv.html">تلویزیون جهانی</a>
-          <a href="#خانه">بازگشت به بالا ↑</a>
-        </div>
-      </div>
-      <div class="copyright">© MKN314 — Mesopotamia Kurdistan News. All rights reserved.</div>
-    </div>
-  </footer>
-
-  <script>
-    /* منوی موبایل — مستقل از ماژول‌های دیگر */
-    (function(){
-      const toggle = document.getElementById("menuToggle");
-      const nav = document.getElementById("mainNav");
-      if(!toggle || !nav) return;
-      toggle.addEventListener("click", function(){
-        const opened = nav.classList.toggle("open");
-        toggle.setAttribute("aria-expanded", String(opened));
-      });
-      nav.querySelectorAll("a").forEach(function(link){
-        link.addEventListener("click", function(){
-          nav.classList.remove("open");
-          toggle.setAttribute("aria-expanded","false");
-        });
-      });
-    })();
-  </script>
-</body>
-</html>
+<div class="space-dust" aria-hidden="true"></div>
+<!-- بخش ۱: سربرگ و لوگوی رسمی MKN314؛ فایل لوگو در assets/mkn314-logo.png است -->
+<header class="header" id="سربرگ"><div class="container header-inner">
+<a class="brand" href="#خانه" aria-label="صفحه اصلی MKN314"><img src="assets/mkn314-logo.png" alt="لوگوی رسمی MKN314"></a>
+<button class="menu" id="menuToggle" aria-expanded="false" aria-label="باز کردن منو">☰</button>
+<nav class="nav" id="mainNav" aria-label="منوی اصلی">
+<a class="active" href="#خانه">⌂ خانه</a><a href="#تلویزیون-جهانی">▣ شبکه‌ها</a><a href="#اخبار">▤ اخبار</a><a href="#تلویزیون-mkn314">▶ MKN314 TV</a><a href="#آرشیو">▤ آرشیو</a><a href="#اپلیکیشن">⇩ اپلیکیشن</a><a href="#عضویت">♙ عضویت</a>
+</nav><div class="tools"><a class="tool" href="#جستجو">⌕ جست‌وجو</a><button class="tool" type="button" aria-label="زبان فارسی">FA ▾</button></div>
+</div></header>
+<main>
+<!-- بخش ۲: معرفی و صحنه سه‌بعدی -->
+<section class="hero" id="خانه"><div class="container hero-grid"><div>
+<div class="eyebrow">MESOPOTAMIA KURDISTAN NEWS</div><h1>MKN314<br><span>GLOBAL MEDIA</span></h1>
+<p>درگاه رسانه‌ای مستقل برای تلویزیون جهانی، اخبار، گزارش‌های مستند و آرشیو دیجیتال؛ یک پلتفرم برای دسترسی سازمان‌یافته به رسانه و اطلاعات.</p>
+<div class="actions"><a class="btn" href="#تلویزیون-جهانی">ورود به تلویزیون جهانی ←</a><a class="btn alt" href="https://mkn314.com" target="_blank" rel="noopener noreferrer">وب‌سایت رسمی MKN314</a></div>
+</div><div class="planet-stage" aria-label="کره زمین سه‌بعدی"><div class="planet"><div class="planet-shine"></div><div class="planet-name"><div><strong>MKN314</strong><br><small>THE WORLD. CONNECTED.</small></div></div></div></div></div></section>
+<!-- بخش ۳: قاب‌های مستقل خدمات؛ ماژول‌ها را جداگانه در همین ساختار توسعه دهید -->
+<section class="container" id="خدمات"><div class="section-head"><div><div class="kicker">MKN314 PLATFORM MODULES</div><h2>درگاه‌های اصلی پلتفرم</h2><p>هر قاب مستقل است و امکانات آن در مرحله جداگانه توسعه داده می‌شود.</p></div><span class="edition">قالب مادر | نسخه پایه</span></div>
+<div class="modules">
+<!-- قاب ۱: تلویزیون جهانی -->
+<article class="module" id="تلویزیون-جهانی" data-module="world-live-tv"><div class="module-head"><div class="icon3d">▣</div><span class="number">MODULE 01</span></div><h3>تلویزیون جهانی</h3><div class="en">WORLD LIVE TV</div><p>شبکه‌های تلویزیونی جهان با جست‌وجو و فیلتر کشور، زبان و دسته‌بندی؛ فقط با لینک‌های واقعی پخش.</p><a class="module-link" href="live-tv.html"><span>ورود به بخش تلویزیون</span><b>←</b></a></article>
+<!-- قاب ۲: تلویزیون اختصاصی MKN314 -->
+<article class="module" id="تلویزیون-mkn314" data-module="mkn314-tv"><div class="module-head"><div class="icon3d">▶</div><span class="number">MODULE 02</span></div><h3>تلویزیون اختصاصی MKN314</h3><div class="en">MKN314 TV</div><p>درگاه مستقل پخش برنامه‌ها، گزارش‌های تصویری، مستندها و تولیدات اختصاصی رسانه.</p><a class="module-link" href="live-tv.html#mkn314-tv"><span>ورود به MKN314 TV</span><b>←</b></a></article>
+<!-- قاب ۳: اپلیکیشن رسمی -->
+<article class="module" id="اپلیکیشن" data-module="official-app"><div class="module-head"><div class="icon3d">▣</div><span class="number">MODULE 03</span></div><h3>اپلیکیشن رسمی</h3><div class="en">OFFICIAL APPLICATION</div><p>دسترسی یکپارچه به اخبار، تلویزیون، آرشیو و اعلان‌های رسانه در نسخه موبایل.</p><a class="module-link" href="#اپلیکیشن"><span>معرفی اپلیکیشن | در دست توسعه</span><b>←</b></a></article>
+<!-- قاب ۴: وب‌سایت اصلی -->
+<article class="module" id="وبسایت-اصلی" data-module="main-website"><div class="module-head"><div class="icon3d">◎</div><span class="number">MODULE 04</span></div><h3>وب‌سایت اصلی MKN314</h3><div class="en">OFFICIAL WEBSITE</div><p>درگاه اصلی انتشار اخبار، گزارش‌های حقوق بشری، مستندات و مطالب تحلیلی.</p><a class="module-link" href="https://mkn314.com" target="_blank" rel="noopener noreferrer"><span>ورود به وب‌سایت اصلی</span><b>←</b></a></article>
+<!-- قاب ۵: آرشیو سایت -->
+<article class="module" id="آرشیو" data-module="digital-archive"><div class="module-head"><div class="icon3d">▤</div><span class="number">MODULE 05</span></div><h3>آرشیو دیجیتال MKN314</h3><div class="en">MKN314 DIGITAL ARCHIVE</div><p>دسترسی سازمان‌یافته به اخبار، گزارش‌ها، تصاویر و ویدئوهای منتشرشده در آرشیو رسانه.</p><a class="module-link" href="https://mkn314.com" target="_blank" rel="noopener noreferrer"><span>ورود به آرشیو سایت</span><b>←</b></a></article>
+<!-- قاب ۶: عضویت و ثبت‌نام -->
+<article class="module" id="عضویت" data-module="membership"><div class="module-head"><div class="icon3d">♙</div><span class="number">MODULE 06</span></div><h3>عضویت و ثبت‌نام</h3><div class="en">MEMBERSHIP</div><p>درگاه عضویت کاربران، ساخت حساب، مدیریت نمایه و دریافت اطلاعیه‌های رسمی.</p><a class="module-link" href="#عضویت"><span>سامانه عضویت | در دست توسعه</span><b>←</b></a></article>
+<!-- قاب ۷: اخبار -->
+<article class="module wide" id="اخبار" data-module="news"><div class="wide-inner"><div><div class="module-head"><div class="icon3d">▧</div><span class="number">MODULE 07</span></div><h3>مرکز اخبار و گزارش‌های MKN314</h3><div class="en">NEWS & DOCUMENTARY REPORTS</div><p>درگاه خبرهای روز، گزارش‌های مستند، اطلاعیه‌ها و محتوای تحلیلی منتشرشده در وب‌سایت رسمی.</p><a class="module-link" href="https://mkn314.com" target="_blank" rel="noopener noreferrer"><span>مشاهده اخبار در سایت اصلی</span><b>←</b></a></div><div class="icon3d" aria-hidden="true">M</div></div></article>
+</div>
+<div class="notice"><strong>یادداشت توسعه:</strong> این فایل قالب مادر و قاب‌های رابط کاربری است. پخش تلویزیونی، حساب کاربری، خوراک اخبار و دانلود اپلیکیشن باید در مراحل بعد به سرویس‌های واقعی متصل شوند. قاب نمایشی به معنای فعال‌بودن سرویس نیست.</div>
+</section></main>
+<!-- بخش ۴: پابرگ رسمی -->
+<footer class="footer" id="پابرگ"><div class="container"><div class="footer-row"><div class="footer-brand">KR | MKN314</div><div class="motto">Defending Human Rights, Reflecting Truth, Voice of the Voiceless.</div><div class="footer-links"><a href="https://mkn314.com" target="_blank" rel="noopener noreferrer">وب‌سایت اصلی</a><a href="live-tv.html">تلویزیون جهانی</a><a href="#خانه">بازگشت به بالا ↑</a></div></div><div class="copy">© MKN314 — Mesopotamia Kurdistan News. All rights reserved.</div></div></footer>
+<script>
+/* منوی موبایل؛ مستقل از قاب‌ها */
+(()=>{const button=document.getElementById('menuToggle');const nav=document.getElementById('mainNav');if(!button||!nav)return;button.addEventListener('click',()=>{const open=nav.classList.toggle('open');button.setAttribute('aria-expanded',String(open));});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');button.setAttribute('aria-expanded','false');}));})();
+</script>
+</body></html>
