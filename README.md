@@ -85,11 +85,6 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 <div class="cards"><article class="service"><h3>آخرین اخبار</h3><p class="muted">دسترسی به تازه‌ترین خبرها و گزارش‌های MKN314.</p><a href="https://mkn314.com/" target="_blank" rel="noopener">مشاهده اخبار در وب‌سایت رسمی ↗</a></article>
 <article class="service"><h3>گزارش‌های حقوق بشری</h3><p class="muted">گزارش‌ها، مستندات و اطلاعیه‌های حقوق بشری.</p><a href="https://mkn314.com/" target="_blank" rel="noopener">ورود به MKN314 ↗</a></article></div>
 </section>
-
-<!-- 07 OFFICIAL APPLICATION -->
-<section class="panel" id="application"><h2 class="section-title">📱 MKN314 OFFICIAL APPLICATION</h2>
-<p class="notice">پیوند دانلود Android و iOS فقط پس از انتشار نسخه رسمی فعال می‌شود. در حال حاضر لینک دانلود تأییدشده‌ای ثبت نشده است.</p></section>
-
 <!-- 08 MAIN WEBSITE -->
 <section class="panel" id="website"><h2 class="section-title">🌐 MKN314 OFFICIAL WEBSITE</h2>
 <div class="controls"><a class="btn" href="https://mkn314.com/" target="_blank" rel="noopener">باز کردن وب‌سایت اصلی</a><select id="siteLanguage" aria-label="زبان ترجمه سایت"><option value="en">English</option><option value="fa">فارسی</option><option value="ar">العربية</option><option value="tr">Türkçe</option><option value="ku">کوردی</option></select><button id="translateSite" type="button">ترجمه سایت</button></div>
