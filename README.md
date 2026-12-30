@@ -45,7 +45,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 
 <!-- 04 WORLD LIVE TV: داده‌ها از API عمومی IPTV-org دریافت می‌شوند؛ تعداد، تعداد رکوردهای دارای استریم است -->
 <section class="panel" id="world-live-tv">
-<h2 class="section-title">🌍 تلویزیون جهانی | WORLD LIVE TV</h2>
+<h2 class="section-title">📺 تلویزیون جهانی | WORLD LIVE TV</h2>
 <div class="player">
 <video id="video" controls playsinline preload="none" crossorigin="anonymous"></video>
 <div class="now"><strong id="nowTitle">یک شبکه را انتخاب کنید</strong><div id="status" role="status" aria-live="polite">در انتظار دریافت فهرست شبکه‌ها…</div></div>
