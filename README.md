@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#071326">
-<meta name="description" content="MKN314 World Live TV - Global television streams">
-<title>MKN314 | WORLD LIVE TV</title>
+<meta name="description" content="MKN314 Global Media & Broadcasting Platform">
+<title>MKN314 GLOBAL MEDIA & BROADCASTING PLATFORM</title>
 <link rel="preconnect" href="https://iptv-org.github.io">
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
 <style>
@@ -35,16 +35,26 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 </style>
 </head>
 <body>
+<!-- 01 HEADER: لوگوی رسمی بدون تغییر؛ اطلاعات مالک در رابط عمومی نمایش داده نمی‌شود -->
 <header id="home">
 <img class="logo" src="https://mkn314.wordpress.com/wp-content/uploads/2026/12/addtext_12-28-08.22.53-4.png?w=150" alt="MKN314">
-<div class="brand"><h1>MKN314 WORLD LIVE TV</h1><p>Global Television • Independent Media</p></div>
+<div class="brand"><h1>MKN314 GLOBAL MEDIA</h1><p>Global Television • Independent Media • Digital Archive</p></div>
+<nav aria-label="منوی اصلی">
+<a href="#world-live-tv">تلویزیون جهان</a><a href="#mkn314-tv">MKN314 TV</a><a href="#news">اخبار</a><a href="#application">اپلیکیشن</a><a href="#website">وب‌سایت</a><a href="#archive">آرشیو</a><a href="#membership">عضویت</a><a href="#studio">استودیو</a>
+</nav>
 </header>
+
 <main class="container">
+<!-- 02 MAIN NAVIGATION / 03 GLOBAL INTRODUCTION -->
 <section class="hero" id="introduction">
-<h2>🌍 تلویزیون جهانی | WORLD LIVE TV</h2>
+<h2>MKN314 – Global Media & Broadcasting Platform</h2>
 <p>Defending Human Rights, Reflecting Truth, Voice of the Voiceless.</p>
+<p class="notice">یک درگاه رسانه‌ای چندزبانه برای تلویزیون اینترنتی، اخبار، برنامه‌های تصویری و آرشیو دیجیتال.</p>
 </section>
+
+<!-- 04 WORLD LIVE TV: داده‌ها از API عمومی IPTV-org دریافت می‌شوند؛ تعداد، تعداد رکوردهای دارای استریم است -->
 <section class="panel" id="world-live-tv">
+<h2 class="section-title">🌍 تلویزیون جهانی | WORLD LIVE TV</h2>
 <div class="player">
 <video id="video" controls playsinline preload="none" crossorigin="anonymous"></video>
 <div class="now"><strong id="nowTitle">یک شبکه را انتخاب کنید</strong><div id="status" role="status" aria-live="polite">در انتظار دریافت فهرست شبکه‌ها…</div></div>
@@ -69,14 +79,68 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 </div>
 <p class="notice" id="count">در حال دریافت اطلاعات…</p><div class="grid" id="channels"></div><p class="notice" id="loadError"></p>
 </section>
+
+<!-- 05 MKN314 TV: تا اتصال منبع پخش اختصاصی، پخش زنده‌ای ادعا نمی‌شود -->
+<section class="panel" id="mkn314-tv">
+<h2 class="section-title">📡 MKN314 TV</h2>
+<p>تلویزیون اختصاصی MKN314 برای خبرها، گزارش‌های تصویری، مستندهای حقوق بشری و محیط زیستی.</p>
+<div class="player"><video id="mknVideo" controls playsinline preload="none"></video><div class="now"><strong>MKN314 TV</strong><div id="mknStatus" class="muted">منبع پخش اختصاصی هنوز در تنظیمات این نسخه ثبت نشده است.</div></div></div>
+<p class="notice">برای فعال‌سازی پخش عمومی، نشانی واقعی HLS یا سرویس پخش اختصاصی باید در تنظیمات مدیر پروژه وارد شود. این صفحه هیچ استریم ساختگی ایجاد نمی‌کند.</p>
+</section>
+
+<!-- 06 NEWS -->
+<section class="panel" id="news"><h2 class="section-title">📰 NEWS | اخبار MKN314</h2>
+<div class="cards"><article class="service"><h3>آخرین اخبار</h3><p class="muted">دسترسی به تازه‌ترین خبرها و گزارش‌های MKN314.</p><a href="https://mkn314.com/" target="_blank" rel="noopener">مشاهده اخبار در وب‌سایت رسمی ↗</a></article>
+<article class="service"><h3>گزارش‌های حقوق بشری</h3><p class="muted">گزارش‌ها، مستندات و اطلاعیه‌های حقوق بشری.</p><a href="https://mkn314.com/" target="_blank" rel="noopener">ورود به MKN314 ↗</a></article></div>
+</section>
+
+<!-- 07 OFFICIAL APPLICATION -->
+<section class="panel" id="application"><h2 class="section-title">📱 MKN314 OFFICIAL APPLICATION</h2>
+<p class="notice">پیوند دانلود Android و iOS فقط پس از انتشار نسخه رسمی فعال می‌شود. در حال حاضر لینک دانلود تأییدشده‌ای ثبت نشده است.</p></section>
+
+<!-- 08 MAIN WEBSITE -->
+<section class="panel" id="website"><h2 class="section-title">🌐 MKN314 OFFICIAL WEBSITE</h2>
+<div class="controls"><a class="btn" href="https://mkn314.com/" target="_blank" rel="noopener">باز کردن وب‌سایت اصلی</a><select id="siteLanguage" aria-label="زبان ترجمه سایت"><option value="en">English</option><option value="fa">فارسی</option><option value="ar">العربية</option><option value="tr">Türkçe</option><option value="ku">کوردی</option></select><button id="translateSite" type="button">ترجمه سایت</button></div>
+<div class="frame"><iframe id="siteFrame" src="https://mkn314.com/" title="وب‌سایت رسمی MKN314" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<p class="notice">اگر سایت در قاب نمایش داده نشود، ممکن است سیاست امنیتی میزبان مانع iframe باشد؛ از پیوند بازکردن سایت استفاده کنید.</p>
+</section>
+
+<!-- 09 DIGITAL ARCHIVE -->
+<section class="panel" id="archive"><h2 class="section-title">🗂 MKN314 DIGITAL ARCHIVE</h2>
+<p>آرشیو اخبار، گزارش‌ها، تصاویر و ویدئوهای منتشرشده در وب‌سایت رسمی.</p><a class="btn" href="https://mkn314.com/" target="_blank" rel="noopener">ورود به آرشیو و وب‌سایت ↗</a></section>
+
+<!-- 10 MEMBERSHIP: Supabase Auth واقعی؛ تا تنظیم کلیدها فرم ثبت‌نام غیرفعال می‌ماند -->
+<section class="panel" id="membership"><h2 class="section-title">👤 JOIN MKN314 | عضویت کاربران</h2>
+<p class="notice" id="authNotice">سامانه حساب کاربری با Supabase قابل اتصال است. برای فعال‌شدن ثبت‌نام، مدیر باید URL و کلید عمومی anon پروژه را در تنظیمات کد قرار دهد و تأیید ایمیل را در Supabase فعال کند. کلید service_role هرگز نباید در این فایل قرار گیرد.</p>
+<div id="authArea">
+<div class="filters"><input id="authEmail" type="email" autocomplete="email" placeholder="آدرس ایمیل"><input id="authPassword" type="password" autocomplete="new-password" placeholder="رمز عبور (حداقل ۸ نویسه)"></div>
+<div class="controls"><button id="signUp" type="button" disabled>ثبت‌نام</button><button id="signIn" type="button" disabled>ورود</button><button id="resetPassword" type="button" class="secondary" disabled>بازیابی رمز</button><button id="signOut" type="button" class="secondary" hidden>خروج</button></div>
+<p id="authStatus" class="notice" aria-live="polite">احراز هویت هنوز پیکربندی نشده است.</p><div id="userPanel" class="service" hidden><strong>حساب کاربری</strong><p id="userEmail" class="muted"></p></div>
+</div>
+</section>
+
+<!-- 11 STUDIO: پیش‌نمایش محلی، نه پخش عمومی -->
+<section class="panel" id="studio"><h2 class="section-title">🎬 MKN314 STUDIO</h2>
+<p class="notice">این بخش ابزار پیش‌نمایش محلی است. انتخاب فایل ویدئویی فقط روی همین دستگاه پخش می‌شود و به بینندگان اینترنتی ارسال نمی‌شود.</p>
+<div class="controls"><input id="studioFile" type="file" accept="video/*"><button id="studioPlay" type="button">پخش فایل</button><button id="studioStop" class="secondary" type="button">توقف</button></div>
+<div class="studio-stage"><img class="studio-logo" src="https://mkn314.wordpress.com/wp-content/uploads/2026/12/addtext_12-28-08.22.53-4.png?w=150" alt="MKN314"><video id="studioVideo" controls playsinline></video><div class="caption" id="studioCaption" hidden></div><div class="ticker" id="studioTicker">MKN314 — Defending Human Rights, Reflecting Truth</div></div>
+<div class="filters"><input id="captionInput" placeholder="متن زیرنویس"><input id="tickerInput" placeholder="متن نوار خبری" value="MKN314 — Defending Human Rights, Reflecting Truth"></div>
+<div class="controls"><button id="applyCaption" type="button">نمایش زیرنویس</button><button id="applyTicker" type="button" class="secondary">به‌روزرسانی نوار</button><button id="hideTicker" type="button" class="secondary">مخفی/نمایش نوار</button></div>
+</section>
 </main>
-<footer>MKN314 TV · WORLD LIVE TV</footer>
+<footer>ℳ𝒦𝒩³¹⁴ — MKN314 GLOBAL MEDIA & BROADCASTING PLATFORM</footer>
+
 <script>
 "use strict";
 /* =========================================================
    تنظیمات مرکزی – برای احراز هویت واقعی، مقادیر Supabase را وارد کنید.
    فقط کلید anon/public مجاز است؛ service_role را هرگز در مرورگر نگذارید.
    ========================================================= */
+const CONFIG={
+  supabaseUrl:"",       // نمونه: https://YOUR-PROJECT.supabase.co
+  supabaseAnonKey:"",   // کلید publishable/anon عمومی پروژه
+  mkn314LiveStream:""   // نشانی واقعی HLS اختصاصی، در صورت وجود
+};
 const IPTV_API="https://iptv-org.github.io/api/";
 const $=id=>document.getElementById(id);
 const video=$("video"),channelsBox=$("channels");
@@ -212,7 +276,80 @@ function moveChannel(step){
 }
 $("prevBtn").addEventListener("click",()=>moveChannel(-1));$("nextBtn").addEventListener("click",()=>moveChannel(1));
 
+/* ---------------- MKN314 TV / فقط منبع واقعی قابل پخش است ---------------- */
+if(CONFIG.mkn314LiveStream){
+ const mv=$("mknVideo");mv.src=CONFIG.mkn314LiveStream;
+ $("mknStatus").textContent="منبع پخش ثبت شد؛ برای شروع Play را بزنید.";
+}else{$("mknStatus").textContent="منبع پخش اختصاصی هنوز تنظیم نشده است؛ پخش زنده فعال نیست."}
 
+/* ---------------- WEBSITE / ترجمه ---------------- */
+$("translateSite").addEventListener("click",()=>{
+ const lang=$("siteLanguage").value;
+ const url="https://translate.google.com/translate?sl=auto&tl="+encodeURIComponent(lang)+"&u="+encodeURIComponent("https://mkn314.com/");
+ window.open(url,"_blank","noopener,noreferrer");
+});
+
+/* ---------------- STUDIO / پیش‌نمایش محلی ---------------- */
+$("studioPlay").addEventListener("click",()=>{
+ const file=$("studioFile").files[0];if(!file){$("authStatus").textContent="";alert("ابتدا فایل ویدئو را انتخاب کنید.");return}
+ if(studioObjectUrl)URL.revokeObjectURL(studioObjectUrl);
+ studioObjectUrl=URL.createObjectURL(file);$("studioVideo").src=studioObjectUrl;$("studioVideo").play().catch(()=>{});
+});
+$("studioStop").addEventListener("click",()=>{
+ $("studioVideo").pause();$("studioVideo").removeAttribute("src");$("studioVideo").load();
+ if(studioObjectUrl){URL.revokeObjectURL(studioObjectUrl);studioObjectUrl=null}
+});
+$("applyCaption").addEventListener("click",()=>{
+ const el=$("studioCaption");el.textContent=$("captionInput").value;el.hidden=!el.hidden;
+});
+$("applyTicker").addEventListener("click",()=>$("studioTicker").textContent=$("tickerInput").value);
+$("hideTicker").addEventListener("click",()=>{$("studioTicker").hidden=!$("studioTicker").hidden});
+
+/* ---------------- MEMBERSHIP / Supabase Auth واقعی ---------------- */
+async function setupAuth(){
+ if(!CONFIG.supabaseUrl||!CONFIG.supabaseAnonKey){
+  $("authNotice").textContent="اتصال حساب کاربری هنوز پیکربندی نشده است. تا ثبت URL و کلید عمومی Supabase، دکمه‌های ورود و ثبت‌نام غیرفعال می‌مانند و هیچ حساب نمایشی ساخته نمی‌شود.";
+  return;
+ }
+ try{
+  const {createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+  supabaseClient=createClient(CONFIG.supabaseUrl,CONFIG.supabaseAnonKey,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});
+  ["signUp","signIn","resetPassword"].forEach(id=>$(id).disabled=false);
+  const {data:{session}}=await supabaseClient.auth.getSession();showSession(session);
+  supabaseClient.auth.onAuthStateChange((_event,session)=>showSession(session));
+  $("authNotice").textContent="سرویس احراز هویت متصل است. تأیید ایمیل و سیاست‌های امنیتی را در داشبورد Supabase بررسی کنید.";
+ }catch(error){console.error(error);$("authStatus").textContent="اتصال به سرویس احراز هویت ناموفق بود."}
+}
+function authMessage(message){$("authStatus").textContent=message}
+function showSession(session){
+ const user=session?.user;
+ $("signOut").hidden=!user;$("userPanel").hidden=!user;
+ $("userEmail").textContent=user?.email||"";
+ $("signUp").disabled=!supabaseClient;$("signIn").disabled=!supabaseClient;$("resetPassword").disabled=!supabaseClient;
+ if(user)authMessage(user.email_confirmed_at?"ورود موفق؛ ایمیل تأیید شده است.":"ورود انجام شد؛ وضعیت تأیید ایمیل را بررسی کنید.");
+}
+$("signUp").addEventListener("click",async()=>{
+ if(!supabaseClient)return;
+ const email=$("authEmail").value.trim(),password=$("authPassword").value;
+ if(!email||password.length<8){authMessage("ایمیل معتبر و رمز عبور حداقل ۸ نویسه وارد کنید.");return}
+ const {error}=await supabaseClient.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});
+ authMessage(error?error.message:"درخواست ثبت‌نام ارسال شد. برای فعال‌شدن حساب، ایمیل تأیید را باز کنید.");
+});
+$("signIn").addEventListener("click",async()=>{
+ if(!supabaseClient)return;
+ const {error}=await supabaseClient.auth.signInWithPassword({email:$("authEmail").value.trim(),password:$("authPassword").value});
+ authMessage(error?error.message:"درخواست ورود انجام شد.");
+});
+$("resetPassword").addEventListener("click",async()=>{
+ if(!supabaseClient)return;
+ const email=$("authEmail").value.trim();if(!email){authMessage("ابتدا ایمیل خود را وارد کنید.");return}
+ const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+ authMessage(error?error.message:"اگر حسابی با این ایمیل وجود داشته باشد، پیوند بازیابی ارسال می‌شود.");
+});
+$("signOut").addEventListener("click",async()=>{
+ if(!supabaseClient)return;const {error}=await supabaseClient.auth.signOut();authMessage(error?error.message:"از حساب خارج شدید.");
+});
+setupAuth();
 loadChannels();
 </script>
 </body>
