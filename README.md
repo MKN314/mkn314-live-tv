@@ -108,7 +108,6 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
      target="_blank"
      rel="noopener noreferrer">
     
-  </a>
 
 </section>
 
