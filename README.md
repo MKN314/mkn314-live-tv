@@ -92,7 +92,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
   </h2>
 
   <p>
-    آرشیو دیجیتال MKN314 شامل اخبار، گزارش‌ها،
+    آرشیو دیجیتال MKN شامل اخبار، گزارش‌ها،
     تصاویر و ویدئوهای منتشرشده در وب‌سایت رسمی.
   </p>
 
@@ -101,7 +101,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
      target="_blank"
      rel="noopener noreferrer">
     🗂 ورود به آرشیو اصلی ↗
-  </a>
+ 
 
   <a class="btn"
      href="https://mkn314.wordpress.com/2026/12/"
