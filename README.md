@@ -71,32 +71,6 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 <p class="notice" id="count">در حال دریافت اطلاعات…</p><div class="grid" id="channels"></div><p class="notice" id="loadError"></p>
 </section>
 
-
-<!-- 09 DIGITAL ARCHIVE -->
-<section class="panel" id="archive">
-
-  <h2 class="section-title">
-    🗂 MKN314 DIGITAL ARCHIVE
-  </h2>
-
-  <p>
-    آرشیو دیجیتال MKN شامل اخبار، گزارش‌ها،
-    تصاویر و ویدئوهای منتشرشده در وب‌سایت رسمی.
-  </p>
-
-  <a class="btn"
-     href="https://mkn314.wordpress.com/archive/"
-     target="_blank"
-     rel="noopener noreferrer">
- 🗄 ورود به آرشیو اصلی                            
- 
-  <a class="btn"
-     href="https://mkn314.wordpress.com/2026/12/"
-     target="_blank"
-     rel="noopener noreferrer">
-     
-
-
 <!-- 05 MKN314 TV: تا اتصال منبع پخش اختصاصی، پخش زنده‌ای ادعا نمی‌شود -->
 <section class="panel" id="mkn314-tv">
 <h2 class="section-title">📡 MKN314 TV</h2>
@@ -345,3 +319,28 @@ loadChannels();
 </script>
 </body>
 </html>
+
+
+<!-- 09 DIGITAL ARCHIVE -->
+<section class="panel" id="archive">
+
+  <h2 class="section-title">
+    🗂 MKN314 DIGITAL ARCHIVE
+  </h2>
+
+  <p>
+    آرشیو دیجیتال MKN شامل اخبار، گزارش‌ها،
+    تصاویر و ویدئوهای منتشرشده در وب‌سایت رسمی.
+  </p>
+
+  <a class="btn"
+     href="https://mkn314.wordpress.com/archive/"
+     target="_blank"
+     rel="noopener noreferrer">
+ 🗄 ورود به آرشیو اصلی                            
+ 
+  <a class="btn"
+     href="https://mkn314.wordpress.com/2026/12/"
+     target="_blank"
+     rel="noopener noreferrer">
+     
