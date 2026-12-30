@@ -41,7 +41,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 <nav aria-label="منوی اصلی">
 <a href="#world-live-tv">تلویزیون جهان</a><a href="#mkn314-tv">MKN314 TV</a><a href="#news">اخبار</a><a href="#application">اپلیکیشن</a><a href="#website">وب‌سایت</a><a href="#archive">آرشیو</a><a href="#membership">عضویت</a><a href="#studio">استودیو</a>
 </nav>
-</header>
+
 
 <!-- 04 WORLD LIVE TV: داده‌ها از API عمومی IPTV-org دریافت می‌شوند؛ تعداد، تعداد رکوردهای دارای استریم است -->
 <section class="panel" id="world-live-tv">
