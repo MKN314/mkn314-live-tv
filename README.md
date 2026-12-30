@@ -37,8 +37,8 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 <body>
 <!-- 01 HEADER: لوگوی رسمی بدون تغییر؛ اطلاعات مالک در رابط عمومی نمایش داده نمی‌شود -->
 <header id="home">
-<!-- wp:image {"id":50532,"sizeSlug":"thumbnail","linkDestination":"none","className":"is-style-rounded"} -->
-<figure class="wp-block-image size-thumbnail is-style-rounded"><img src="https://mkn314.wordpress.com/wp-content/uploads/2026/12/1798666239056.jpg?w=150" alt="" class="wp-image-50532"/></figure>
+<!-- wp:image {"id":50532,"sizeSlug":"thumbnail","linkDestination":"media","align":"center","className":"is-style-rounded"} -->
+<figure class="wp-block-image aligncenter size-thumbnail is-style-rounded"><a href="https://mkn314.wordpress.com/wp-content/uploads/2026/12/1798666239056.jpg?w=300" target="_blank" rel="noreferrer noopener"><img src="https://mkn314.wordpress.com/wp-content/uploads/2026/12/1798666239056.jpg?w=150" alt="" class="wp-image-50532"/></a></figure>
 <!-- /wp:image -->
   
 <nav aria-label="منوی اصلی">
