@@ -75,13 +75,8 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 <section class="panel" id="mkn314-tv">
 <h2 class="section-title">📡 MKN314 TV</h2>
 <p>تلویزیون اختصاصی MKN برای خبرها، گزارش‌های تصویری، مستندهای حقوق بشری و محیط زیستی.</p>
-<div class="player"><video id="mknVideo" controls playsinline preload="none"></video><div class="now"><strong>MKN314 TV</strong>
+<div class="player"><video id="mknVideo" controls playsinline preload="none"></video><div class="now"><strong>MKNTV</strong>
 
-<!-- 06 NEWS -->
-<section class="panel" id="news"><h2 class="section-title">📰 NEWS | اخبار MKN314</h2>
-<div class="cards"><article class="service"><h3>آخرین اخبار</h3><p class="muted">دسترسی به تازه‌ترین خبرها و گزارش‌های MKN314.</p><a href="https://mkn314.com/" target="_blank" rel="noopener">مشاهده اخبار در وب‌سایت رسمی ↗</a></article>
-<article class="service"><h3>گزارش‌های حقوق بشری</h3><p class="muted">گزارش‌ها، مستندات و اطلاعیه‌های حقوق بشری.</p><a href="https://mkn314.com/" target="_blank" rel="noopener">ورود به MKN314 ↗</a></article></div>
-</section>
 <!-- 08 MAIN WEBSITE -->
 <section class="panel" id="website"><h2 class="section-title">🌐 MKN314 OFFICIAL WEBSITE</h2>
 <div class="controls"><a class="btn" href="https://mkn314.com/" target="_blank" rel="noopener">باز کردن وب‌سایت اصلی</a><select id="siteLanguage" aria-label="زبان ترجمه سایت"><option value="en">English</option><option value="fa">فارسی</option><option value="ar">العربية</option><option value="tr">Türkçe</option><option value="ku">کوردی</option></select><button id="translateSite" type="button">ترجمه سایت</button></div>
