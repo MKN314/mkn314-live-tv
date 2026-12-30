@@ -100,8 +100,8 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
      href="https://mkn314.wordpress.com/archive/"
      target="_blank"
      rel="noopener noreferrer">
-    🗂 ورود به آرشیو اصلی ↗
- 
+ 🗄 ورود به آرشیو اصلی                            
+  </p>
 
   <a class="btn"
      href="https://mkn314.wordpress.com/2026/12/"
