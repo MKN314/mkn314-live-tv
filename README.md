@@ -107,7 +107,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
      href="https://mkn314.wordpress.com/2026/12/"
      target="_blank"
      rel="noopener noreferrer">
-    📅 آرشیو دسامبر ۲۰۲۶ ↗
+    
   </a>
 
 </section>
