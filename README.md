@@ -44,13 +44,6 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 </nav>
 </header>
 
-<main class="container">
-<!-- 02 MAIN NAVIGATION / 03 GLOBAL INTRODUCTION -->
-<section class="hero" id="introduction">
-<h2>MKN314 – Global Media & Broadcasting Platform</h2>
-<p>Defending Human Rights, Reflecting Truth, Voice of the Voiceless.</p>
-<p class="notice">یک درگاه رسانه‌ای چندزبانه برای تلویزیون اینترنتی، اخبار، برنامه‌های تصویری و آرشیو دیجیتال.</p>
-</section>
 
 <!-- 04 WORLD LIVE TV: داده‌ها از API عمومی IPTV-org دریافت می‌شوند؛ تعداد، تعداد رکوردهای دارای استریم است -->
 <section class="panel" id="world-live-tv">
