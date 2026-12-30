@@ -101,15 +101,12 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
      target="_blank"
      rel="noopener noreferrer">
  🗄 ورود به آرشیو اصلی                            
-  </p>
-
+ 
   <a class="btn"
      href="https://mkn314.wordpress.com/2026/12/"
      target="_blank"
      rel="noopener noreferrer">
     
-
-</section>
 
 <!-- 10 MEMBERSHIP: Supabase Auth واقعی؛ تا تنظیم کلیدها فرم ثبت‌نام غیرفعال می‌ماند -->
 <section class="panel" id="membership"><h2 class="section-title">👤 JOIN MKN314 | عضویت کاربران</h2>
