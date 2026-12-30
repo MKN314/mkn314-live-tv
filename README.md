@@ -37,9 +37,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 <body>
 <!-- 01 HEADER: لوگوی رسمی بدون تغییر؛ اطلاعات مالک در رابط عمومی نمایش داده نمی‌شود -->
 <header id="home">
-<!-- wp:image {"id":50532,"sizeSlug":"thumbnail","linkDestination":"media","align":"center","className":"is-style-rounded"} -->
-<figure class="wp-block-image aligncenter size-thumbnail is-style-rounded"><a href="https://mkn314.wordpress.com/wp-content/uploads/2026/12/1798666239056.jpg?w=300" target="_blank" rel="noreferrer noopener"><img src="https://mkn314.wordpress.com/wp-content/uploads/2026/12/1798666239056.jpg?w=150" alt="" class="wp-image-50532"/></a></figure>
-<!-- /wp:image -->
+<img class="logo" src="https://mkn314.wordpress.com/wp-content/uploads/2026/12/1798666239056.jpg?w=300" alt="MKN314">
   
 <nav aria-label="منوی اصلی">
 <a href="#world-live-tv">تلویزیون جهان</a><a href="#mkn314-tv">MKN314 TV</a><a href="#news">اخبار</a><a href="#application">اپلیکیشن</a><a href="#website">وب‌سایت</a><a href="#archive">آرشیو</a><a href="#membership">عضویت</a><a href="#studio">استودیو</a>
