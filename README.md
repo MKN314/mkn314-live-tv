@@ -84,69 +84,6 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 
 </section>
 
-<!-- 09 DIGITAL ARCHIVE -->
-<section class="panel" id="archive">
-
-  <h2 class="section-title">
-    🗂 MKN314 DIGITAL ARCHIVE
-  </h2>
-
-  <p>
-    آرشیو دیجیتال MKN شامل اخبار، گزارش‌ها،
-    تصاویر و ویدئوهای منتشرشده در وب‌سایت رسمی.
-  </p>
-
-  <a class="btn"
-     href="https://mkn314.wordpress.com/archive/"
-     target="_blank"
-     rel="noopener noreferrer">
- 🗄 ورود به آرشیو اصلی                            
- 
-  <a class="btn"
-     href="https://mkn314.wordpress.com/2026/12/"
-     target="_blank"
-     rel="noopener noreferrer">
-    
-
-<!-- 10 MEMBERSHIP: Supabase Auth واقعی؛ تا تنظیم کلیدها فرم ثبت‌نام غیرفعال می‌ماند -->
-<section class="panel" id="membership"><h2 class="section-title"><!-- 10 MEMBERSHIP: NATIVE WORDPRESS -->
-<section class="panel" id="membership" dir="rtl">
-  <h2 class="section-title">👤 عضویت کاربران | MKN314</h2>
-
-  <p class="notice">
-    به سامانه عضویت MKN314 خوش آمدید.
-    برای ساخت حساب کاربری، ورود یا بازیابی رمز عبور از گزینه‌های زیر استفاده کنید.
-  </p>
-
-  <div class="controls">
-    <a class="button" href="/wp-login.php?action=register">
-      ثبت‌نام کاربران
-    </a>
-
-    <a class="button" href="/wp-login.php">
-      ورود به حساب
-    </a>
-
-    <a class="button secondary" href="/wp-login.php?action=lostpassword">
-      بازیابی رمز عبور
-    </a>
-
-    <a class="button secondary" href="/wp-admin/profile.php">
-      حساب کاربری من
-    </a>
-
-    <a class="button secondary" href="/wp-login.php?action=logout">
-      خروج از حساب
-    </a>
-  </div>
-
-  <p class="notice">
-    حساب‌های کاربری از طریق سامانه رسمی WordPress مدیریت می‌شوند.
-  </p>
-</section>
-</div>
-</section>
-
 <!-- 11 STUDIO: پیش‌نمایش محلی، نه پخش عمومی -->
 <section class="panel" id="studio"><h2 class="section-title">🎬 MKN314 STUDIO</h2>
 <p class="notice">این بخش ابزار پیش‌نمایش محلی است. انتخاب فایل ویدئویی فقط روی همین دستگاه پخش می‌شود و به بینندگان اینترنتی ارسال نمی‌شود.</p>
