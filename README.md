@@ -86,7 +86,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 
 <!-- 09 DIGITAL ARCHIVE -->
 <section class="panel" id="archive"><h2 class="section-title">🗂 MKN314 DIGITAL ARCHIVE</h2>
-<p>آرشیو اخبار، گزارش‌ها، تصاویر و ویدئوهای منتشرشده در وب‌سایت رسمی.</p><a class="btn" href="https://mkn314.com/" target="_blank" rel="noopener">ورود به آرشیو و وب‌سایت ↗</a></section>
+<p>آرشیو اخبار، گزارش‌ها، تصاویر و ویدئوهای منتشرشده در وب‌سایت رسمی.</p><a class="btn" href="https://https://mkn314.wordpress.com/archive/" target="_blank" rel="noopener">ورود به آرشیو و وب‌سایت ↗</a></section>
 
 <!-- 10 MEMBERSHIP: Supabase Auth واقعی؛ تا تنظیم کلیدها فرم ثبت‌نام غیرفعال می‌ماند -->
 <section class="panel" id="membership"><h2 class="section-title">👤 JOIN MKN314 | عضویت کاربران</h2>
