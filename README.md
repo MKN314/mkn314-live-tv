@@ -81,7 +81,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 <section class="panel" id="website"><h2 class="section-title">🌐 MKN314 OFFICIAL WEBSITE</h2>
 <div class="controls"><a class="btn" href="https://mkn314.com/" target="_blank" rel="noopener">باز کردن وب‌سایت اصلی</a><select id="siteLanguage" aria-label="زبان ترجمه سایت"><option value="en">English</option><option value="fa">فارسی</option><option value="ar">العربية</option><option value="tr">Türkçe</option><option value="ku">کوردی</option></select><button id="translateSite" type="button">ترجمه سایت</button></div>
 <div class="frame"><iframe id="siteFrame" src="https://mkn314.com/" title="وب‌سایت رسمی MKN314" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-<p class="notice">اگر سایت در قاب نمایش داده نشود، ممکن است سیاست امنیتی میزبان مانع iframe باشد؛ از پیوند بازکردن سایت استفاده کنید.</p>
+
 </section>
 
 <!-- 09 DIGITAL ARCHIVE -->
