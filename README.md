@@ -35,7 +35,6 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 </style>
 </head>
 <body>
-<!-- 01 HEADER: لوگوی رسمی بدون تغییر؛ اطلاعات مالک در رابط عمومی نمایش داده نمی‌شود -->
 <img class="logo" src="https://mkn314.wordpress.com/wp-content/uploads/2026/12/1798666239056.jpg?w=300" alt="MKN314">
   
 <nav aria-label="منوی اصلی">
