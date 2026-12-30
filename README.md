@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#071326">
 <meta name="description" content="MKN314 Global Media & Broadcasting Platform">
-<title>MKN314 GLOBAL MEDIA & BROADCASTING PLATFORM</title>
+222
 <link rel="preconnect" href="https://iptv-org.github.io">
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
 <style>
