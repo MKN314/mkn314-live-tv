@@ -57,7 +57,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 <button id="nextBtn" class="secondary" type="button">شبکه بعدی</button>
 <select id="qualitySelect" aria-label="کیفیت پخش"><option value="-1">کیفیت خودکار</option></select>
 </div>
-<p class="notice">شبکه‌ها از API عمومی IPTV-org دریافت می‌شوند. حضور در فهرست به معنی تضمین پخش نیست. دسترسی جغرافیایی، CORS، DRM و وضعیت سرور ممکن است مانع پخش شوند.</p>
+
 <div class="filters">
 <input id="search" type="search" placeholder="جست‌وجوی نام شبکه…" aria-label="جست‌وجوی شبکه">
 <select id="language"><option value="">همه زبان‌ها</option><option value="kur">کوردی</option><option value="fas">فارسی</option><option value="ara">عربی</option><option value="eng">انگلیسی</option><option value="tur">ترکی</option><option value="fra">فرانسوی</option><option value="deu">آلمانی</option><option value="spa">اسپانیایی</option></select>
