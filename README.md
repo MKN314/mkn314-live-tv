@@ -109,12 +109,41 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
     
 
 <!-- 10 MEMBERSHIP: Supabase Auth واقعی؛ تا تنظیم کلیدها فرم ثبت‌نام غیرفعال می‌ماند -->
-<section class="panel" id="membership"><h2 class="section-title">👤 JOIN MKN314 | عضویت کاربران</h2>
-<p class="notice" id="authNotice">سامانه حساب کاربری با Supabase قابل اتصال است. برای فعال‌شدن ثبت‌نام، مدیر باید URL و کلید عمومی anon پروژه را در تنظیمات کد قرار دهد و تأیید ایمیل را در Supabase فعال کند. کلید service_role هرگز نباید در این فایل قرار گیرد.</p>
-<div id="authArea">
-<div class="filters"><input id="authEmail" type="email" autocomplete="email" placeholder="آدرس ایمیل"><input id="authPassword" type="password" autocomplete="new-password" placeholder="رمز عبور (حداقل ۸ نویسه)"></div>
-<div class="controls"><button id="signUp" type="button" disabled>ثبت‌نام</button><button id="signIn" type="button" disabled>ورود</button><button id="resetPassword" type="button" class="secondary" disabled>بازیابی رمز</button><button id="signOut" type="button" class="secondary" hidden>خروج</button></div>
-<p id="authStatus" class="notice" aria-live="polite">احراز هویت هنوز پیکربندی نشده است.</p><div id="userPanel" class="service" hidden><strong>حساب کاربری</strong><p id="userEmail" class="muted"></p></div>
+<section class="panel" id="membership"><h2 class="section-title"><!-- 10 MEMBERSHIP: NATIVE WORDPRESS -->
+<section class="panel" id="membership" dir="rtl">
+  <h2 class="section-title">👤 عضویت کاربران | MKN314</h2>
+
+  <p class="notice">
+    به سامانه عضویت MKN314 خوش آمدید.
+    برای ساخت حساب کاربری، ورود یا بازیابی رمز عبور از گزینه‌های زیر استفاده کنید.
+  </p>
+
+  <div class="controls">
+    <a class="button" href="/wp-login.php?action=register">
+      ثبت‌نام کاربران
+    </a>
+
+    <a class="button" href="/wp-login.php">
+      ورود به حساب
+    </a>
+
+    <a class="button secondary" href="/wp-login.php?action=lostpassword">
+      بازیابی رمز عبور
+    </a>
+
+    <a class="button secondary" href="/wp-admin/profile.php">
+      حساب کاربری من
+    </a>
+
+    <a class="button secondary" href="/wp-login.php?action=logout">
+      خروج از حساب
+    </a>
+  </div>
+
+  <p class="notice">
+    حساب‌های کاربری از طریق سامانه رسمی WordPress مدیریت می‌شوند.
+  </p>
+</section>
 </div>
 </section>
 
