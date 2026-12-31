@@ -313,30 +313,3 @@ $("signOut").addEventListener("click",async()=>{
 setupAuth();
 loadChannels();
 </script>
-
-<!-- 09 DIGITAL ARCHIVE -->
-<section class="panel" id="archive">
-  <h2 class="section-title">
-     🗄️MKN314 DIGITAL ARCHIVE
-  </h2>
-
-  <p>
-    آرشیو دیجیتال MKN314 شامل اخبار، گزارش‌ها،
-    تصاویر و ویدئوهای منتشرشده در وب‌سایت رسمی.
-  </p>
-
-  <a class="btn"
-     href="https://mkn314.wordpress.com/archive/"
-     target="_blank"
-     rel="noopener noreferrer">
-    🗂 ورود به آرشیو اصلی ↗
-  </a>
-
-  <a class="btn"
-     href="https://mkn314.wordpress.com/2026/12/"
-     target="_blank"
-     rel="noopener noreferrer">
-
-  </a>
-
-</section>
