@@ -18,7 +18,7 @@
       radial-gradient(ellipse at 50% 0%,#103d69 0%,#06172b 34%,var(--bg) 72%);min-height:100vh}
     a{color:inherit;text-decoration:none} button{font:inherit}
     .page-shell{width:min(1500px,100%);margin:auto;padding:12px clamp(10px,2vw,28px) 30px}
-    /* قاب ۰۱ ـ سربرگ اصلی سایت2027 */
+    /* قاب ۰۱ ـ سربرگ اصلی سایت */
     .header-frame{position:sticky;top:8px;z-index:20;display:flex;align-items:center;gap:14px;
       padding:10px 14px;border:1px solid #188ee9;border-radius:22px;background:linear-gradient(110deg,#020b18ed,#092747f2 55%,#020b18ed);
       box-shadow:0 8px 30px #0009,var(--shadow);backdrop-filter:blur(14px)}
@@ -72,6 +72,7 @@
     .gold-button:hover{filter:brightness(1.12)}
     /* قاب‌های خالی ـ محل افزودن کد توسط مدیر سایت */
     .section-heading{display:flex;align-items:center;gap:14px;margin:30px 2px 14px}
+    کیو
     .section-heading:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#159fff)}
     .section-heading h2{font-size:19px;margin:0;color:#eaf7ff}
     .slot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
