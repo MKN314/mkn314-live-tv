@@ -144,7 +144,7 @@
     <div class="section-heading" id="news"><h2>بخش‌های اختصاصی MKN314</h2></div>
     <section class="slot-grid" aria-label="قاب‌های قابل توسعه">
       <div class="code-slot" id="network-slot"><div class="slot-title"><span class="slot-number">۰۱</span> قاب شماره ۰۱ ـ شبکه‌های تلویزیونی</div><div class="slot-note">محل افزودن کد شبکه‌ها و فهرست کانال‌ها. کد اختصاصی خود را در این قسمت قرار دهید.</div></div>
-      <div class="code-slot" id="tv-slot"><div class="slot-title"><span class="slot-number">۰۲</span> قاب شماره ۰۲ ـ پخش تلویزیون</div><div class="slot-note">محل افزودن کد پلیر، پخش زنده و سرویس HLS.</div></div>
+      <div class="code-slot" id="tv-slot"><div class="slot-title"><span class="slot-number">۰۲</span> قاب شماره ۰۲ ـ  2027کیو پخش تلویزیون</div><div class="slot-note">محل افزودن کد پلیر، پخش زنده و سرویس HLS.</div></div>
       <div class="code-slot" id="app-slot"><div class="slot-title"><span class="slot-number">۰۳</span> قاب شماره ۰۳ ـ اپلیکیشن</div><div class="slot-note">محل افزودن کد دانلود اپلیکیشن و نسخه‌های موبایل.</div></div>
       <div class="code-slot" id="news-slot"><div class="slot-title"><span class="slot-number">۰۴</span> قاب شماره ۰۴ ـ اخبار و گزارش‌ها</div><div class="slot-note">محل افزودن کد نمایش خبرها، گزارش‌ها و مطالب تازه.</div></div>
       <div class="code-slot" id="archive-slot"><div class="slot-title"><span class="slot-number">۰۵</span> قاب شماره ۰۵ ـ آرشیو رسانه</div><div class="slot-note">محل افزودن کد آرشیو و دسته‌بندی محتوا.</div></div>
