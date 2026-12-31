@@ -1,9 +1,50 @@
-<!-- wp:image {"sizeSlug":"thumbnail","linkDestination":"none"} -->
-<figure class="wp-block-image size-thumbnail">
-<img src="mkn314-tv-thumbnail-150x150.jpg" alt="MKN314 TV"/>
-</figure>
-<!-- /wp:image -->
+<!-- لوگوی سه‌بعدی اصلی MKN314 TV -->
+<section class="mkn314-logo-section" id="studio">
 
+  <img
+    src="./images/mkn314-tv.png"
+    alt="MKN314 TV - Global Media"
+    class="mkn314-main-logo"
+    loading="eager"
+  >
+
+</section>
+
+<style>
+/* قاب نمایش لوگوی اصلی */
+.mkn314-logo-section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+  box-sizing: border-box;
+  background: #061326;
+  overflow: hidden;
+}
+
+/* تنظیم اندازه و کیفیت لوگو */
+.mkn314-main-logo {
+  display: block;
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* تنظیم نمایش در موبایل */
+@media (max-width: 600px) {
+  .mkn314-logo-section {
+    padding: 6px;
+  }
+
+  .mkn314-main-logo {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+</style>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
