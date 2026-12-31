@@ -8,7 +8,7 @@
 <title>MKN314 GLOBAL MEDIA & BROADCASTING PLATFORM</title>
 <link rel="preconnect" href="https://iptv-org.github.io">
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
-<style>
+
 :root{--bg:#061326;--panel:#0d2038;--panel2:#132b49;--cyan:#00cfff;--gold:#d9b45b;--white:#f4f7fc;--muted:#a9b8cc;--line:#29415f;--bad:#ff7777;--good:#62d6a2}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#17466a 0,var(--bg) 58%);color:var(--white);font:15px/1.7 Tahoma,Arial,sans-serif}
 a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}button,input,select,textarea{font:inherit}
