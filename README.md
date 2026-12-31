@@ -313,8 +313,6 @@ $("signOut").addEventListener("click",async()=>{
 setupAuth();
 loadChannels();
 </script>
-</body>
-</html>
 
 
 <!-- 09 DIGITAL ARCHIVE -->
