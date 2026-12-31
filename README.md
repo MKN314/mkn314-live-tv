@@ -314,3 +314,575 @@ loadChannels();
 </script>
 
 <!-- 09 DIGITAL ARCHIVE | MKN314 GITHUB -->
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071326">
+<meta name="description" content="آرشیو دیجیتال اخبار و گزارش‌های MKN314 از سال ۲۰۱۶ تا امروز">
+<title>MKN314 | Digital News Archive</title>
+<style>
+:root {
+  --bg:#071326;
+  --panel:#10213a;
+  --panel2:#142a46;
+  --text:#f2f6fc;
+  --muted:#a8b8cc;
+  --gold:#e4bd68;
+  --line:#29415e;
+  --blue:#1e78c8;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Tahoma,Arial,sans-serif;
+  line-height:1.9;
+}
+button,input,select {font:inherit}
+button {cursor:pointer}
+header {
+  text-align:center;
+  padding:30px 15px;
+  background:linear-gradient(135deg,#102c4b,#071326);
+  border-bottom:1px solid var(--line);
+}
+.brand {
+  color:var(--gold);
+  font-size:30px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+header p {color:var(--muted);margin:5px 0}
+.container {max-width:1150px;margin:auto;padding:20px}
+.toolbar {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:16px;
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr auto;
+  gap:10px;
+  margin-bottom:18px;
+}
+input,select {
+  width:100%;
+  min-width:0;
+  padding:12px;
+  border-radius:9px;
+  border:1px solid var(--line);
+  background:#09182b;
+  color:white;
+}
+.btn {
+  border:0;
+  border-radius:9px;
+  padding:11px 17px;
+  background:var(--gold);
+  color:#101b2b;
+  font-weight:bold;
+}
+.btn.secondary {
+  background:var(--panel2);
+  color:white;
+  border:1px solid var(--line);
+}
+.status {
+  color:var(--muted);
+  padding:10px 2px;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+}
+.ar-card {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:13px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+.ar-card img {
+  width:100%;
+  height:190px;
+  object-fit:cover;
+  background:#0b1b30;
+}
+.ar-content {
+  padding:15px;
+  display:flex;
+  flex-direction:column;
+  flex:1;
+}
+.ar-content h3 {margin:0 0 8px;font-size:17px}
+.ar-date {color:var(--gold);font-size:13px}
+.ar-content p {color:var(--muted);font-size:14px}
+.ar-content .btn {margin-top:auto}
+.pagination {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+  margin:25px 0;
+}
+.pagination button {
+  background:var(--panel2);
+  color:white;
+  border:1px solid var(--line);
+  padding:8px 13px;
+  border-radius:7px;
+}
+.pagination button.active {
+  background:var(--gold);
+  color:#111;
+}
+# ar-reader {
+  background:white;
+  color:#172235;
+  border-radius:14px;
+  padding:22px;
+  margin-top:15px;
+  overflow-wrap:anywhere;
+}
+#ar-reader h2 {line-height:1.7}
+#ar-reader .ar-date {display:block;margin-bottom:20px}
+.ar-article-content {line-height:2;font-size:17px}
+.ar-article-content img {
+  max-width:100%;
+  height:auto;
+  border-radius:10px;
+}
+.ar-article-content iframe {
+  max-width:100%;
+}
+.ar-article-content a {overflow-wrap:anywhere}
+.ar-article-content figure {max-width:100%}
+footer {
+  text-align:center;
+  color:var(--muted);
+  padding:25px;
+  border-top:1px solid var(--line);
+  margin-top:35px;
+}
+[hidden] {display:none!important}
+@media(max-width:850px) {
+  .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .toolbar {grid-template-columns:1fr 1fr}
+}
+@media(max-width:550px) {
+  .grid {grid-template-columns:1fr}
+  .toolbar {grid-template-columns:1fr}
+  .brand {font-size:24px}
+  .container {padding:12px}
+  #ar-reader {padding:14px}
+}
+</head>
+<body>
+<header>
+  <div class="brand">MKN314</div>
+  <h1>آرشیو دیجیتال اخبار</h1>
+  <p>Digital News Archive | 2016 – Present</p>
+  <p>ℳ𝒦𝒩³¹⁴</p>
+</header>
+<main class="container" id="archive">
+<section class="toolbar" id="ar-filters">
+    <input id="ar-search" type="search"
+      placeholder="جست‌وجو در عنوان و محتوای خبر...">
+    <select id="ar-year">
+      <option value="">تمام سال‌ها</option>
+    </select>
+
+    <select id="ar-month">
+      <option value="">تمام ماه‌ها</option>
+      <option value="01">فروردین / ژانویه</option>
+      <option value="02">اردیبهشت / فوریه</option>
+      <option value="03">خرداد / مارس</option>
+      <option value="04">تیر / آوریل</option>
+      <option value="05">مرداد / مه</option>
+      <option value="06">شهریور / ژوئن</option>
+      <option value="07">مهر / ژوئیه</option>
+      <option value="08">آبان / اوت</option>
+      <option value="09">آذر / سپتامبر</option>
+      <option value="10">دی / اکتبر</option>
+      <option value="11">بهمن / نوامبر</option>
+      <option value="12">اسفند / دسامبر</option>
+    </select>
+
+    <button class="btn" id="ar-reset">پاک‌کردن فیلترها</button>
+</section>
+<div class="status" id="ar-status" aria-live="polite">
+    در حال دریافت آرشیو MKN314...
+  </div>
+<section id="ar-results" class="grid"></section>
+<nav class="pagination" id="ar-pagination"></nav>
+<section id="ar-reader" hidden></section>
+</main>
+<footer>
+  MKN314 Independent News Archive
+  <br>
+  <a href="https://mkn314.wordpress.com/"
+     style="color:var(--gold)">MKN314 Official Website</a>
+  <br>
+  ℳ𝒦𝒩³¹⁴
+</footer>
+<script>
+(() => {
+'use strict';
+
+const API = 'https://mkn314.wordpress.com/wp-json/wp/v2/';
+const PER_PAGE = 24;
+const STAR T_YEAR = 2016;
+
+const results = document.getElementById('ar-results');
+const status = document.getElementById('ar-status');
+const pagination = document.getElementById('ar-pagination');
+const reader = document.getElementById('ar-reader');
+const searchInput = document.getElementById('ar-search');
+const yearSelect = document.getElementById('ar-year');
+const monthSelect = document.getElementById('ar-month');
+const filters = document.getElementById('ar-filters');
+
+let currentPage = 1;
+let totalPages = 1;
+let requestNumber = 0;
+let searchTimer = null;
+
+function safeText(html) {
+  const doc = new DOMParser().parseFromString(
+    String(html || ''), 'text/html'
+  );
+  return doc.body.textContent.trim();
+}
+
+function setupYears() {
+  const currentYear = new Date().getFullYear();
+
+  for (let year = START_YEAR; year <= currentYear; year++) {
+    const option = document.createElement('option');
+    option.value = String(year);
+    option.textContent = year;
+    yearSelect.appendChild(option);
+  }
+}
+
+function makeCard(item) {
+  const title = safeText(item.title?.rendered || 'بدون عنوان');
+  const excerpt = safeText(item.excerpt?.rendered || '');
+  const image =
+    item._embedded?.['wp:featuredmedia']?.[0]?.source_url;
+
+  const card = document.createElement('article');
+  card.className = 'ar-card';
+
+  if (image) {
+    const img = document.createElement('img');
+    img.src = image;
+    img.alt = title;
+    img.loading = 'lazy';
+    img.onerror = () => img.remove();
+    card.appendChild(img);
+  }
+
+  const content = document.createElement('div');
+  content.className = 'ar-content';
+
+  const heading = document.createElement('h3');
+  heading.textContent = title;
+
+  const date = document.createElement('span');
+  date.className = 'ar-date';
+  date.textContent = new Date(item.date)
+    .toLocaleDateString('fa-IR');
+
+  const description = document.createElement('p');
+  description.textContent = excerpt;
+
+  const open = document.createElement('button');
+  open.type = 'button';
+  open.className = 'btn';
+  open.textContent = '📖 مطالعه خبر در همین صفحه';
+
+  open.addEventListener('click', () => {
+    openArticle(item.id, title);
+  });
+
+  content.append(heading, date, description, open);
+  card.appendChild(content);
+
+  return card;
+}
+
+async function loadArchive() {
+  const myRequest = ++requestNumber;
+
+  reader.hidden = true;
+  results.hidden = false;
+  filters.hidden = false;
+  pagination.hidden = false;
+
+  status.textContent = 'در حال دریافت خبرها...';
+  results.replaceChildren();
+  pagination.replaceChildren();
+
+  const params = new URLSearchParams({
+    per_page: String(PER_PAGE),
+    page: String(currentPage),
+    orderby: 'date',
+    order: 'asc',
+    _embed: '1'
+  });
+
+  const search = searchInpu t.value.trim();
+  const year = yearSelect.value;
+  const month = monthSelect.value;
+
+  if (search) params.set('search', search);
+
+  if (year) {
+    const y = Number(year);
+
+    let start, end;
+
+    if (month) {
+      const m = Number(month);
+      start = new Date(Date.UTC(y, m - 1, 1));
+      end = new Date(Date.UTC(y, m, 1));
+    } else {
+      start = new Date(Date.UTC(y, 0, 1));
+      end = new Date(Date.UTC(y + 1, 0, 1));
+    }
+
+    params.set('after', start.toISOString());
+    params.set('before',
+      new Date(end.getTime() - 1000).toISOString()
+    );
+  }
+
+  try {
+    const response = await fetch(
+      API + 'posts?' + params.toString()
+    );
+
+    if (!response.ok) {
+      throw new Error('خطا در دریافت اطلاعات وردپرس');
+    }
+
+    const posts = await response.json();
+
+    if (myRequest !== requestNumber) return;
+
+    totalPages = Number(
+      response.headers.get('X-WP-TotalPages') || 1
+    );
+
+    if (!posts.length) {
+      status.textContent = 'خبری در این بخش پیدا نشد.';
+      return;
+    }
+
+    posts.forEach(post => {
+      results.appendChild(makeCard(post));
+    });
+
+    status.textContent =
+      'تعداد مطالب این صفحه: ' + posts.length +
+      ' | صفحه ' + currentPage + ' از ' + totalPages;
+
+    buildPagination();
+
+  } catch (error) {
+    if (myRequest !== requestNumber) return;
+
+    status.textContent =
+      'ارتباط با آرشیو برقرار نشد. اتصال اینترنت و دسترسی API را بررسی کنید.';
+
+    console.error(error);
+  }
+}
+
+function buildPagination() {
+  pagination.replaceChildren();
+
+  if (totalPages <= 1) return;
+
+  function addButton(label, page, active = false) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = label;
+
+    if (active) button.classList.add('active');
+
+    button.addEventListener('click', () => {
+      currentPage = page;
+      loadArchive();
+      document.getElementById('archive')
+        .scrollIntoView({behavior:'smooth'});
+    });
+
+    pagination.appendChild(button);
+  }
+
+  if (currentPage > 1) {
+    addButton('قبلی', currentPage - 1);
+  }
+
+  const start = Math.max(1, currentPage - 2);
+  const end = Math.min(totalPages, currentPage + 2);
+
+  for (let page = start; page <= end; page++) {
+    addButton(String(page), page, page === currentPage);
+  }
+
+  if (currentPage < totalPages) {
+    addButton('بعدی', currentPage + 1);
+  }
+}
+
+async function openArticle(postId, title) {
+  results.hidden = true;
+  pagination.hidden = true;
+  filters.hidden = true;
+  reader.hidden = false;
+  reader.replaceChildren();
+
+  status.textContent = 'در حال بازکردن خبر...';
+
+  const back = document.createElement('button');
+  back.type = 'button';
+  back.className = 'btn secondary';
+  back.textContent = '← بازگشت به آرشیو';
+
+  back.addEventListener('click', () => {
+    reader.hidden = true;
+    results.hidden = false;
+    pagination.hidden = false;
+    filters.hidden = false;
+    reader.replaceChildren();
+    status.textContent =
+      'آرشیو خبرهای MKN314 | صفحه ' + currentPage;
+  });
+
+  reader.appendChild(back);
+
+  const loading = document.createElement('p');
+  loading.textContent = 'در حال دریافت متن کامل خبر...';
+  reader.appendChild(loading);
+
+  try {
+    const response = await fetch(
+      API + 'posts/' + encodeURIComponent(postId)
+    );
+
+    if (!response.ok) throw new Error('خبر دریافت نشد');
+
+    const post = await response.json();
+
+    const article = document.createElement('article');
+    article.className = 'ar-full-article';
+
+    const heading = document.createElement('h2');
+    heading.textContent =
+      safeText(post.title?.rendered || title);
+
+    const date = document.createElement('span');
+    date.className = 'ar-date';
+    date.textContent = new Date(post.date)
+      .toLocaleDateString('fa-IR');
+
+    const body = document.createElement('div');
+    body.className = 'ar-article-content';
+
+    const parsed = new DOMParser().parseFromString(
+      post.content?.rendered || '',
+      'text/html'
+    );
+
+    parsed.querySelectorAll(
+      'script, object, embed, base'
+    ).forEach(el => el.remove());
+
+    parsed.body.querySelectorAll('*').forEach(el => {
+      [...el.attributes].forEach(attr => {
+        const name = attr.name.toLowerCase();
+        const value = attr.value.trim().toLowerCase();
+
+        if (name.startsWith('on')) {
+          el.removeAttribute(attr.name);
+        }
+
+        if (
+          ['href','src','xlink:href'].includes(name) &&
+          /^(javascript|vbscript):/.test(value)
+        ) {
+          el.removeAttribute(attr.name);
+        }
+      });
+    });
+
+    body.append(...Array.from(parsed.body.childNodes));
+
+    loading.remove();
+    article.append(heading, date, body);
+    reader.appendChild(article);
+
+    status.textContent = 'نمایش خبر انتخاب‌شده';
+
+    document.getElementById('archive')
+      .scrollIntoView({behavior:'smooth'});
+
+  } catch (error) {
+    loading.textContent =
+      'دریافت متن خبر ناموفق بود.';
+
+    const link = document.createElement('a');
+    link.href = post?.link || '#';
+    link.textContent = 'مشاهده خبر در وب‌سایت MKN314';
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.style.color = '#1769aa';
+
+    reader.appendChild(link);
+    console.error(error);
+  }
+}
+
+function resetFilters() {
+  searchInput.value = '';
+  yearSelect.value = '';
+  monthSelect.value = '';
+  currentPage = 1;
+  loadArchive();
+}
+
+searchInput.addEventListener('input', () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    currentPage = 1;
+    loadArchive();
+  }, 500);
+});
+
+yearSelect.addEventListener('change', () => {
+  currentPage = 1;
+  loadArchive();
+});
+
+monthSelect.addEventListener('change', () => {
+  currentPage = 1;
+  loadArchive();
+});
+
+document.getElementById('ar-reset')
+  .addEventListener('click', resetFilters);
+
+setupYears();
+loadArchive();
+
+})();
+</body>
+</html>
