@@ -45,7 +45,9 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 </nav>
 <!-- 04 WORLD LIVE TV: داده‌ها از API عمومی IPTV-org دریافت می‌شوند؛ تعداد، تعداد رکوردهای دارای استریم است -->
 <section class="panel" id="world-live-tv">
-<h2 class="section-title">🌍 تلویزیون جهانی | WORLD LIVE TV</h2>
+<h2 class="section-title"><!-- wp:image {"id":50624,"sizeSlug":"thumbnail","linkDestination":"none"} -->
+<figure class="wp-block-image size-thumbnail"><img src="https://mkn314.wordpress.com/wp-content/uploads/2027/01/mkn314tv.jpg?w=155" alt="" class="wp-image-50624"/></figure>
+<!-- /wp:image --> تلویزیون جهانی | WORLD LIVE TV</h2>
 <div class="player">
 <video id="video" controls playsinline preload="none" crossorigin="anonymous"></video>
 <div class="now"><strong id="nowTitle">یک شبکه را انتخاب کنید</strong><div id="status" role="status" aria-live="polite">در انتظار دریافت فهرست شبکه‌ها…</div></div>
