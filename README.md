@@ -1,13 +1,4 @@
 
-<!-- لوگوی سه‌بعدی MKN314 TV -->
-<div class="mkn314-logo">
-  <img
-    src="/mkn314-tv/mkn314-tv.png"
-    alt="MKN314 TV"
-    onerror="this.style.display='none';"
-  >
-</div>
-
 <style>
 .mkn314-logo {
   width: 100%;
@@ -24,8 +15,6 @@
 }
 </style>
 
-
-222222222
 </style>
 <html lang="fa" dir="rtl">
 <head>
