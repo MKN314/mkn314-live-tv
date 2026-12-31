@@ -69,34 +69,6 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 <p class="notice" id="count">در حال دریافت اطلاعات…</p><div class="grid" id="channels"></div><p class="notice" id="loadError"></p>
 </section>
 
-<!-- 04 WORLD LIVE TV: داده‌ها از API عمومی IPTV-org دریافت می‌شوند؛ تعداد، تعداد رکوردهای دارای استریم است -->
-<section class="panel" id="world-live-tv">
-<h2 class="section-title">📺 تلویزیون جهانی | WORLD LIVE TV</h2>
-<div class="player">
-<video id="video" controls playsinline preload="none" crossorigin="anonymous"></video>
-<div class="now"><strong id="nowTitle">یک شبکه را انتخاب کنید</strong><div id="status" role="status" aria-live="polite">در انتظار دریافت فهرست شبکه‌ها…</div></div>
-</div>
-<div class="controls">
-<button id="stopBtn" class="secondary" type="button">توقف پخش</button>
-<button id="fullBtn" class="secondary" type="button">تمام‌صفحه</button>
-<button id="prevBtn" class="secondary" type="button">شبکه قبلی</button>
-<button id="nextBtn" class="secondary" type="button">شبکه بعدی</button>
-<select id="qualitySelect" aria-label="کیفیت پخش"><option value="-1">کیفیت خودکار</option></select>
-</div>
-
-<div class="filters">
-<input id="search" type="search" placeholder="جست‌وجوی نام شبکه…" aria-label="جست‌وجوی شبکه">
-<select id="language"><option value="">همه زبان‌ها</option><option value="kur">کوردی</option><option value="fas">فارسی</option><option value="ara">عربی</option><option value="eng">انگلیسی</option><option value="tur">ترکی</option><option value="fra">فرانسوی</option><option value="deu">آلمانی</option><option value="spa">اسپانیایی</option></select>
-<select id="country"><option value="">همه کشورها</option></select>
-<select id="category"><option value="">همه موضوع‌ها</option><option value="news">خبری</option><option value="sports">ورزشی</option><option value="movies">فیلم</option><option value="series">سریال</option><option value="documentary">مستند</option><option value="culture">فرهنگی</option><option value="education">آموزشی</option><option value="entertainment">سرگرمی</option><option value="general">عمومی</option></select>
-</div>
-<div class="controls">
-<button type="button" class="secondary" data-lang="kur">کوردی</button><button type="button" class="secondary" data-lang="fas">فارسی</button><button type="button" class="secondary" data-lang="ara">عربی</button><button type="button" class="secondary" data-lang="eng">English</button><button type="button" class="secondary" data-lang="">همه</button>
-<button type="button" id="favoritesOnly" class="secondary">علاقه‌مندی‌ها</button><button type="button" id="reloadChannels" class="secondary">به‌روزرسانی فهرست</button>
-</div>
-<p class="notice" id="count">در حال دریافت اطلاعات…</p><div class="grid" id="channels"></div><p class="notice" id="loadError"></p>
-</section>
-
 <!-- 05 MKN314 TV: تا اتصال منبع پخش اختصاصی، پخش زنده‌ای ادعا نمی‌شود -->
 <section class="panel" id="mkn314-tv">
 <h2 class="section-title">📡 MKN314 TV</h2>
