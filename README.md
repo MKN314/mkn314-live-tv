@@ -1,20 +1,3 @@
-
-<style>
-.mkn314-logo {
-  width: 100%;
-  max-width: 900px;
-  margin: 15px auto;
-  text-align: center;
-}
-
-.mkn314-logo img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-}
-</style>
-
 </style>
 <html lang="fa" dir="rtl">
 <head>
