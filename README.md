@@ -1,4 +1,4 @@
-سایت ۲۰۲۶
+
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -36,7 +36,13 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 </head>
 <body>
   
-<img class="logo" src="https://mkn314.wordpress.com/wp-content/uploads/2026/12/1798666239056.jpg?w=300" alt="MKN314">
+<!-- wp:image {"id":50625,"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="https://mkn314.wordpress.com/wp-content/uploads/2027/01/1798756106520.jpg?w=1024" alt="" class="wp-image-50625"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p></p>
+<!-- /wp:paragraph -->
   
 <nav aria-label="منوی اصلی">
 <a href="#world-live-tv">تلویزیون جهان</a><a href="#mkn314-tv">MKN314 TV</a><a href="#news">اخبار</a><a href="#application">اپلیکیشن</a><a href="#website">وب‌سایت</a><a href="#archive">آرشیو</a><a href="#membership">عضویت</a><a href="#studio">استودیو</a>
