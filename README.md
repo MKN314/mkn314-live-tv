@@ -35,7 +35,9 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 </style>
 </head>
 <body>
-  
+  <!-- wp:image {"id":50624,"sizeSlug":"thumbnail","linkDestination":"none"} -->
+<figure class="wp-block-image size-thumbnail"><img src="https://mkn314.wordpress.com/wp-content/uploads/2027/01/mkn314tv.jpg?w=155" alt="" class="wp-image-50624"/></figure>
+<!-- /wp:image -->
 <img class="logo" src="https://mkn314.wordpress.com/wp-content/uploads/2026/12/1798666239056.jpg?w=300" alt="MKN314">
   
 <nav aria-label="منوی اصلی">
