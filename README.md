@@ -313,3 +313,143 @@ $("signOut").addEventListener("click",async()=>{
 setupAuth();
 loadChannels();
 </script>
+
+<!-- 09 DIGITAL ARCHIVE | MKN314 GITHUB -->
+
+<section class="panel" id="archive" dir="rtl">
+
+<style>
+#archive .archive-head {
+  display:flex; justify-content:space-between;
+  align-items:center; flex-wrap:wrap; gap:12px;
+}
+#archive .archive-tools {
+  display:flex; flex-wrap:wrap; gap:9px; margin:16px 0;
+}
+#archive input, #archive select {
+  min-width:0; flex:1; padding:12px;
+  border-radius:9px; border:1px solid #52647a;
+  background:#102139; color:white;
+}
+#archive .archive-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+}
+#archive .archive-card {
+  overflow:hidden; border:1px solid #34465d;
+  border-radius:13px; background:#102139;
+}
+#archive .archive-card img {
+  width:100%; height:155px; object-fit:cover;
+}
+#archive .archive-card .content {padding:13px}
+#archive .archive-card h3 {font-size:16px;line-height:1.8}
+#archive .archive-card p {font-size:13px;line-height:1.9}
+#archive .archive-card a {color:#eac15e}
+#archive .archive-pagination {
+  display:flex;justify-content:center;
+  flex-wrap:wrap;gap:8px;margin-top:20px;
+}
+#archive .archive-pagination button {
+  padding:9px 14px;border-radius:8px;
+}
+#archive .archive-status {padding:12px;text-align:center}
+#archive .archive-empty {padding:25px;text-align:center}
+</style>
+
+<div class="archive-head">
+  <h2 class="section-title">🗄️ MKN314 DIGITAL ARCHIVE</h2>
+  <span>🌐 ONLINE ARCHIVE</span>
+</div>
+
+<p class="notice">
+  آرشیو دیجیتال MKN314؛ دسترسی به اخبار،
+  گزارش‌ها، تصاویر و مطالب منتشرشده.
+</p>
+
+<div class="archive-tools">
+
+  <input id="archive-search"
+    type="search" placeholder="🔎 جست‌وجو در آرشیو...">
+
+  <select id="archive-year">
+    <option value="">تمام سال‌ها</option>
+  </select>
+
+  <select id="archive-month">
+    <option value="">تمام ماه‌ها</option>
+    <option value="01">ژانویه</option>
+    <option value="02">فوریه</option>
+    <option value="03">مارس</option>
+    <option value="04">آوریل</option>
+    <option value="05">مه</option>
+    <option value="06">ژوئن</option>
+    <option value="07">ژوئیه</option>
+    <option value="08">اوت</option>
+    <option value="09">سپتامبر</option>
+    <option value="10">اکتبر</option>
+    <option value="11">نوامبر</option>
+    <option value="12">دسامبر</option>
+  </select>
+
+</div>
+
+<div class="archive-tools">
+  <button class="btn" data-type="all">همه مطالب</button>
+  <button class="btn" data-type="posts">اخبار</button>
+  <button class="btn" data-type="media">رسانه‌ها</button>
+  <a class="btn secondary"
+     href="https://mkn314.wordpress.com/archive/"
+     target="_blank" rel="noopener">
+     آرشیو اصلی ↗
+  </a>
+</div>
+
+<div class="archive-status" id="archive-status">
+  در حال دریافت آرشیو MKN314...
+</div>
+
+<div class="archive-grid" id="archive-results"></div>
+
+<div class="archive-pagination" id="archive-pagination"></div>
+
+<script>
+(() => {
+  const root = document.getElementById('archive');
+  if (root.dataset.ready) return;
+  root.dataset.ready = '1';
+
+  const API = 'https://mkn314.wordpress.com/wp-json/wp/v2/';
+  const results = root.querySelector('#archive-results');
+  const status = root.querySelector('#archive-status');
+  const pagination = root.querySelector('#archive-pagination');
+  const search = root.querySelector('#archive-search');
+  const year = root.querySelector('#archive-year');
+  const month = root.querySelector('#archive-month');
+
+  let page = 1;
+  let type = 'all';
+  let timer;
+
+  function clean(html) {
+    const doc = new DOMParser().parseFromString(html || '', 'text/html');
+    return doc.body.textContent.trim();
+  }
+
+  function makeCard(post) {
+    const title = clean(post.title.rendered);
+    const excerpt = clean(post.excerpt.rendered);
+    const image = post._embedded?.['wp:featuredmedia']?.[0]?.source_url;
+    const date = new Date(post.date).toLocaleDateString('fa-IR');
+
+    const card = document.createElement('article');
+    card.className = 'archive-card';
+
+    if (image) {
+      const img = document.createElement('img');
+      img.src = image;
+      img.alt = title;
+      img.loading = 'lazy';
+      card.appendChild(img);
+    }
