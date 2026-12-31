@@ -338,8 +338,6 @@ loadChannels();
      target="_blank"
    
     
-    rel="noopener noreferrer">
-</main>
 <footer>ℳ𝒦𝒩³¹⁴ — MKN314 GLOBAL MEDIA & BROADCASTING PLATFORM</footer>
 
      
