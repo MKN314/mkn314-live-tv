@@ -90,8 +90,6 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 <div class="filters"><input id="captionInput" placeholder="متن زیرنویس"><input id="tickerInput" placeholder="متن نوار خبری" value="MKN314 — Defending Human Rights, Reflecting Truth"></div>
 <div class="controls"><button id="applyCaption" type="button">نمایش زیرنویس</button><button id="applyTicker" type="button" class="secondary">به‌روزرسانی نوار</button><button id="hideTicker" type="button" class="secondary">مخفی/نمایش نوار</button></div>
 </section>
-</main>
-<footer>ℳ𝒦𝒩³¹⁴ — MKN314 GLOBAL MEDIA & BROADCASTING PLATFORM</footer>
 
 <script>
 "use strict";
@@ -340,5 +338,10 @@ loadChannels();
   <a class="btn"
      href="https://mkn314.wordpress.com/2026/12/"
      target="_blank"
-     rel="noopener noreferrer">
+   
+    
+    rel="noopener noreferrer">
+</main>
+<footer>ℳ𝒦𝒩³¹⁴ — MKN314 GLOBAL MEDIA & BROADCASTING PLATFORM</footer>
+
      
