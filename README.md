@@ -1,49 +1,29 @@
-<!-- لوگوی سه‌بعدی اصلی MKN314 TV -->
-<section class="mkn314-logo-section" id="studio">
 
+<!-- لوگوی سه‌بعدی MKN314 TV -->
+<div class="mkn314-logo">
   <img
-    src="./images/mkn314-tv.png"
-    alt="MKN314 TV - Global Media"
-    class="mkn314-main-logo"
-    loading="eager"
+    src="/mkn314-tv/mkn314-tv.png"
+    alt="MKN314 TV"
+    onerror="this.style.display='none';"
   >
-
-</section>
+</div>
 
 <style>
-/* قاب نمایش لوگوی اصلی */
-.mkn314-logo-section {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 12px;
-  box-sizing: border-box;
-  background: #061326;
-  overflow: hidden;
-}
-
-/* تنظیم اندازه و کیفیت لوگو */
-.mkn314-main-logo {
-  display: block;
+.mkn314-logo {
   width: 100%;
   max-width: 900px;
+  margin: 15px auto;
+  text-align: center;
+}
+
+.mkn314-logo img {
+  display: block;
+  width: 100%;
   height: auto;
   object-fit: contain;
-  object-position: center;
 }
-
-/* تنظیم نمایش در موبایل */
-@media (max-width: 600px) {
-  .mkn314-logo-section {
-    padding: 6px;
-  }
-
-  .mkn314-main-logo {
-    width: 100%;
-    max-width: 100%;
-  }
-}
+</style>
+222222222
 </style>
 <html lang="fa" dir="rtl">
 <head>
