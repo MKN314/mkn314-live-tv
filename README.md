@@ -1,3 +1,9 @@
+<!-- wp:image {"sizeSlug":"thumbnail","linkDestination":"none"} -->
+<figure class="wp-block-image size-thumbnail">
+<img src="mkn314-tv-thumbnail-150x150.jpg" alt="MKN314 TV"/>
+</figure>
+<!-- /wp:image -->
+
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
