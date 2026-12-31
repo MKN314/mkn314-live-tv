@@ -35,8 +35,10 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 </style>
 </head>
 <body>
-  
-<!-- wp:image {"id":50625,"sizeSlug":"large"} -->
+333  
+<!-- wp:image {"id":50625,"sizeSlug":"large"} --><nav aria-label="منوی اصلی">
+<a href="#world-live-tv">تلویزیون جهان</a><a href="#mkn314-tv">MKN314 TV</a><a href="#news">اخبار</a><a href="#application">اپلیکیشن</a><a href="#website">وب‌سایت</a><a href="#archive">آرشیو</a><a href="#membership">عضویت</a><a href="#studio">استودیو</a>
+</nav>
 <figure class="wp-block-image size-large"><img src="https://mkn314.wordpress.com/wp-content/uploads/2027/01/1798756106520.jpg?w=1024" alt="" class="wp-image-50625"/></figure>
 <!-- /wp:image -->
 <nav aria-label="منوی اصلی">
@@ -45,7 +47,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 <!-- wp:paragraph -->
 <p></p>
 <!-- /wp:paragraph -->
-  
+ 222 
 <nav aria-label="منوی اصلی">
 <a href="#world-live-tv">تلویزیون جهان</a><a href="#mkn314-tv">MKN314 TV</a><a href="#news">اخبار</a><a href="#application">اپلیکیشن</a><a href="#website">وب‌سایت</a><a href="#archive">آرشیو</a><a href="#membership">عضویت</a><a href="#studio">استودیو</a>
 </nav>
