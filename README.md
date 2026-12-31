@@ -314,141 +314,82 @@ loadChannels();
 </script>
 
 <!-- 09 DIGITAL ARCHIVE | MKN314 GITHUB -->
+function makeCard(item) {
+  const title = safeText(item.title?.rendered || 'بدون عنوان');
+  const excerpt = safeText(item.excerpt?.rendered || '');
+  const image = item._embedded?.['wp:featuredmedia']?.[0]?.source_url;
 
-<section class="panel" id="archive" dir="rtl">
+  const card = document.createElement('article');
+  card.className = 'ar-card';
 
-<style>
-#archive .archive-head {
-  display:flex; justify-content:space-between;
-  align-items:center; flex-wrap:wrap; gap:12px;
-}
-#archive .archive-tools {
-  display:flex; flex-wrap:wrap; gap:9px; margin:16px 0;
-}
-#archive input, #archive select {
-  min-width:0; flex:1; padding:12px;
-  border-radius:9px; border:1px solid #52647a;
-  background:#102139; color:white;
-}
-#archive .archive-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:15px;
-}
-#archive .archive-card {
-  overflow:hidden; border:1px solid #34465d;
-  border-radius:13px; background:#102139;
-}
-#archive .archive-card img {
-  width:100%; height:155px; object-fit:cover;
-}
-#archive .archive-card .content {padding:13px}
-#archive .archive-card h3 {font-size:16px;line-height:1.8}
-#archive .archive-card p {font-size:13px;line-height:1.9}
-#archive .archive-card a {color:#eac15e}
-#archive .archive-pagination {
-  display:flex;justify-content:center;
-  flex-wrap:wrap;gap:8px;margin-top:20px;
-}
-#archive .archive-pagination button {
-  padding:9px 14px;border-radius:8px;
-}
-#archive .archive-status {padding:12px;text-align:center}
-#archive .archive-empty {padding:25px;text-align:center}
-</style>
-
-<div class="archive-head">
-  <h2 class="section-title">🗄️ MKN314 DIGITAL ARCHIVE</h2>
-  <span>🌐 ONLINE ARCHIVE</span>
-</div>
-
-<p class="notice">
-  آرشیو دیجیتال MKN314؛ دسترسی به اخبار،
-  گزارش‌ها، تصاویر و مطالب منتشرشده.
-</p>
-
-<div class="archive-tools">
-
-  <input id="archive-search"
-    type="search" placeholder="🔎 جست‌وجو در آرشیو...">
-
-  <select id="archive-year">
-    <option value="">تمام سال‌ها</option>
-  </select>
-
-  <select id="archive-month">
-    <option value="">تمام ماه‌ها</option>
-    <option value="01">ژانویه</option>
-    <option value="02">فوریه</option>
-    <option value="03">مارس</option>
-    <option value="04">آوریل</option>
-    <option value="05">مه</option>
-    <option value="06">ژوئن</option>
-    <option value="07">ژوئیه</option>
-    <option value="08">اوت</option>
-    <option value="09">سپتامبر</option>
-    <option value="10">اکتبر</option>
-    <option value="11">نوامبر</option>
-    <option value="12">دسامبر</option>
-  </select>
-
-</div>
-
-<div class="archive-tools">
-  <button class="btn" data-type="all">همه مطالب</button>
-  <button class="btn" data-type="posts">اخبار</button>
-  <button class="btn" data-type="media">رسانه‌ها</button>
-  <a class="btn secondary"
-     href="https://mkn314.wordpress.com/archive/"
-     target="_blank" rel="noopener">
-     آرشیو اصلی ↗
-  </a>
-</div>
-
-<div class="archive-status" id="archive-status">
-  در حال دریافت آرشیو MKN314...
-</div>
-
-<div class="archive-grid" id="archive-results"></div>
-
-<div class="archive-pagination" id="archive-pagination"></div>
-
-<script>
-(() => {
-  const root = document.getElementById('archive');
-  if (root.dataset.ready) return;
-  root.dataset.ready = '1';
-
-  const API = 'https://mkn314.wordpress.com/wp-json/wp/v2/';
-  const results = root.querySelector('#archive-results');
-  const status = root.querySelector('#archive-status');
-  const pagination = root.querySelector('#archive-pagination');
-  const search = root.querySelector('#archive-search');
-  const year = root.querySelector('#archive-year');
-  const month = root.querySelector('#archive-month');
-
-  let page = 1;
-  let type = 'all';
-  let timer;
-
-  function clean(html) {
-    const doc = new DOMParser().parseFromString(html || '', 'text/html');
-    return doc.body.textContent.trim();
+  if (image) {
+    const img = document.createElement('img');
+    img.src = image;
+    img.alt = title;
+    img.loading = 'lazy';
+    card.appendChild(img);
   }
 
-  function makeCard(post) {
-    const title = clean(post.title.rendered);
-    const excerpt = clean(post.excerpt.rendered);
-    const image = post._embedded?.['wp:featuredmedia']?.[0]?.source_url;
-    const date = new Date(post.date).toLocaleDateString('fa-IR');
+  const content = document.createElement('div');
+  content.className = 'ar-content';
 
-    const card = document.createElement('article');
-    card.className = 'archive-card';
+  const heading = document.createElement('h3');
+  heading.textContent = title;
 
-    if (image) {
-      const img = document.createElement('img');
-      img.src = image;
-      img.alt = title;
-      img.loading = 'lazy';
-      card.appendChild(img);
-    }
+  const date = document.createElement('span');
+  date.className = 'ar-date';
+  date.textContent = new Date(item.date)
+    .toLocaleDateString('fa-IR');
+
+  const description = document.createElement('p');
+  description.textContent = excerpt;
+
+  const open = document.createElement('button');
+  open.type = 'button';
+  open.className = 'btn';
+  open.textContent = '📖 مطالعه خبر در همین صفحه';
+
+  open.addEventListener('click', () => {
+    openArticle(item.link, title);
+  });
+
+  content.append(heading, date, description, open);
+  card.appendChild(content);
+
+  return card;
+}
+
+function openArticle(url, title) {
+  const results = document.getElementById('ar-results');
+  const status = document.getElementById('ar-status');
+
+  results.innerHTML = '';
+
+  status.textContent = 'در حال بازکردن خبر...';
+
+  const frame = document.createElement('iframe');
+
+  frame.src = url;
+  frame.title = title;
+  frame.loading = 'lazy';
+
+  frame.style.cssText =
+    'width:100%;height:850px;border:0;border-radius:12px;background:white';
+
+  const back = document.createElement('button');
+  back.type = 'button';
+  back.className = 'btn';
+  back.textContent = '← بازگشت به آرشیو';
+
+  back.addEventListener('click', () => {
+    frame.remove();
+    back.remove();
+    loadArchive();
+  });
+
+  results.append(back, frame);
+
+  status.textContent = 'نمایش مطلب انتخاب‌شده';
+  document.getElementById('archive')
+    .scrollIntoView({behavior:'smooth'});
+}
