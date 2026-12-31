@@ -1,12 +1,49 @@
-
+سایت ۲۰۲۶
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071326">
+<meta name="description" content="MKN314 Global Media & Broadcasting Platform">
+<title>MKN314 GLOBAL MEDIA & BROADCASTING PLATFORM</title>
+<link rel="preconnect" href="https://iptv-org.github.io">
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+<style>
+:root{--bg:#061326;--panel:#0d2038;--panel2:#132b49;--cyan:#00cfff;--gold:#d9b45b;--white:#f4f7fc;--muted:#a9b8cc;--line:#29415f;--bad:#ff7777;--good:#62d6a2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#17466a 0,var(--bg) 58%);color:var(--white);font:15px/1.7 Tahoma,Arial,sans-serif}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}button,input,select,textarea{font:inherit}
+button,.btn{border:1px solid #167da8;border-radius:11px;padding:10px 15px;background:linear-gradient(135deg,#087ba7,#10476b);color:white;cursor:pointer;font-weight:700}
+button:hover,.btn:hover{filter:brightness(1.15)}button.secondary{background:#172c46;border-color:var(--line)}button:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{background:#07182b;color:var(--white);border:1px solid var(--line);border-radius:10px;padding:11px;min-width:0}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+header{padding:15px clamp(12px,3vw,32px);display:flex;align-items:center;gap:18px;border-bottom:1px solid var(--line);background:#061326eF;position:sticky;top:0;z-index:20;backdrop-filter:blur(14px)}
+.logo{width:76px;height:66px;object-fit:contain;flex:none} .brand h1{font-size:clamp(17px,2.4vw,25px);line-height:1.3;color:var(--cyan);margin:0}.brand p{font-size:12px;color:var(--muted);margin:4px 0 0}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin-inline-start:auto}nav a{font-size:12px;padding:7px 9px;border-radius:8px;color:var(--white);background:#ffffff0a}
+.container{width:min(1280px,100%);margin:auto;padding:18px}.hero{padding:34px 20px;text-align:center;background:linear-gradient(145deg,#153957aa,#071326);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 45px #0005;margin-bottom:18px}.hero h2{font-size:clamp(22px,4vw,34px);margin:0 0 8px;color:var(--gold)}.hero p{color:var(--muted);max-width:850px;margin:auto}
+.panel{background:linear-gradient(145deg,#132b49eF,#09182b);border:1px solid var(--line);border-radius:17px;padding:17px;margin:16px 0;box-shadow:0 12px 32px #0004;scroll-margin-top:100px}
+.section-title{font-size:20px;color:var(--gold);margin:0 0 13px}.muted,.notice{color:var(--muted);font-size:13px}.notice{line-height:1.9}
+.player{background:#000;border:1px solid var(--line);border-radius:14px;overflow:hidden}.player video{width:100%;aspect-ratio:16/9;max-height:68vh;display:block;background:#000}.now{padding:12px;background:#09182b}.now strong{color:var(--cyan)}#status{font-size:13px;color:var(--muted);margin-top:5px}
+.controls,.filters{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.controls>*{flex:0 1 auto}.filters input{flex:2 1 230px}.filters select{flex:1 1 150px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:11px;margin-top:14px}.channel{min-height:142px;text-align:center;padding:12px;background:linear-gradient(145deg,#1a3656,#0a1a2e);border:1px solid var(--line);border-radius:13px;color:var(--white);cursor:pointer}.channel:hover{border-color:var(--cyan);transform:translateY(-2px)}.channel img{width:66px;height:48px;object-fit:contain;display:block;margin:0 auto 7px}.channel strong{display:block;font-size:13px}.channel small{display:block;color:var(--muted);font-size:11px}.tag{color:var(--gold);font-size:11px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.service{padding:15px;border:1px solid var(--line);border-radius:13px;background:#ffffff08}.service h3{margin:0 0 6px;color:var(--cyan);font-size:16px}
+.frame{height:min(72vh,760px);min-height:360px;border:1px solid var(--cyan);border-radius:14px;overflow:hidden;background:white}.frame iframe{width:100%;height:100%;border:0}
+.studio-stage{position:relative;background:#000;border-radius:13px;overflow:hidden}.studio-stage video{width:100%;max-height:65vh;aspect-ratio:16/9;display:block}.studio-logo{position:absolute;top:12px;left:12px;width:60px;max-height:55px;object-fit:contain;z-index:2;pointer-events:none}.caption{position:absolute;bottom:42px;left:5%;right:5%;text-align:center;background:#0009;color:#fff;padding:8px;font-size:22px;z-index:2;pointer-events:none}.ticker{position:absolute;bottom:0;left:0;right:0;background:#941b2a;color:white;white-space:nowrap;overflow:hidden;padding:6px;z-index:2}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+[hidden]{display:none!important}
+@media(max-width:760px){header{position:static;flex-wrap:wrap}.logo{width:58px;height:52px}nav{width:100%;margin:0;overflow-x:auto;flex-wrap:nowrap}nav a{white-space:nowrap}.container{padding:10px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.channel{min-height:125px;padding:8px}.panel{padding:12px}.frame{height:65vh;min-height:340px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+  
+<img class="logo" src="https://mkn314.wordpress.com/wp-content/uploads/2026/12/1798666239056.jpg?w=300" alt="MKN314">
+  
 <nav aria-label="منوی اصلی">
 <a href="#world-live-tv">تلویزیون جهان</a><a href="#mkn314-tv">MKN314 TV</a><a href="#news">اخبار</a><a href="#application">اپلیکیشن</a><a href="#website">وب‌سایت</a><a href="#archive">آرشیو</a><a href="#membership">عضویت</a><a href="#studio">استودیو</a>
 </nav>
 <!-- 04 WORLD LIVE TV: داده‌ها از API عمومی IPTV-org دریافت می‌شوند؛ تعداد، تعداد رکوردهای دارای استریم است -->
 <section class="panel" id="world-live-tv">
-<h2 class="section-title"><!-- wp:image {"id":50624,"sizeSlug":"thumbnail","linkDestination":"none"} -->
-<figure class="wp-block-image size-thumbnail"><img src="https://mkn314.wordpress.com/wp-content/uploads/2027/01/mkn314tv.jpg?w=155" alt="" class="wp-image-50624"/></figure>
-<!-- /wp:image --> تلویزیون جهانی | WORLD LIVE TV</h2>
+<h2 class="section-title">🌍 تلویزیون جهانی | WORLD LIVE TV</h2>
 <div class="player">
 <video id="video" controls playsinline preload="none" crossorigin="anonymous"></video>
 <div class="now"><strong id="nowTitle">یک شبکه را انتخاب کنید</strong><div id="status" role="status" aria-live="polite">در انتظار دریافت فهرست شبکه‌ها…</div></div>
