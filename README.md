@@ -1,14 +1,37 @@
-<img
-  src="./MKN314_TV_150x150.png"
-  alt="MKN314 TV"
-  style="
-    width:150px;
-    height:150px;
-    border-radius:50%;
-    object-fit:cover;
-    display:block;
-  "
->
+<!-- MKN314 TV LOGO -->
+<a class="mkn314-tv-brand"
+   href="#network"
+   aria-label="MKN314 TV">
+
+  <img
+    src="https://mkn314.github.io/mkn314-tv/MKN314_TV_150x150.png"
+    alt="MKN314 TV"
+    width="150"
+    height="150"
+  >
+
+</a>
+
+<style>
+.mkn314-tv-brand {
+  width: 150px;
+  height: 150px;
+  display: inline-flex;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #e53935;
+  box-shadow: 0 0 15px #e53935;
+  flex-shrink: 0;
+}
+
+.mkn314-tv-brand img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 50%;
+}
+</style>
 <style>
 :root{
   --bg:#020817;
