@@ -729,11 +729,9 @@ button,input{font-family:inherit}
     <a href="#network">ارتباطات رسمی</a>
   </nav>
 
-  <div class="header-tools">
-    <input class=https://mkn314.wordpress.com/?s="" aria-label="جست‌وجو">
    
     <button class="menu-toggle" id="menuToggle" aria-label="نمایش منو">☰</button>
-  </div>
+  
   
 </header>
 <main>
@@ -835,7 +833,8 @@ button,input{font-family:inherit}
         مستندهای حقوق بشری و محیط زیستی.
       </p>
       <a class="portal-button"
-         href="https://mkn314.wordpress.com" rel="noopener">
+         href="https://mkn314.github.io/mkn314-tv/#studio"
+         target="_blank" rel="noopener">
         ورود به تلویزیون ←
       </a>
     </article>
