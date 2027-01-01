@@ -982,7 +982,7 @@ button,input{font-family:inherit}
   </div>
   <div class="footer-founder">
     Founder & Executive Director:
-    <strong>Kiyomars Rashidi (KR)</strong>
+    <strong> (KR)</strong>
   </div>
   <div class="copyright">
     © 2027 MKN314. All Rights Reserved.
