@@ -1,4 +1,3 @@
-
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -714,17 +713,7 @@ button,input{font-family:inherit}
 <!-- سربرگ -->
 <header class="header" id="top">
   <a class="brand" href="https://mkn314.com/" aria-label="MKN314">
-    <div class="brand-logo"><!-- wp:columns -->
-<div class="wp-block-columns"><!-- wp:column -->
-<div class="wp-block-column"><!-- wp:image {"id":50629,"sizeSlug":"thumbnail","linkDestination":"none","className":"is-style-
-  <!-- wp:columns -->
-<div class="wp-block-columns"><!-- wp:column -->
-<div class="wp-block-column"><!-- wp:image {"id":50629,"sizeSlug":"thumbnail","linkDestination":"none","className":"is-style-rounded"} -->
-<figure class="wp-block-image size-thumbnail is-style-rounded"><img src="https://mkn314.wordpress.com/wp-content/uploads/2027/01/file_000000009b3492109d6c0b409b2a0ea1-1.png?w=150" alt="" class="wp-image-50629"/></figure>
-<!-- /wp:image --></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns -->
-<!-- /wp:columns --></div>
+    <div class="brand-logo">M</div>
     <div>
       <div class="brand-name">MKN<span>314</span></div>
       <div class="brand-caption">GLOBAL MEDIA NETWORK</div>
