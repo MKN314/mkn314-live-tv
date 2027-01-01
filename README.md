@@ -864,12 +864,8 @@ button,input{font-family:inherit}
       <div class="portal-en">NEWS & MEDIA ARCHIVE</div>
       <p>
         دسترسی به مجموعه اخبار، اسناد، تصاویر،
-        گزارش‌ها و محتوای منتشرشده.
-      </p>
-      <a class="portal-button"
-         href="https://mkn314.blogspot.com/"
-         target="_blank" rel="noopener">
-        ورود به آرشیو// اتصال آرشیو MKN314 به GitHub
+        گزارش‌ها و محتوای منتشرشده
+// اتصال آرشیو MKN314 به GitHub
 
 const GITHUB_ARCHIVE =
   'https://raw.githubusercontent.com/MKN314/REPOSITORY/main/posts.json';
@@ -972,7 +968,14 @@ search.addEventListener('input', () => {
 
 // شروع دریافت اطلاعات
 loadArchive();
-         ←
+
+        
+       
+      </p>
+      <a class="portal-button"
+         href="https://mkn314.blogspot.com/"
+         target="_blank" rel="noopener">
+        ورود به آرشیو// اتصال آرشیو ←
       </a>
     </article>
 
