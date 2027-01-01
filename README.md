@@ -736,8 +736,8 @@ button,input{font-family:inherit}
   </div>
   
 </header>
-77776
 <main>
+  787878787878
 
 <!-- بنر اصلی جهانی -->
 <section class="hero">
