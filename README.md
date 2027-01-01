@@ -722,7 +722,7 @@ button,input{font-family:inherit}
   </a>
 
   <nav class="nav">
-    <a href="#top">صفحه اصلی</a>
+    <a href="https://mkn314.wordpress.com/archive/">صفحه اصلی</a>
     <a href="#portals">درگاه‌های رسانه‌ای</a>
     <a href="#card-world">شبکه‌های جهان</a>
     <a href="#card-tv">تلویزیون MKN314</a>
