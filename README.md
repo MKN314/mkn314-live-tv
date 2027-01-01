@@ -725,7 +725,8 @@ button,input{font-family:inherit}
     <a href="#top">صفحه اصلی</a>
     <a href="#portals">درگاه‌های رسانه‌ای</a>
     <a href="#card-world">شبکه‌های جهان</a>
-    <a href="#card-tv">تلویزیون MKN314</a>
+    < <a href="#network">ارتباطات رسمی</a>
+     < a href="#card-tv">تلویزیون MKN314</a><
     <a href="#network">ارتباطات رسمی</a>
   </nav>
 
