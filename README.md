@@ -870,7 +870,7 @@ button,input{font-family:inherit}
       <a class="portal-button"
          href="https://mkn314.wordpress.com/archive/"
          target="_blank" rel="noopener">
-        ورود به آرشیو// اتصال آرشیو ←
+        ورود به آرشیو ←
       </a>
     </article>
 
