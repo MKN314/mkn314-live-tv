@@ -1,30 +1,18 @@
-<!-- MKN314 TV LOGO -->
-<a class="mkn314-tv-brand"
-   href="#network"
-   aria-label="MKN314 TV">
-
-  <img
-    src="https://mkn314.github.io/mkn314-tv/MKN314_TV_150x150.png"
-    alt="MKN314 TV"
-    width="150"
-    height="150"
-  >
-
-</a>
-
 <style>
-.mkn314-tv-brand {
-  width: 150px;
-  height: 150px;
-  display: inline-flex;
-  border-radius: 50%;
-  overflow: hidden;
-  border: 3px solid #e53935;
+.brand-logo {
+  width: 150px !important;
+  height: 150px !important;
+  min-width: 150px;
+  min-height: 150px;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  border: 3px solid #e53935 !important;
+  background: transparent !important;
   box-shadow: 0 0 15px #e53935;
-  flex-shrink: 0;
 }
 
-.mkn314-tv-brand img {
+.brand-logo img {
   width: 100%;
   height: 100%;
   display: block;
@@ -32,6 +20,23 @@
   border-radius: 50%;
 }
 </style>
+
+<div class="brand-logo">
+  <img
+    src="https://mkn314.github.io/mkn314-tv/MKN314_TV_150x150.png"
+    alt="MKN314 TV"
+    width="150"
+    height="150">
+</div>
+999
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#020817">
+<meta name="description" content="MKN314 Global Media Network — World Television, News and Digital Archive">
+<title>MKN314 | Global Media Network</title>
+
 <style>
 :root{
   --bg:#020817;
