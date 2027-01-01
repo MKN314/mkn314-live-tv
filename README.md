@@ -869,8 +869,110 @@ button,input{font-family:inherit}
       <a class="portal-button"
          href="https://mkn314.blogspot.com/"
          target="_blank" rel="noopener">
-        ورود به آرشیو
-        999999999999 ←
+        ورود به آرشیو// اتصال آرشیو MKN314 به GitHub
+
+const GITHUB_ARCHIVE =
+  'https://raw.githubusercontent.com/MKN314/REPOSITORY/main/posts.json';
+
+let archiveData = [];
+let timer;
+
+// دریافت اخبار از GitHub
+async function loadArchive() {
+  status.textContent = 'در حال دریافت اخبار از GitHub...';
+
+  try {
+    const response = await fetch(GITHUB_ARCHIVE, {
+      cache: 'no-cache'
+    });
+
+    if (!response.ok) {
+      throw new Error('GitHub archive error');
+    }
+
+    const data = await response.json();
+
+    archiveData = Array.isArray(data)
+      ? data
+      : data.posts || [];
+
+    filterArchive();
+
+  } catch (error) {
+    console.error(error);
+
+    status.textContent =
+      'خطا در دریافت اخبار از GitHub.';
+  }
+}
+
+// فیلتر سال، ماه و جست‌وجو
+function filterArchive() {
+  const selectedYear = year.value;
+  const selectedMonth = month.value;
+  const keyword = search.value.trim().toLowerCase();
+
+  const filtered = archiveData.filter(post => {
+    const date = new Date(post.date);
+
+    if (isNaN(date.getTime())) return false;
+
+    const postYear = String(date.getFullYear());
+    const postMonth = String(date.getMonth() + 1)
+      .padStart(2, '0');
+
+    if (selectedYear && postYear !== selectedYear) {
+      return false;
+    }
+
+    if (selectedMonth && postMonth !== selectedMonth) {
+      return false;
+    }
+
+    const title = post.title?.rendered || '';
+    const content = post.content?.rendered || '';
+
+    const text = (title + ' ' + content)
+      .replace(/<[^>]*>/g, ' ')
+      .toLowerCase();
+
+    return !keyword || text.includes(keyword);
+  });
+
+  // جدیدترین اخبار در ابتدا
+  filtered.sort((a, b) =>
+    new Date(b.date) - new Date(a.date)
+  );
+
+  results.innerHTML = '';
+
+  if (!filtered.length) {
+    status.textContent =
+      'مطلبی برای این جست‌وجو پیدا نشد.';
+    return;
+  }
+
+  // نمایش ۱۲ خبر اول
+  filtered.slice(0, 12).forEach(post => {
+    results.appendChild(makeCard(post));
+  });
+
+  status.textContent =
+    filtered.length + ' مطلب پیدا شد.';
+}
+
+// رویدادهای جست‌وجو
+year.addEventListener('change', filterArchive);
+month.addEventListener('change', filterArchive);
+
+search.addEventListener('input', () => {
+  clearTimeout(timer);
+  timer = setTimeout(filterArchive, 500);
+});
+
+// شروع دریافت اطلاعات
+loadArchive();
+         ←
       </a>
     </article>
 
