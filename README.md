@@ -729,8 +729,7 @@ button,input{font-family:inherit}
     <a href="#network">ارتباطات رسمی</a>
   </nav>
 
-  <div class="header-tools">
-    <input class="search" id="searchInput" type="search" placeholder="جست‌وجو..." aria-label="جست‌وجو">
+  <div class="header-tools"https://mkn314.wordpress.com/?s="جست‌وجو">
    
     <button class="menu-toggle" id="menuToggle" aria-label="نمایش منو">☰</button>
   </div>
