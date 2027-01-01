@@ -865,10 +865,10 @@ button,input{font-family:inherit}
       <p>
         دسترسی به مجموعه اخبار، اسناد، تصاویر،
         گزارش‌ها و محتوای منتشرشده
-// اتصال آرشیو 
+ 
       </p>
       <a class="portal-button"
-         href="https://mkn314.blogspot.com/"
+         href="https://mkn314.wordpress.com/archive/"
          target="_blank" rel="noopener">
         ورود به آرشیو// اتصال آرشیو ←
       </a>
