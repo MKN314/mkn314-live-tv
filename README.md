@@ -731,8 +731,12 @@ button,input{font-family:inherit}
 
   <div class="header-tools">
     <input class="search" id="searchInput" type="search" placeholder="جست‌وجو..." aria-label="جست‌وجو">
+   
     <button class="menu-toggle" id="menuToggle" aria-label="نمایش منو">☰</button>
   </div>
+77777777777777
+
+  
 </header>
 
 <main>
