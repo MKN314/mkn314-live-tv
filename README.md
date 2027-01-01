@@ -1,4 +1,26 @@
+<div class="mkn314-tv-logo">
+  <img src="MKN314_TV_150x150.png" alt="MKN314 TV">
+</div>
 
+<style>
+.mkn314-tv-logo {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 10px auto;
+  border: 2px solid #d6a52c;
+  box-shadow: 0 0 15px #008cff;
+}
+
+.mkn314-tv-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+</style>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
