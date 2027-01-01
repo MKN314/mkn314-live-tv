@@ -737,8 +737,6 @@ button,input{font-family:inherit}
   
 </header>
 <main>
-<!-- بنر اص9999999999999ی
-
   <!-- کره زمین -->
   <div class="hero-visual">
     <div class="globe">
