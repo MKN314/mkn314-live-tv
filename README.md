@@ -200,7 +200,7 @@
 </script> .</div></div>
       <div class="code-slot" id="tv-slot"><div class="slot-title"><span class="slot-number">۰۲</span> قاب شماره ۰۲ ـ  2027کیو پخش تلویزیون</div><div class="slot-note">محل افزودن کد پلیر، پخش زنده و سرویس HLS.</div></div>
       <div class="code-slot" id="app-slot"><div class="slot-title"><span class="slot-number">۰۳</span> قاب شماره ۰۳ ـ اپلیکیشن</div><div class="slot-note">محل افزودن کد دانلود اپلیکیشن و نسخه‌های موبایل.</div></div>
-      <div class="code-slot" id="news-slot"><div class="slot-title"><span class="slot-number">۰۴</span> قاب شماره ۰۴ ـ اخبار و گزارش‌ها</div><div class="slot-note">محل افزودن کد نمایش خبرها، گزارش‌ها و مطالب تازه.</div></div>
+     
       <div class="code-slot" id="archive-slot"><div class="slot-title"><span class="slot-number">۰۵</span> قاب شماره ۰۵ ـ آرشیو رسانه</div><div class="slot-note">محل افزودن کد آرشیو و دسته‌بندی محتوا.</div></div>
       <div class="code-slot" id="membership-slot"><div class="slot-title"><span class="slot-number">۰۶</span> قاب شماره ۰۶ ـ عضویت و حساب کاربری</div><div class="slot-note">محل افزودن کد سامانه ثبت‌نام و ورود کاربران. برای ثبت‌نام واقعی به سرویس سمت سرور نیاز دارید.</div></div>
       <div class="code-slot" id="studio-slot"><div class="slot-title"><span class="slot-number">۰۷</span> قاب شماره ۰۷ ـ استودیو</div><div class="slot-note">محل افزودن کد استودیو و تولید برنامه.</div></div>
