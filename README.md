@@ -137,7 +137,7 @@ button,input{font-family:inherit}
 }
 
 /* =========================================
-   02 — بنر سینمایی جهانی88888888888888888888888888888888
+   02 — بنر سینمایی جهانی
 ========================================= */
 .hero{
   position:relative;
@@ -725,8 +725,7 @@ button,input{font-family:inherit}
     <a href="#top">صفحه اصلی</a>
     <a href="#portals">درگاه‌های رسانه‌ای</a>
     <a href="#card-world">شبکه‌های جهان</a>
-    < <a href="#network">ارتباطات رسمی</a>
-     < a href="#card-tv">تلویزیون MKN314</a><
+    <a href="#card-tv">تلویزیون MKN314</a>
     <a href="#network">ارتباطات رسمی</a>
   </nav>
 
@@ -870,7 +869,9 @@ button,input{font-family:inherit}
       <a class="portal-button"
          href="https://mkn314.blogspot.com/"
          target="_blank" rel="noopener">
-        ورود به آرشیو ←
+        ورود به آرشیو
+        
+        777777777←
       </a>
     </article>
 
