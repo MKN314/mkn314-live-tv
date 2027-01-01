@@ -1,34 +1,11 @@
-<style>
-.brand-logo {
-  width: 150px !important;
-  height: 150px !important;
-  min-width: 150px;
-  min-height: 150px;
-  padding: 0 !important;
-  border-radius: 50% !important;
-  overflow: hidden !important;
-  border: 3px solid #e53935 !important;
-  background: transparent !important;
-  box-shadow: 0 0 15px #e53935;
-}
-
-.brand-logo img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
-  border-radius: 50%;
-}
-</style>
-
-<div class="brand-logo">
-  <img
-    src="https://mkn314.github.io/mkn314-tv/MKN314_TV_150x150.png"
-    alt="MKN314 TV"
-    width="150"
-    height="150">
-</div>
-999
+<!-- wp:columns -->
+<div class="wp-block-columns"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:image {"id":50629,"sizeSlug":"thumbnail","linkDestination":"none","className":"is-style-default"} -->
+<figure class="wp-block-image size-thumbnail is-style-default"><img src="https://mkn314.wordpress.com/wp-content/uploads/2027/01/file_000000009b3492109d6c0b409b2a0ea1-1.png?w=150" alt="" class="wp-image-50629"/></figure>
+<!-- /wp:image --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+333333
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
