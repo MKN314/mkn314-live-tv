@@ -119,15 +119,8 @@
 
   <!-- قاب ۰۲ ـ بنر و معرفی اصلی سایت | متن و شعار را می‌توانید تغییر دهید -->
   <main>
-    <section class="hero" aria-label="معرفی MKN314">
-      <div class="hero-orbit" aria-hidden="true"></div>
-      <div class="hero-copy">
-        <div class="eyebrow">MESOPOTAMIA KURDISTAN NEWS</div>
-        <h1>MKN<span>314</span></h1>
-        <h2>WORLD MEDIA NETWORK</h2>
-        <div class="hero-slogan">ONE WORLD&nbsp; • &nbsp;MANY CHANNELS&nbsp; • &nbsp;INFINITE ACCESS</div>
-        <p class="hero-persian">یک جهان، هزاران صدا&nbsp; • &nbsp;دسترسی بدون مرز</p>
-      </div>
+    
+      <div class="code-slot" id="news-slot"><div class="slot-title"><span class="slot-number">۰۴</span> قاب شماره ۰۴ ـ اخبار و گزارش‌ها</div><div class="slot-note">محل افزودن کد نمایش خبرها، گزارش‌ها و مطالب تازه.</div></div>
     </section>
 
     <!-- قاب ۰۳ ـ درگاه‌های اصلی سایت | لینک هر کارت جداگانه قابل تغییر است -->
