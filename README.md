@@ -1,4 +1,6 @@
-
+<!-- wp:image {"id":50531,"sizeSlug":"thumbnail","linkDestination":"none"} -->
+<figure class="wp-block-image size-thumbnail"><img src="https://mkn314.wordpress.com/wp-content/uploads/2026/12/addtext_12-28-08.22.53-4.png?w=150" alt="100" class="wp-image-50531"/></figure>
+<!-- /wp:image -->
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
