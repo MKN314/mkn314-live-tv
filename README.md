@@ -750,7 +750,12 @@ button,input{font-family:inherit}
     <div class="hero-description">
       پلتفرم مستقل رسانه‌ای برای ارتباط با جهان،
       دسترسی به شبکه‌های تلویزیونی و انتشار اخبار و مستندات
-      <!-- قاب ۰۴ ـ تلویزیون جهانی MKN314 | نسخه مستقل و قابل توسعه -->
+    </div>
+
+   
+
+<div class="hero-slogan">
+   <!-- قاب ۰۴ ـ تلویزیون جهانی MKN314 | نسخه مستقل و قابل توسعه -->
 <section id="mkn-world-tv" class="mkn-tv" dir="rtl" lang="fa">
 <style>
 #mkn-world-tv{--bg:#061326;--panel:#0b1d36;--line:#1b4c78;--blue:#16a8ee;--gold:#f5bd36;--txt:#edf6ff;--muted:#a9bfd4;color:var(--txt);font-family:Tahoma,Arial,sans-serif;background:radial-gradient(ellipse at 50% -20%,#164c78 0,#081a31 48%,#040b16 100%);border:1px solid #1c5b8b;border-radius:22px;padding:clamp(12px,2vw,24px);box-shadow:0 0 28px #008cff24;overflow:hidden}
@@ -805,20 +810,8 @@ button,input{font-family:inherit}
  load();
 })();
 </script>
-      
-      
-      999999999.
-    </div>
-
-    <!-- قلب سه‌بعدی بالای شعار -->
-    <div class="heart-stage" aria-label="قلب سه‌بعدی نماد ارتباط جهانی">
-      <div class="heart-halo"></div>
-      <div class="heart-ring"></div>
-      <div class="heart"></div>
-    </div>
-
-    <div class="hero-slogan">
-      ONE WORLD • THOUSANDS OF CHANNELS • BORDERLESS ACCESS
+  
+  9999999
     </div>
 
     <div class="hero-persian">
