@@ -734,11 +734,9 @@ button,input{font-family:inherit}
    
     <button class="menu-toggle" id="menuToggle" aria-label="نمایش منو">☰</button>
   </div>
-77777777777777
-
   
 </header>
-
+77776
 <main>
 
 <!-- بنر اصلی جهانی -->
