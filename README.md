@@ -1,3 +1,4 @@
+
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -715,9 +716,8 @@ button,input{font-family:inherit}
   <a class="brand" href="https://mkn314.com/" aria-label="MKN314">
     <div class="brand-logo">M</div>
     <div>
-
-      
-      <div class="brand-name"><div class="brand-caption">GLOBAL MEDIA NETWORK</div>
+      <div class="brand-name">MKN<span>314</span></div>
+      <div class="brand-caption">GLOBAL MEDIA NETWORK</div>
     </div>
   </a>
 
