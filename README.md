@@ -737,15 +737,6 @@ button,input{font-family:inherit}
   
 </header>
 <main>
-  <!-- کره زمین -->
-  <div class="hero-visual">
-    <div class="globe">
-      <div class="globe-light"></div>
-    </div>
-    <div class="globe-orbit"></div>
-    <div class="globe-orbit second"></div>
-  </div>
-
 <!-- قاب ۰۴ ـ تلویزیون جهانی MKN314 | نسخه مستقل و قابل توسعه -->
 <section id="mkn-world-tv" class="mkn-tv" dir="rtl" lang="fa">
 <style>
