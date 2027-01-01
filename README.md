@@ -197,9 +197,13 @@
  async function load(){err('');status('در حال دریافت فهرست شبکه‌ها…');$('mknChannels').innerHTML='<div class="empty">در حال بارگذاری اطلاعات جهانی…</div>';try{const [c,s,f,co,ca]=await Promise.all([json(API.channels),json(API.streams),json(API.feeds),json(API.countries).catch(()=>[]),json(API.categories).catch(()=>[])]);state.all=merge(c,s,f);filters(co,ca);filter();status('فهرست به‌روزرسانی شد؛ یک شبکه را انتخاب کنید.');}catch(e){status('دریافت فهرست ناموفق بود.');err('ارتباط با API برقرار نشد. اینترنت یا دسترسی سرویس را بررسی کنید و دوباره تلاش کنید. '+e.message);$('mknChannels').innerHTML='<div class="empty">فهرست شبکه‌ها در دسترس نیست.</div>';}}
  load();
 })();
-</script> .</div></div>
-      <div class="code-slot" id="tv-slot"><div class="slot-title"><span class="slot-number">۰۲</span> قاب شماره ۰۲ ـ  2027کیو پخش تلویزیون</div><div class="slot-note">محل افزودن کد پلیر، پخش زنده و سرویس HLS.</div></div>
-      666666666666
+
+
+
+
+کیو666666666666666666666666666
+
+  
       <div class="code-slot" id="archive-slot"><div class="slot-title"><span class="slot-number">۰۵</span> قاب شماره ۰۵ ـ آرشیو رسانه</div><div class="slot-note">محل افزودن کد آرشیو و دسته‌بندی محتوا.</div></div>
       <div class="code-slot" id="membership-slot"><div class="slot-title"><span class="slot-number">۰۶</span> قاب شماره ۰۶ ـ عضویت و حساب کاربری</div><div class="slot-note">محل افزودن کد سامانه ثبت‌نام و ورود کاربران. برای ثبت‌نام واقعی به سرویس سمت سرور نیاز دارید.</div></div>
       <div class="code-slot" id="studio-slot"><div class="slot-title"><span class="slot-number">۰۷</span> قاب شماره ۰۷ ـ استودیو</div><div class="slot-note">محل افزودن کد استودیو و تولید برنامه.</div></div>
