@@ -730,7 +730,7 @@ button,input{font-family:inherit}
   </nav>
 
   <div class="header-tools">
-    <input class="search" id="searchInput" type="search" placeholder="جست‌وجو..." aria-label="جست‌وجو">
+    <input class="search" id="searchInput" type="https://mkn314.wordpress.com/?s="جست‌وجو..." aria-label="جست‌وجو">
    
     <button class="menu-toggle" id="menuToggle" aria-label="نمایش منو">☰</button>
   </div>
